@@ -1,4 +1,4 @@
-# Squib site (working title "The Squib Handbook")
+# Samurai ESFX (Samurai Engineering Special Effects)
 
 Static site about blood squibs and how the effect is made behind the scenes. Private preview.
 

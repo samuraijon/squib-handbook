@@ -3,7 +3,7 @@
 Optional hero loop video: put a muted mp4 at OUT_DIR/img/hero-loop.mp4 and it is used automatically."""
 import os, sys, math, random
 OUT = sys.argv[1]
-NAME = "The Squib Handbook"      # working title
+NAME = "Samurai ESFX"      # Samurai Engineering Special Effects
 EMAIL = "hello@[domain]"         # placeholder
 os.makedirs(OUT, exist_ok=True)
 HERO_VIDEO = os.path.exists(os.path.join(OUT, "img/hero-loop.mp4"))
@@ -160,14 +160,14 @@ def header(cur):
             items.append(f'<div class="dd"><a href="{f}"{ac}>{t} <span class="car" aria-hidden="true">&#9662;</span></a><div class="ddm"><div class="ddin">{sub}</div></div></div>')
         else:
             items.append(f'<a href="{f}"{ac}>{t}</a>')
-    return (f'<div class="preview">Private preview · working title · placeholder email</div>'
-            f'<header class="site"><div class="w"><a class="logo" href="index.html">{logo_svg()}<span>The Squib<b> Handbook</b></span></a>'
+    return (f'<div class="preview">Private preview · placeholder email</div>'
+            f'<header class="site"><div class="w"><a class="logo" href="index.html">{logo_svg()}<span>Samurai<b> ESFX</b></span></a>'
             f'<button class="mtog" aria-label="Menu" aria-expanded="false">&#9776;</button><nav class="main">{"".join(items)}</nav></div></header>')
 
 def footer():
     hb = ''.join(f'<a href="{h[0]}">{h[2]}</a>' for h in HB)
-    return (f'<footer><div class="w fgrid"><div><a class="logo" href="index.html">{logo_svg()}<span>The Squib<b> Handbook</b></span></a>'
-            f'<p>Everything about blood squibs and how the effect is made behind the scenes.</p><p class="mut">{EMAIL}</p></div>'
+    return (f'<footer><div class="w fgrid"><div><a class="logo" href="index.html">{logo_svg()}<span>Samurai<b> ESFX</b></span></a>'
+            f'<p>Samurai Engineering Special Effects. Everything about blood squibs and how the effect is made behind the scenes.</p><p class="mut">{EMAIL}</p></div>'
             f'<div><b>Behind the scenes</b>{hb}</div><div><b>Site</b>'
             + ''.join(f'<a href="{f}">{t}</a>' for f, t, _ in NAV) + '<a href="legal.html">Privacy and terms</a>'
             + '</div></div><div class="w fine">This site explains how effects are done. It is not a build guide for pyrotechnics: live charges are licensed work. '
