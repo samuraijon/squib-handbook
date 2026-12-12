@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """The Squib Handbook v4. Usage: build_v4.py OUT_DIR  (images in OUT_DIR/img; fonts copied server-side to fonts/dinish/)
 Optional hero loop video: put a muted mp4 at OUT_DIR/img/hero-loop.mp4 and it is used automatically."""
-import os, sys, math, random
+import os, sys, math, random, time
 OUT = sys.argv[1]
+VER = time.strftime("%Y%m%d%H%M%S", time.gmtime())   # cache-buster: each build gets a new style.css and site.js address
 NAME = "Samurai ESFX"      # working title: Samurai Engineering Special Effects
 EMAIL = "consulting@samuraijon.com"
 os.makedirs(OUT, exist_ok=True)
@@ -188,8 +189,8 @@ def page(fname, title, body, desc, search=False):
     meta = '<meta name="claude:search" content="Blood squibs behind the scenes: how movie bullet hits are made">' if search else ''
     html = f'''<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{title} · {NAME}</title><meta name="description" content="{desc}">{meta}
-<link rel="stylesheet" href="fonts/dinish/dinish.css"><link rel="stylesheet" href="style.css"></head>
-<body>{header(fname)}<main>{body}</main>{nextprev(fname)}{footer()}<script src="site.js"></script></body></html>'''
+<link rel="stylesheet" href="fonts/dinish/dinish.css"><link rel="stylesheet" href="style.css?v={VER}"></head>
+<body>{header(fname)}<main>{body}</main>{nextprev(fname)}{footer()}<script src="site.js?v={VER}"></script></body></html>'''
     open(os.path.join(OUT, fname), "w").write(html)
 
 # ================================================================ HOME
