@@ -14,14 +14,13 @@ HB = [  # chapters: file, short, title, accent, one-liner, sub-entries
     ("device.html", "The device", "What is a squib: the device", "#ff6f8f", "What's hidden under the costume, and the two ways to make it go.",
         [("device.html#pyro", "2.1 The pyro squib"), ("device.html#pneumatic", "2.2 The pneumatic squib and make your own")]),
     ("digital.html", "Digital", "Digital hits", "#6a7dff", "Composites, simulations, AI and hybrids. When digital is the right call.", []),
-    ("arrows.html", "Arrows", "Arrow hits", "#8e5cf0", "A prop arrow, a prepared costume and fake blood: how an arrow hit is staged.", []),
-    ("blades.html", "Knives", "Knife and sword stabs", "#2bc0ad", "Retractable blades, breakaway props and hidden blood packs.", []),
+    ("arrows.html", "Arrow and blade", "Arrow and blade hits", "#8e5cf0", "Prop arrows, retractable blades and fake blood: how a hit is staged.", []),
     ("blood.html", "Fake blood", "Fake blood", "#e0345a", "What it's made of, how much, the pack, and whether it shows.", []),
     ("costume.html", "Costume and rigging", "Costume prep and rigging", "#FF8A3D", "Choosing and weakening garments, placing hits, wiring and firing.", []),
     ("on-set.html", "On set", "On set and safety", "#e0a21b", "Roles, the order of a take, misfires, and what happens after.", []),
     ("faq.html", "Questions", "Questions", "#8e5cf0", "Does it hurt? What does it cost? Can I do it myself?", []),
 ]
-HB_ICON = {'history.html':'clock','device.html':'layers','digital.html':'screen','arrows.html':'arrow','blades.html':'blade','blood.html':'drop','costume.html':'jacket','on-set.html':'clap','faq.html':'q'}
+HB_ICON = {'history.html':'clock','device.html':'layers','digital.html':'screen','arrows.html':'arrow','blood.html':'drop','costume.html':'jacket','on-set.html':'clap','faq.html':'q'}
 NAV = [("index.html#behind", "Behind the scenes", True), ("portfolio.html", "Portfolio", False),
        ("get-it-done.html", "Get it done", False), ("kit.html", "The kit", False), ("about.html", "About", False)]
 
@@ -40,7 +39,9 @@ ICON = {
  "pin": '<path d="M12 21s7-6.5 7-12a7 7 0 0 0-14 0c0 5.5 7 12 7 12Z"/><circle cx="12" cy="9" r="2.5"/>',
  "wrench": '<path d="M14.5 6.5a4 4 0 0 0 5 5L12 19a2.1 2.1 0 0 1-3-3l7.5-7.5"/><path d="M14.5 6.5 17 4l3 3-2.5 2.5"/>',
  "chat": '<path d="M4 5h16v11H9l-5 4z"/>',
- "arrow": '<path d="M3 21 20 4"/><path d="M11 4h9v9"/><path d="M3 21l4-1-3-3-1 4Z"/>',
+ "arrow": '<path d="M4 20 20 4"/><path d="M12 4h8v8"/><path d="M3 15l4 4M6 12l4 4M9 9l4 4"/>',
+ "drip": '<path d="M12 3c3.6 4.2 6 7.2 6 10.2a6 6 0 0 1-12 0C6 10.2 8.4 7.2 12 3Z"/><path d="M12 20v2"/>',
+ "knife": '<path d="M15 3l6 6-8 8-6-6 8-8Z"/><path d="M7 11l-4 4v4h4l4-4"/>',
  "blade": '<path d="M18 3l3 3-9 9-4 1 1-4 9-9Z"/><path d="M6 18l-2 2"/>',
 }
 def icon(k, size=22):
@@ -142,7 +143,8 @@ def otp(items):
     return '<nav class="otp"><b>On this page</b>' + ''.join(f'<a href="#{a}">{t}</a>' for a, t in items) + '</nav>'
 def sec(inner, cls="", id_=""):
     i = f' id="{id_}"' if id_ else ''
-    x = (f'<button class="foldx" type="button" data-close="{id_}" aria-label="Close this section">&#215;</button>'
+    x = (f'<button class="foldx" type="button" data-close="{id_}" aria-label="Close this section">'
+         '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>'
          if id_ and 'fold' in cls else '')
     return f'<section class="{cls}"{i}>{x}<div class="w">{inner}</div></section>'
 def prose(inner, aside=""):
@@ -222,22 +224,29 @@ steps = [("Pick the costumes", "One jacket on screen is four to ten in real life
 stepshtml = '<ol class="flow">' + ''.join(f'<li><b>{a}</b><span>{b}</span></li>' for a, b in steps) + '</ol>'
 chapcards = '<div class="chaps">' + ''.join(f'<a class="chap" href="{h[0]}" style="--a:{h[3]}"><span class="q">{icon(HB_ICON[h[0]])}</span><span class="n">{i+1:02d}</span><h3>{h[2]}</h3><p>{h[4]}</p></a>' for i, h in enumerate(HB)) + '</div>'
 
-topics = [
- ("Bullet hits", "#ff6f8f", "layers",
-  "Usually a blood squib hidden under the costume, or blood added in post. A pyro squib is a live charge, so qualified technicians handle it; many productions mix practical and digital work.",
-  [("Background and history", "history.html"), ("The device", "device.html"), ("Digital hits", "digital.html"), ("Costume prep", "costume.html")]),
- ("Arrow hits", "#8e5cf0", "arrow",
-  "Usually a prop or breakaway arrow, a hole prepared in the costume and a blood tube or pack. How the arrow is rigged changes with the shot, and methods differ between productions.",
-  [("Arrow hits", "arrows.html")]),
- ("Knife and sword stabs", "#2bc0ad", "blade",
-  "Usually a retractable blade or a breakaway prop, with fake blood concealed under the costume. The blade slides away as the actor moves, so nobody is hurt.",
-  [("Knife and sword stabs", "blades.html")]),
+def ocard(href, title, note, ic, a):
+    return (f'<a class="ocard" href="{href}" style="--a:{a}"><span class="oimg">{icon(ic, 40)}</span>'
+            f'<span class="otx"><b>{title}</b><em>{note}</em></span></a>')
+
+overview = [("Bullet hits", "#ff6f8f", "drip", "device.html", "Blood squibs or blood added in post"),
+            ("Arrow hits", "#8e5cf0", "arrow", "arrows.html#arrow", "A prop arrow and a prepared costume"),
+            ("Knife and sword stabs", "#2bc0ad", "knife", "arrows.html#blade", "Retractable blades and breakaway props")]
+overview_html = ''.join(ocard(u, t, n, ic, a) for t, a, ic, u, n in overview)
+
+groups = [
+ ("Bullet hits", "#ff6f8f", [("history.html", "Background and history", "Where squibs came from.", "clock"),
+                             ("device.html", "The device", "What sits under the costume.", "layers"),
+                             ("digital.html", "Digital hits", "Blood added after the shoot.", "screen"),
+                             ("costume.html", "Costume prep", "Preparing and rigging a hit.", "jacket")]),
+ ("Arrow hits", "#8e5cf0", [("arrows.html#arrow", "Arrow and blade hits", "Prop arrows and a prepared costume.", "arrow")]),
+ ("Knife and sword stabs", "#2bc0ad", [("arrows.html#blade", "Arrow and blade hits", "Retractable blades and breakaway props.", "knife")]),
+ ("General", "#418FDE", [("blood.html", "Fake blood", "What it is made of and how it is delivered.", "drop"),
+                          ("on-set.html", "On-set safety", "How a hit is run on the day.", "clap"),
+                          ("faq.html", "Questions", "Short answers to the usual ones.", "q")]),
 ]
-topic_html = ''.join(f'<div class="topic" style="--a:{a}"><span class="q">{icon(ic)}</span><h3>{t}</h3><p>{txt}</p>'
-                     '<div class="tlinks">' + ''.join(f'<a href="{u}">{l}</a>' for l, u in links) + '</div></div>'
-                     for t, a, ic, txt, links in topics)
-sharedlinks = ('<p class="sharedlinks">Same for all three: <a href="blood.html">fake blood</a>, '
-               '<a href="on-set.html">on-set safety</a> and <a href="faq.html">questions</a>.</p>')
+groups_html = ''.join(f'<div class="grp" style="--a:{a}"><h3>{t}</h3><div class="ogrid">'
+                      + ''.join(ocard(u, ti, no, ic, a) for u, ti, no, ic in cards) + '</div></div>'
+                      for t, a, cards in groups)
 
 home = (hero("Three ways to kill someone (in a movie)", "Behind the scenes", "Everything about blood squibs, arrow hits, stabbings, and how the effects are made.",
    img="hit-river.jpg", full=True, pos="30% 40%", video_ok=True,
@@ -250,13 +259,13 @@ home = (hero("Three ways to kill someone (in a movie)", "Behind the scenes", "Ev
  + '<div class="folds">'
  + sec('<div class="bigblock"><div class="narrow"><p class="eyebrow">Screen injuries</p><h2>How do movies show someone being shot or stabbed?</h2>'
    '<p class="lead2">Screen injuries are built from props, practical effects and digital effects. Most shots use a few of them together, and the mix changes from one production to the next.</p></div>'
-   f'<div class="topics">{topic_html}</div>{sharedlinks}'
-   '<p class="center"><a class="btn" href="#behind" data-open="behind">Nerd out: how is it made? &#8594;</a></p></div>', "tint fold", "three")
+   f'<div class="topics">{overview_html}</div>'
+   '<p class="center ctarow"><a class="btn" href="#behind" data-open="behind">Nerd out: how is it made? &#8594;</a></p></div>', "tint fold", "three")
  + sec('<div><p class="eyebrow">How is it made?</p><h2>Let me walk you through it</h2>'
    '<p>I love this effect. It\'s where engineering and art meet: a tiny piece of hardware, a bit of chemistry, a costume that has been quietly sabotaged, and an actor who sells it. Every part can be refined, and I\'ve spent years doing exactly that.</p>'
    '<p>So here\'s how it\'s made, from costumes to devices to rigging and a day on set. Feel free to explore.</p>'
-   '<h3 class="mt">Dive into any chapter</h3>' + chapcards
-   + '<p class="center"><a class="btn" href="#film" data-open="film">Next: help me get blood hits in my film &#8594;</a></p>', "fold", "behind")
+   + groups_html
+   + '<p class="center ctarow"><a class="btn" href="#film" data-open="film">Next: help me get blood hits in my film &#8594;</a></p>', "fold", "behind")
  + sec('<div class="filmcta"><div><p class="eyebrow">Help me get blood hits in my film</p><h2>There are a few options</h2>'
    '<p>Find a licensed technician near you, go air or digital yourself, or keep an eye on the ready-to-use kit.</p></div>'
    '<a class="btn" href="get-it-done.html">Get it done</a></div>', "tint fold", "film")
@@ -373,50 +382,40 @@ dg = (hero("Digital hits", "Chapter 03", "Blood added after the shoot. Sometimes
    otp([("kinds", "The kinds"), ("when", "When it makes sense")])))
 page("digital.html", HB[2][2], dg, "Digital blood hits: composites, simulations, AI and hybrids.")
 
-# ================================================================ CHAPTER 4: ARROW HITS
-arw = (hero("Arrow hits", "Chapter 04", "A prop arrow, a prepared costume and fake blood. How the hit is staged, and why the method changes from film to film.", accent=HB[3][3])
- + prose(tldr(["The arrow is a prop: dulled, soft-tipped, and often built to bend, break or slide away.",
-               "The costume has a small hole prepared where the arrow lands.",
-               "Fake blood comes through a tube, from a hidden pack, or is added in post.",
-               "Rigging depends on the shot, so the method differs between productions.",
-               "Any charge or firing device is licensed work, planned and supervised by qualified crews."])
-   + '<h2 id="look">What the audience sees</h2>'
+# ================================================================ CHAPTER 4: ARROW AND BLADE HITS
+ab = (hero("Arrow and blade hits", "Chapter 04", "Prop arrows, retractable blades and fake blood. How an arrow hit or a stabbing is made safe to film.", accent=HB[3][3])
+ + prose(tldr(["The arrow and the blade are props, with soft or breakaway parts.",
+               "The costume has a small hole prepared where the hit lands.",
+               "Fake blood comes from a hidden pack or tube, or is added in post.",
+               "Arrow rigging and blade props differ between productions.",
+               "Any charge or firing device is licensed work, supervised by qualified crews."])
+   + '<h2 id="arrow">Arrow hits</h2>'
    '<p>An arrow seems to pass into a body: the shaft stands proud, the fabric opens and blood starts to run. The camera sees one side and a few seconds, so the effect only has to read from that angle.</p>'
+   '<h3 id="arrow-prop">The arrow</h3>'
+   '<p>The arrow is a prop, not a weapon. The tip is blunt or soft, and the shaft is often built to bend, break or slide back, so it cannot push into the actor. Feathers and paint make it read on camera.</p>'
+   '<h3 id="arrow-hit">The hit</h3>'
+   '<p>A small hole is prepared in the costume before the take. Fake blood is pushed through a tube, released from a hidden pack, or added later, and how the arrow is held changes with the shot.</p>'
+   '<h3 id="arrow-digital">Digital arrow hits</h3>'
+   '<p>Sometimes the arrow is added in post. The shaft, the feathers and the blood are tracked to the actor\'s costume, and the practical part can be only a small blood hit, or nothing at all. Wide shots often stay practical; close shots often mix the two.</p>'
    + fig("scrubs-after.jpg", "Fake blood on a costume. Arrow hits use the same idea.")
-   + '<h2 id="arrow">The arrow</h2>'
-   '<p>The arrow itself is a prop, not a weapon. The tip is blunt or soft, and the shaft is often built to bend, break or slide back, so it cannot push into the actor. Feathers and paint make it read on camera.</p>'
-   '<p>How the arrow is held changes with the shot: sometimes a concealed holder carries it, sometimes the actor holds it, and sometimes the arrow is added in post.</p>'
-   + '<h2 id="hit">The hit</h2>'
-   '<p>A small hole is prepared in the costume before the take, often with a matching hole in the layer underneath. Fake blood is pushed through a tube, released from a hidden pack, or added later. Close shots often mix a practical hit with a digital arrow; wide shots can carry the whole effect practically.</p>'
-   + '<h2 id="safety">On the day</h2>'
-   '<p>Like every effect, an arrow hit is rehearsed and marked. The actor\'s movement, the camera line and the distances are fixed before the take. Where a firing device or a charge is used, qualified technicians plan and supervise it. This site does not give build instructions.</p>'
-   + src("General craft practice for film effects. Methods vary by production; check any claim against your own crew and local rules."),
-   otp([("look", "What the audience sees"), ("arrow", "The arrow"), ("hit", "The hit"), ("safety", "On the day")])))
-page("arrows.html", HB[3][2], arw, "How arrow hits are staged for film: prop arrows, prepared costumes and fake blood.")
-
-# ================================================================ CHAPTER 5: KNIFE AND SWORD STABS
-bld = (hero("Knife and sword stabs", "Chapter 05", "Retractable blades, breakaway props and blood hidden under the costume. How a stabbing is made safe to film.", accent=HB[4][3])
- + prose(tldr(["The blade is a prop: it slides into the handle, breaks away, or is soft.",
-               "Fake blood is hidden under the costume, or added in post.",
-               "Angles and distances are set so the blade never reaches the actor.",
-               "Working steel has no place in a stab scene.",
-               "Stunt and effects crews rehearse the move before the take."])
-   + '<h2 id="look">What the audience sees</h2>'
+   + '<h2 id="blade">Knife and sword stabs</h2>'
    '<p>A blade goes in, the body reacts, and blood appears. The camera sees a short moment from one side, which is what makes the trick possible.</p>'
-   + '<h2 id="prop">The prop</h2>'
-   '<p>Retractable knives are common. The blade slides back into the handle as the actor presses, and a spring or a hand brings it out again. Breakaway blades are made in pieces that give way on contact. Soft blades are used where contact is unavoidable.</p>'
+   '<h3 id="blade-prop">The prop</h3>'
+   '<p>Retractable knives are common: the blade slides back into the handle as the actor presses, and a spring or a hand brings it out again. Breakaway blades are made in pieces that give way on contact. Soft blades are used where contact is unavoidable.</p>'
    '<p>Swords are handled the same way: short or blunted, with the contact kept off camera, and the move fixed by a stunt coordinator.</p>'
-   + '<h2 id="blood">The blood</h2>'
-   '<p>Blood is usually concealed under the costume: a small pack or a tube released at the right moment, or pads soaked in fake blood. Closer or cheaper shots often add the blood in post. The fake blood chapter covers what the blood is made of.</p>'
+   '<h3 id="blade-blood">The blood</h3>'
+   '<p>Blood is usually concealed under the costume, or added in post. The <a href="blood.html">fake blood chapter</a> covers what it is made of.</p>'
+   + '<h2 id="costume">Costume prep and rigging</h2>'
+   '<p>Both effects start at the costume. A hole is prepared where the arrow or the blade lands, the fabric around it is backed so it does not tear further, and the blood pack or tube is fixed so it cannot move during the take. Costume, effects and stunt crews agree the placement before the day. The costume chapter covers the bullet side of the same work.</p>'
    + '<h2 id="safety">On the day</h2>'
-   '<p>Stab scenes are rehearsed and marked like a stunt. The camera side, the actor\'s movement and the distance are fixed, the prop is checked, and the crew agrees a stop signal before the take. Work with a trained stunt and effects team; this site does not give instructions for making props or weapons.</p>'
+   '<p>Both effects are rehearsed and marked. The actor\'s movement, the camera line and the distances are fixed before the take, the prop is checked, and the crew agrees a stop signal. Where a firing device or a charge is used, qualified technicians plan and supervise it. This site does not give build instructions.</p>'
    + src("General craft practice for film effects. Methods vary by production; check any claim against your own crew and local rules."),
-   otp([("look", "What the audience sees"), ("prop", "The prop"), ("blood", "The blood"), ("safety", "On the day")])))
-page("blades.html", HB[4][2], bld, "How knife and sword stabs are staged safely for film.")
+   otp([("arrow", "Arrow hits"), ("arrow-digital", "Digital arrow hits"), ("blade", "Knife and sword stabs"), ("costume", "Costume prep and rigging"), ("safety", "On the day")])))
+page("arrows.html", HB[3][2], ab, "Arrow hits and knife stabs for film: prop weapons, prepared costumes and fake blood.")
 
 
 # ================================================================ CHAPTER 4: BLOOD
-bl = (hero("Fake blood", "Chapter 06", "Thin and bright for a mist, thick and dark for a run. And a pack that lets it out at the right moment.", img="scrubs-after.jpg", accent=HB[5][3], pos="center 45%")
+bl = (hero("Fake blood", "Chapter 05", "Thin and bright for a mist, thick and dark for a run. And a pack that lets it out at the right moment.", img="scrubs-after.jpg", accent=HB[4][3], pos="center 45%")
  + prose(tldr(["Stage blood is mostly water, colouring and a thickener, with a little white pigment so it reads on dark clothes.",
                "10 to 30 ml per hit is common, up to about 40 ml. A long thin pack gives a burst, then a stream.",
                "Light costumes show every drop; avoid red. It stains, so plan the clean-up."])
@@ -434,10 +433,10 @@ bl = (hero("Fake blood", "Chapter 06", "Thin and bright for a mist, thick and da
    + video("V02", "What makes a hit look real", "Six variables, side by side")
    + src("My craft notes and tests; Wikipedia \"Bullet hit squib\" for typical amounts."),
    otp([("recipe", "What it's made of"), ("recipes", "Recipes"), ("packs", "The pack"), ("colour", "Does it show?")])))
-page("blood.html", HB[5][2], bl, "Fake blood for squibs: what it is, how much, packs, colours.")
+page("blood.html", HB[4][2], bl, "Fake blood for squibs: what it is, how much, packs, colours.")
 
 # ================================================================ CHAPTER 5: COSTUME AND RIGGING
-co = (hero("Costume prep and rigging", "Chapter 07", "One jacket on screen is four or more in real life. Each one is quietly sabotaged from the inside, then wired up.", img="scrubs-before.jpg", accent=HB[6][3], pos="center 30%")
+co = (hero("Costume prep and rigging", "Chapter 06", "One jacket on screen is four or more in real life. Each one is quietly sabotaged from the inside, then wired up.", img="scrubs-before.jpg", accent=HB[5][3], pos="center 30%")
  + prose(tldr(["Buy duplicates: hero, backup, test, rehearsal, stunt, spare. Six to ten for a main character.",
                "Thick fabric is weakened from the inside so it tears into a ragged hole, not a neat cross.",
                "Hits start on the chest, fixed inside the shell; wires run to one exit, labelled and tested.",
@@ -473,10 +472,10 @@ co = (hero("Costume prep and rigging", "Chapter 07", "One jacket on screen is fo
    + video("V08", "Getting shot 20 times: I built a phone-controlled firing box", "The firing box build")
    + src("Wikipedia, \"Dead-character costume\" (paraphrased, CC BY-SA 4.0); my craft notes; firing box design notes."),
    otp([("choose", "Choosing garments"), ("dupes", "How many"), ("rehearse", "Rehearsing"), ("weaken", "Weakening"), ("place", "Placing hits"), ("mount", "Mounting and wiring"), ("fire", "Firing systems"), ("app", "My phone system"), ("camera", "Light and camera")])))
-page("costume.html", HB[6][2], co, "Preparing and rigging costumes for bullet hits.")
+page("costume.html", HB[5][2], co, "Preparing and rigging costumes for bullet hits.")
 
 # ================================================================ CHAPTER 5: ON SET
-os_ = (hero("On set and safety", "Chapter 08", "Calm, boring, and the same every time. That's what a good squib day looks like.", img="four-hits-after.jpg", accent=HB[7][3], pos="center 30%")
+os_ = (hero("On set and safety", "Chapter 07", "Calm, boring, and the same every time. That's what a good squib day looks like.", img="four-hits-after.jpg", accent=HB[6][3], pos="center 30%")
  + prose(tldr(["The pyrotechnician is the only one who touches live work; the 1st AD or safety officer runs the set.",
                "Every take follows the same order: check, dress, check, clear, arm, countdown, fire, hold.",
                "If something doesn't fire, everyone stays put and waits. Keep every costume until the edit is locked."])
@@ -508,7 +507,7 @@ os_ = (hero("On set and safety", "Chapter 08", "Calm, boring, and the same every
    + video("V23", "A squib day on set", "From the night before to wrap", "hit-river.jpg")
    + src("My craft notes; Wikipedia \"Bullet hit squib\" (paraphrased). Rules differ by country: follow your licence."),
    otp([("roles", "Who does what"), ("day", "A squib day"), ("risk", "Risk assessment"), ("order", "The order of a take"), ("misfire", "Misfires"), ("rules", "Distances, permits, health"), ("licence", "Licences"), ("after", "After the shoot")])))
-page("on-set.html", HB[7][2], os_, "How a squib day runs safely on set.")
+page("on-set.html", HB[6][2], os_, "How a squib day runs safely on set.")
 
 # ================================================================ CHAPTER 6: QUESTIONS
 qa = [("Does it hurt?", "No, it shouldn't. You feel something move, like someone tapping your chest, and that's it. Stories online about squibs hurting a lot come from the old days. If it's built properly by someone who knows what they're doing, it doesn't hurt. That's exactly why you want someone with the know-how and experience."),
@@ -525,12 +524,12 @@ qa = [("Does it hurt?", "No, it shouldn't. You feel something move, like someone
       ("Why not just use CGI?", "Sometimes you should. <b>Jon's take:</b> practical on the close-ups, digital on the rest is usually the sweet spot."),
       ("Do you sell anything?", "Not yet. I'm collecting interest for a ready-to-use air squib kit. <a href=\"kit.html\">Register interest</a>."),
       ("Are you taking jobs?", "Not right now. See <a href=\"get-it-done.html\">Get it done</a> for other options.")]
-fq = (hero("Questions", "Chapter 09", "Short answers. Follow the links for the long ones.", accent=HB[8][3])
+fq = (hero("Questions", "Chapter 08", "Short answers. Follow the links for the long ones.", accent=HB[7][3])
  + sec('<div class="faq narrow">' + ''.join(f'<details><summary>{q}</summary><p>{a}</p></details>' for q, a in qa) + '</div>')
  + sec('<div class="split"><div><h2>What should I cover next?</h2><p>Anything you want me to go deeper on? Safety, a build, a scene you saw in a film? Tell me and I\'ll add it.</p></div>'
    '<form class="interest" data-subject="Feedback for the site"><label>What would you like to know more about?<textarea name="topic"></textarea></label><label>Email (optional)<input name="email" type="email"></label><button class="btn">Send</button>'
    '<p class="small mut">Preview: this shows a ready-made email. Nothing is stored.</p><div class="sent"><p>Copy this into an email to ' + EMAIL + ':</p><pre></pre></div></form></div>', "tint"))
-page("faq.html", HB[8][2], fq, "Questions about movie bullet hits.")
+page("faq.html", HB[7][2], fq, "Questions about movie bullet hits.")
 
 # ================================================================ PORTFOLIO
 vids = [("V01", "Blood squibs 101", "Overview", "thumb-how-made.jpg"), ("V17", "Test day 1: a four-hit jacket", "Mannequin first, then me", "four-hits-after.jpg"),
@@ -630,7 +629,7 @@ nav.main>a:hover::after,nav.main>a[aria-current]::after,.dd:hover>a::after,.dd>a
 .ddin a{display:flex;gap:12px;align-items:flex-start;padding:9px 10px;border-radius:10px;color:var(--ink);text-decoration:none}.ddin a:hover{background:var(--bg2)}.ddin a.subl{padding:5px 10px 5px 32px;font-size:14px;color:var(--mut)}
 .ddin i{width:10px;height:10px;border-radius:50%;background:var(--a);flex:none;margin-top:6px;box-shadow:0 0 10px var(--a)}
 .ddin span{display:grid;font-weight:600}.ddin small{font-weight:400;color:var(--mut);font-size:13px;line-height:1.35}
-.mtog{display:none;background:none;border:1px solid var(--line);color:var(--ink);border-radius:8px;font-size:20px;padding:4px 10px;cursor:pointer}
+.mtog{display:none;place-items:center;width:42px;height:38px;padding:0;line-height:1;background:none;border:1px solid var(--line);color:var(--ink);border-radius:8px;font-size:20px;cursor:pointer}
 /* hero */
 .hero{position:relative;overflow:hidden;color:#fff;background:#0E1D33;min-height:min(70vh,640px);display:flex;align-items:flex-end;isolation:isolate}
 .hero.full{min-height:calc(100vh - 64px);min-height:calc(100svh - 64px)}
@@ -669,16 +668,21 @@ section{padding:80px 0}.startsec{padding:112px 0 104px}section.tint{background:l
 /* house style: a card frame lights up with the gradient border on hover */
 .door{border:2px solid transparent;background:linear-gradient(var(--card),var(--card)) padding-box,var(--line) border-box}
 .door:hover,.door:focus-visible{border-color:transparent;background:linear-gradient(var(--card),var(--card)) padding-box,var(--glow) border-box;box-shadow:0 20px 44px rgb(14 29 51/.16)}
-/* three kinds of screen injury */
-.topics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin:30px 0 22px}
-.topic{background:linear-gradient(var(--card),var(--card)) padding-box,var(--line) border-box;border:2px solid transparent;border-radius:20px;padding:26px 24px 22px;transition:transform .2s,box-shadow .2s}
-.topic:hover{background:linear-gradient(var(--card),var(--card)) padding-box,var(--glow) border-box;transform:translateY(-3px);box-shadow:0 18px 40px rgb(14 29 51/.14)}
-.topic .q{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:color-mix(in srgb,var(--a) 14%,#fff);color:var(--a);margin-bottom:12px}
-.topic h3{font-size:22px;margin:0 0 8px}
-.topic p{color:var(--mut);margin:0 0 14px;font-size:15.5px}
-.topic .tlinks{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:14px;font-weight:600}
-.topic .tlinks a{color:var(--a);text-decoration:none}.topic .tlinks a:hover{text-decoration:underline}
-.sharedlinks{color:var(--mut);font-size:15px}.sharedlinks a{color:var(--ink);font-weight:600}
+/* cards: image on top, white text below */
+.ocard{display:block;text-decoration:none;color:inherit;border-radius:18px;overflow:hidden;border:2px solid transparent;background:linear-gradient(var(--card),var(--card)) padding-box,var(--line) border-box;transition:transform .2s,box-shadow .2s}
+.ocard:hover,.ocard:focus-visible{transform:translateY(-3px);box-shadow:0 18px 40px rgb(14 29 51/.14);background:linear-gradient(var(--card),var(--card)) padding-box,var(--glow) border-box}
+.ocard .oimg{display:grid;place-items:center;aspect-ratio:16/9;color:#fff;background:radial-gradient(80% 100% at 30% 15%,color-mix(in srgb,var(--a) 70%,#fff),var(--a) 55%,color-mix(in srgb,var(--a) 65%,#0E1D33))}
+.ocard .oimg .ico{width:40px;height:40px;stroke-width:1.5;filter:drop-shadow(0 3px 8px rgb(0 0 0/.3))}
+.ocard .otx{display:block;padding:16px 18px 18px;background:var(--card)}
+.ocard .otx b{display:block;font-size:18px;line-height:1.2}
+.ocard .otx em{display:block;font-style:normal;color:var(--mut);font-size:14px;margin-top:4px}
+.topics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin:30px 0 0}
+.topics .ocard .oimg{aspect-ratio:4/3}
+.ctarow{margin-top:56px}
+.grp{margin-top:38px}.grp:first-child{margin-top:22px}
+.grp>h3{font-size:19px;margin:0 0 12px;display:flex;align-items:center;gap:9px}
+.grp>h3::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--a)}
+.ogrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
 .door .q{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:color-mix(in srgb,var(--a) 14%,#fff);color:var(--a);font-size:22px;font-weight:800;margin-bottom:14px}
 .door em{font-style:normal;font-weight:600;color:var(--a)}.door em::after{content:" \2193"}
 .door p,.way p,a.chap p{color:var(--mut)}
@@ -779,11 +783,12 @@ footer .logo{margin-bottom:12px}.fine{margin-top:30px;font-size:12.5px;color:#6f
 .q .ico{display:block}
 a.chap .q{width:40px;height:40px;margin-bottom:10px}
 .ddin i{width:30px;height:30px;border-radius:9px;background:color-mix(in srgb,var(--a) 14%,#fff);color:var(--a);display:flex;align-items:center;justify-content:center;margin-top:0;box-shadow:none}
-.fold{display:none;position:relative}.fold.open{display:flex;align-items:center;min-height:calc(100svh - 64px);animation:open .45s ease}.fold.open>.w{width:100%}
-.foldx{position:absolute;top:22px;right:22px;z-index:6;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font:400 26px/1 var(--font);display:grid;place-items:center;cursor:pointer;box-shadow:0 8px 22px rgb(14 29 51/.14)}
+.fold{position:relative;display:grid;grid-template-rows:0fr;opacity:0;visibility:hidden;overflow:hidden;padding:0;scroll-margin-top:64px;transition:grid-template-rows .4s ease,opacity .3s ease,visibility 0s .4s}
+.fold>.w{min-height:0;overflow:hidden;padding:80px 0}
+.fold.open{grid-template-rows:1fr;opacity:1;visibility:visible;transition:grid-template-rows .4s ease,opacity .3s ease}
+.foldx{position:absolute;top:22px;right:22px;z-index:6;width:44px;height:44px;padding:0;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);display:grid;place-items:center;cursor:pointer;box-shadow:0 8px 22px rgb(14 29 51/.14)}
+.foldx svg{display:block}
 .foldx:hover,.foldx:focus-visible{color:var(--pink);border-color:var(--pink)}
-.fold.closing{animation:close .3s ease forwards}
-@keyframes close{to{opacity:0;transform:translateY(-10px)}}
 .filmcta{min-height:min(60vh,520px)}
 .recipes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:16px 0}
 .recipe{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--a);border-radius:14px;padding:16px 18px}
@@ -810,7 +815,8 @@ ul.checks li::before{content:"";position:absolute;left:0;top:6px;width:18px;heig
 .buyone{display:grid;gap:4px;margin:24px 0;padding:20px 24px;border-radius:18px;text-decoration:none;color:#fff;background:radial-gradient(60% 120% at 100% 100%,rgb(255 138 61/.35),transparent),linear-gradient(135deg,#0E1D33,#2a1a57)}
 .buyone b{font-size:22px}.buyone span:last-child{color:#cdd6e6}.buyone .badge{justify-self:start}
 @media (max-width:900px){.filmcta{padding:30px!important}.bt{width:auto;min-width:150px;max-width:210px}}
-@media (max-width:700px){.pcards,.doors,.topics{grid-template-columns:1fr}.chaps{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.foldx{display:none}}
+@media (max-width:900px){.ogrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:700px){.pcards,.doors,.topics,.ogrid{grid-template-columns:1fr}.chaps{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.foldx{display:none}}
 /* short laptop screens: make room for the title too */
 @media (min-width:701px) and (max-height:820px){.hin{padding:62px 22px 44px}.hero h1{font-size:clamp(34px,4.8vw,64px)}}
 /* phones: smaller type, small laurels, no scroll cue, so the whole hero fits one screen */
@@ -820,14 +826,15 @@ ul.checks li::before{content:"";position:absolute;left:0;top:6px;width:18px;heig
  .hin .lead{font-size:16px;max-width:100%}
  .cue{display:none}
  .hero .bills{grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin-top:16px}
- .laurel{width:22px;height:22px;margin:0 -2px}
+ .laurel{width:20px;height:20px;margin:0}
  .bt{width:auto;padding:0}.bt small{font-size:7.5px;letter-spacing:.1em}.bt b{font-size:10.5px;letter-spacing:.02em}
 }
 
 @media (max-width:900px){.cols{grid-template-columns:1fr}.side{display:none}.three,.g3,.split,.ptabs,.kitband,.feat,.fgrid{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}
-.filmcta{flex-direction:column;align-items:flex-start}.mtog{display:block}
-nav.main{display:none;position:fixed;top:64px;left:0;right:0;box-sizing:border-box;max-height:calc(100vh - 64px);max-height:calc(100dvh - 64px);overflow:auto;overscroll-behavior:contain;background:#f5f7fb;flex-direction:column;align-items:stretch;padding:8px 22px 16px;border-bottom:1px solid var(--line);box-shadow:0 18px 40px rgb(14 29 51/.14)}
-nav.main.open{display:flex}nav.main>a,.dd>a{padding:10px 0}.ddm{position:static;opacity:1;visibility:visible;transform:none}.ddin{width:auto;box-shadow:none;background:transparent;border:0;padding:0 0 0 8px}
+.filmcta{flex-direction:column;align-items:flex-start}.mtog{display:grid}
+nav.main{display:flex;position:fixed;top:64px;left:0;right:0;box-sizing:border-box;max-height:calc(100dvh - 64px);overflow:auto;overscroll-behavior:contain;background:#f5f7fb;flex-direction:column;align-items:stretch;padding:8px 22px 16px;border-bottom:1px solid var(--line);box-shadow:0 18px 40px rgb(14 29 51/.14);visibility:hidden;opacity:0;transform:translateY(-10px);transition:opacity .2s ease,transform .2s ease,visibility 0s .2s}
+nav.main.open{visibility:visible;opacity:1;transform:none;transition:opacity .2s ease,transform .2s ease}
+nav.main>a,.dd>a{padding:10px 0}.ddm{position:static;opacity:1;visibility:visible;transform:none}.ddin{width:auto;box-shadow:none;background:transparent;border:0;padding:0 0 0 8px}
 .video{flex-direction:column;align-items:stretch}.vthumb{flex:none;width:100%}.bills{grid-template-columns:1fr;gap:10px}.ptab{aspect-ratio:16/9}}
 /* home photo strip: three across on a tablet, two on a phone. The fourth photo fills the phone's second row, so it is hidden from 701px up. */
 @media (min-width:701px){.phoneonly{display:none}}
@@ -843,11 +850,12 @@ if(!rm){addEventListener('scroll',function(){requestAnimationFrame(px)},{passive
 var t=document.querySelector('.mtog'),n=document.querySelector('nav.main');if(t)t.onclick=function(){var o=n.classList.toggle('open');t.setAttribute('aria-expanded',o)};
 /* on a phone the menu is a panel: close it once a link is tapped, so it cannot hang over the next page or jump while the page scrolls */
 if(n)n.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('a')){n.classList.remove('open');if(t)t.setAttribute('aria-expanded','false')}});
-function openFold(id,scroll){var cur=document.querySelector('.fold.open'),nx=document.getElementById(id);if(!nx)return;
-function show(){document.querySelectorAll('.fold').forEach(function(f){f.classList.remove('open','closing')});nx.classList.add('open');
-nx.querySelectorAll('.rv').forEach(function(e){e.classList.add('in')});if(scroll)nx.scrollIntoView({behavior:rm?'auto':'smooth'})}
-if(cur&&cur!==nx&&!rm){cur.classList.add('closing');setTimeout(show,300)}else show()}
-function closeFold(f){if(!f)return;f.classList.remove('open','closing');var s=document.getElementById('start');if(s)s.scrollIntoView({behavior:rm?'auto':'smooth'});history.replaceState(null,'','#start')}
+/* one panel open at a time. The closed panel collapses while the new one expands, so the move reverses smoothly. */
+function openFold(id,scroll){var nx=document.getElementById(id);if(!nx)return;
+document.querySelectorAll('.fold').forEach(function(f){if(f!==nx)f.classList.remove('open')});
+nx.classList.add('open');nx.querySelectorAll('.rv').forEach(function(e){e.classList.add('in')});
+if(scroll)requestAnimationFrame(function(){nx.scrollIntoView({behavior:rm?'auto':'smooth',block:'start'})})}
+function closeFold(f){if(!f)return;f.classList.remove('open');var s=document.getElementById('start');if(s)s.scrollIntoView({behavior:rm?'auto':'smooth',block:'start'});history.replaceState(null,'','#start')}
 document.querySelectorAll('[data-open]').forEach(function(b){b.addEventListener('click',function(ev){ev.preventDefault();var id=b.dataset.open,t=document.getElementById(id);if(t&&t.classList.contains('open')){closeFold(t);return}openFold(id,true);history.replaceState(null,'','#'+id)})});
 document.querySelectorAll('[data-close]').forEach(function(b){b.addEventListener('click',function(){closeFold(document.getElementById(b.dataset.close))})});
 if(location.hash){var h=document.getElementById(location.hash.slice(1));if(h&&h.classList.contains('fold'))openFold(h.id,true)}

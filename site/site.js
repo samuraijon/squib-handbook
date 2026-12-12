@@ -6,11 +6,12 @@ if(!rm){addEventListener('scroll',function(){requestAnimationFrame(px)},{passive
 var t=document.querySelector('.mtog'),n=document.querySelector('nav.main');if(t)t.onclick=function(){var o=n.classList.toggle('open');t.setAttribute('aria-expanded',o)};
 /* on a phone the menu is a panel: close it once a link is tapped, so it cannot hang over the next page or jump while the page scrolls */
 if(n)n.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('a')){n.classList.remove('open');if(t)t.setAttribute('aria-expanded','false')}});
-function openFold(id,scroll){var cur=document.querySelector('.fold.open'),nx=document.getElementById(id);if(!nx)return;
-function show(){document.querySelectorAll('.fold').forEach(function(f){f.classList.remove('open','closing')});nx.classList.add('open');
-nx.querySelectorAll('.rv').forEach(function(e){e.classList.add('in')});if(scroll)nx.scrollIntoView({behavior:rm?'auto':'smooth'})}
-if(cur&&cur!==nx&&!rm){cur.classList.add('closing');setTimeout(show,300)}else show()}
-function closeFold(f){if(!f)return;f.classList.remove('open','closing');var s=document.getElementById('start');if(s)s.scrollIntoView({behavior:rm?'auto':'smooth'});history.replaceState(null,'','#start')}
+/* one panel open at a time. The closed panel collapses while the new one expands, so the move reverses smoothly. */
+function openFold(id,scroll){var nx=document.getElementById(id);if(!nx)return;
+document.querySelectorAll('.fold').forEach(function(f){if(f!==nx)f.classList.remove('open')});
+nx.classList.add('open');nx.querySelectorAll('.rv').forEach(function(e){e.classList.add('in')});
+if(scroll)requestAnimationFrame(function(){nx.scrollIntoView({behavior:rm?'auto':'smooth',block:'start'})})}
+function closeFold(f){if(!f)return;f.classList.remove('open');var s=document.getElementById('start');if(s)s.scrollIntoView({behavior:rm?'auto':'smooth',block:'start'});history.replaceState(null,'','#start')}
 document.querySelectorAll('[data-open]').forEach(function(b){b.addEventListener('click',function(ev){ev.preventDefault();var id=b.dataset.open,t=document.getElementById(id);if(t&&t.classList.contains('open')){closeFold(t);return}openFold(id,true);history.replaceState(null,'','#'+id)})});
 document.querySelectorAll('[data-close]').forEach(function(b){b.addEventListener('click',function(){closeFold(document.getElementById(b.dataset.close))})});
 if(location.hash){var h=document.getElementById(location.hash.slice(1));if(h&&h.classList.contains('fold'))openFold(h.id,true)}
