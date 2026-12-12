@@ -811,6 +811,8 @@ ul.checks li::before{content:"";position:absolute;left:0;top:6px;width:18px;heig
 .buyone b{font-size:22px}.buyone span:last-child{color:#cdd6e6}.buyone .badge{justify-self:start}
 @media (max-width:900px){.filmcta{padding:30px!important}.bt{width:auto;min-width:150px;max-width:210px}}
 @media (max-width:700px){.pcards,.doors,.topics{grid-template-columns:1fr}.chaps{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.foldx{display:none}}
+/* short laptop screens: make room for the title too */
+@media (min-width:701px) and (max-height:820px){.hin{padding:78px 22px 52px}.hero h1{font-size:clamp(34px,5vw,68px)}}
 /* phones: keep the hero copy inside one screen */
 @media (max-width:700px){.hero .hin{padding:92px 20px 96px}.hero h1{font-size:clamp(30px,8.4vw,42px);max-width:100%;line-height:1.04}.hin .lead{font-size:17px;max-width:100%}.bills{display:none}}
 
