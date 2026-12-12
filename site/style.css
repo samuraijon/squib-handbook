@@ -212,8 +212,16 @@ ul.checks li::before{content:"";position:absolute;left:0;top:6px;width:18px;heig
 @media (max-width:700px){.pcards,.doors,.topics{grid-template-columns:1fr}.chaps{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.foldx{display:none}}
 /* short laptop screens: make room for the title too */
 @media (min-width:701px) and (max-height:820px){.hin{padding:62px 22px 44px}.hero h1{font-size:clamp(34px,4.8vw,64px)}}
-/* phones: keep the hero copy inside one screen */
-@media (max-width:700px){.hero .hin{padding:92px 20px 96px}.hero h1{font-size:clamp(30px,8.4vw,42px);max-width:100%;line-height:1.04}.hin .lead{font-size:17px;max-width:100%}.bills{display:none}}
+/* phones: smaller type, small laurels, no scroll cue, so the whole hero fits one screen */
+@media (max-width:700px){
+ .hero .hin{padding:58px 18px 34px}
+ .hero h1{font-size:clamp(27px,7.6vw,36px);max-width:100%;line-height:1.06}
+ .hin .lead{font-size:16px;max-width:100%}
+ .cue{display:none}
+ .bills{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:14px}
+ .laurel{width:24px;height:24px;margin:0 -4px}
+ .bt{width:auto;padding:0 2px}.bt small{font-size:7px;letter-spacing:.12em}.bt b{font-size:10px;letter-spacing:.03em}
+}
 
 @media (max-width:900px){.cols{grid-template-columns:1fr}.side{display:none}.three,.g3,.split,.ptabs,.kitband,.feat,.fgrid{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}
 .filmcta{flex-direction:column;align-items:flex-start}.mtog{display:block}
