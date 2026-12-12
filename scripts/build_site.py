@@ -641,11 +641,11 @@ nav.main>a:hover::after,nav.main>a[aria-current]::after,.dd:hover>a::after,.dd>a
 .layer.art .burst{width:min(50vw,520px);height:auto;filter:drop-shadow(0 0 22px color-mix(in srgb,var(--a) 60%,transparent))}
 .layer.haze{background:radial-gradient(50% 70% at 75% 35%,rgb(65 143 222/.28),transparent 70%),radial-gradient(35% 50% at 92% 75%,rgb(142 92 240/.22),transparent 70%),radial-gradient(35% 45% at 60% 100%,rgb(255 111 174/.18),transparent 70%),radial-gradient(30% 40% at 100% 100%,rgb(255 138 61/.2),transparent 70%);mix-blend-mode:screen}
 .shade{position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,rgb(11 21 37/.92),rgb(11 21 37/.4) 50%,rgb(11 21 37/.12))}
-.hin{padding:140px 22px 70px;width:100%}
+.hin{padding:112px 22px 56px;width:100%}
 .hin .lead{font-size:clamp(17px,1.7vw,22px);max-width:46ch;color:#dfe6f3}
 .kicker{display:inline-flex;align-items:center;gap:10px;font-size:13px;letter-spacing:.2em;text-transform:uppercase;font-weight:600;color:#fff;margin-bottom:14px}
 .kicker::before{content:"";width:30px;height:3px;border-radius:2px;background:var(--glow)}
-.hero h1{max-width:15ch;text-shadow:0 2px 30px rgb(0 0 0/.35)}
+.hero h1{max-width:17ch;text-shadow:0 2px 30px rgb(0 0 0/.35)}
 .cue{position:absolute;left:50%;bottom:26px;width:46px;height:46px;border:2px solid rgb(255 255 255/.75);border-radius:50%;transform:translateX(-50%);display:grid;place-items:center;color:#fff}
 .cue:hover{border-color:#fff;background:rgb(255 255 255/.14)}
 .cue svg{animation:cue 1.9s infinite}
