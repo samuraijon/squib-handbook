@@ -3,7 +3,7 @@
 Optional hero loop video: put a muted mp4 at OUT_DIR/img/hero-loop.mp4 and it is used automatically."""
 import os, sys, math, random
 OUT = sys.argv[1]
-NAME = "Samurai ESFX"      # Samurai Engineering Special Effects
+NAME = "Samurai ESFX"      # working title: Samurai Engineering Special Effects
 EMAIL = "hello@[domain]"         # placeholder
 os.makedirs(OUT, exist_ok=True)
 HERO_VIDEO = os.path.exists(os.path.join(OUT, "img/hero-loop.mp4"))
@@ -160,7 +160,7 @@ def header(cur):
             items.append(f'<div class="dd"><a href="{f}"{ac}>{t} <span class="car" aria-hidden="true">&#9662;</span></a><div class="ddm"><div class="ddin">{sub}</div></div></div>')
         else:
             items.append(f'<a href="{f}"{ac}>{t}</a>')
-    return (f'<div class="preview">Private preview · placeholder email</div>'
+    return (f'<div class="preview">Private preview · working title · placeholder email</div>'
             f'<header class="site"><div class="w"><a class="logo" href="index.html">{logo_svg()}<span>Samurai<b> ESFX</b></span></a>'
             f'<button class="mtog" aria-label="Menu" aria-expanded="false">&#9776;</button><nav class="main">{"".join(items)}</nav></div></header>')
 
