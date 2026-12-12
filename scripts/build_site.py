@@ -237,7 +237,7 @@ home = (hero("Three ways to shoot someone", "Behind the scenes", "Everything abo
    '<a class="btn" href="get-it-done.html">Get it done</a></div>', "tint fold", "film")
  + '</div>'
 
- + sec('<p class="eyebrow">From the archive</p><h2>Photos and videos</h2><div class="gallery g3">'
+ + sec('<p class="eyebrow">From the archive</p><h2>Photos and videos</h2><div class="gallery g3 homegal">'
    + fig("four-hits-after.jpg", "Four hits, one take. Navy rain jacket, just after.", "tallimg")
    + fig("scrubs-after.jpg", "Six hits on scrubs. Light colours show every drop.", "tallimg")
    + fig("hit-river.jpg", "The moment of the hit.", "tallimg") + '</div><p class="center"><a class="btn ghost" href="portfolio.html">See the portfolio</a></p>'))
@@ -734,6 +734,9 @@ ul.checks li::before{content:"";position:absolute;left:0;top:6px;width:18px;heig
 nav.main{display:none;position:absolute;top:64px;left:0;right:0;background:#f5f7fb;flex-direction:column;align-items:stretch;padding:8px 22px 16px;border-bottom:1px solid var(--line)}
 nav.main.open{display:flex}nav.main>a,.dd>a{padding:10px 0}.ddm{position:static;opacity:1;visibility:visible;transform:none}.ddin{width:auto;box-shadow:none;background:transparent;border:0;padding:0 0 0 8px}
 .video{flex-direction:column;align-items:stretch}.vthumb{flex:none;width:100%}.bills{grid-template-columns:1fr;gap:10px}.ptab{aspect-ratio:16/9}}
+/* home photo strip: three across on a tablet, two on a phone */
+@media (max-width:900px){.homegal{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:700px){.homegal{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.layer{transform:none!important;animation:none!important}.rv{opacity:1;transform:none;transition:none}*{transition:none!important;animation:none!important}}
 """
 JS = r"""
