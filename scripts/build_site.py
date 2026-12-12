@@ -732,7 +732,7 @@ ul.checks li::before{content:"";position:absolute;left:0;top:6px;width:18px;heig
 
 @media (max-width:900px){.cols{grid-template-columns:1fr}.side{display:none}.three,.g3,.split,.ptabs,.kitband,.feat,.fgrid{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}
 .filmcta{flex-direction:column;align-items:flex-start}.mtog{display:block}
-nav.main{display:none;position:absolute;top:64px;left:0;right:0;background:#f5f7fb;flex-direction:column;align-items:stretch;padding:8px 22px 16px;border-bottom:1px solid var(--line)}
+nav.main{display:none;position:fixed;top:64px;left:0;right:0;max-height:calc(100vh - 64px);max-height:calc(100dvh - 64px);overflow:auto;overscroll-behavior:contain;background:#f5f7fb;flex-direction:column;align-items:stretch;padding:8px 22px 16px;border-bottom:1px solid var(--line);box-shadow:0 18px 40px rgb(14 29 51/.14)}
 nav.main.open{display:flex}nav.main>a,.dd>a{padding:10px 0}.ddm{position:static;opacity:1;visibility:visible;transform:none}.ddin{width:auto;box-shadow:none;background:transparent;border:0;padding:0 0 0 8px}
 .video{flex-direction:column;align-items:stretch}.vthumb{flex:none;width:100%}.bills{grid-template-columns:1fr;gap:10px}.ptab{aspect-ratio:16/9}}
 /* home photo strip: three across on a tablet, two on a phone */
@@ -746,6 +746,8 @@ var L=[].slice.call(document.querySelectorAll('[data-px]'));var rm=matchMedia('(
 function px(){var y=scrollY;L.forEach(function(e){e.style.transform='translate3d(0,'+(y*parseFloat(e.dataset.px))+'px,0)'})}
 if(!rm){addEventListener('scroll',function(){requestAnimationFrame(px)},{passive:true});px()}
 var t=document.querySelector('.mtog'),n=document.querySelector('nav.main');if(t)t.onclick=function(){var o=n.classList.toggle('open');t.setAttribute('aria-expanded',o)};
+/* on a phone the menu is a panel: close it once a link is tapped, so it cannot hang over the next page or jump while the page scrolls */
+if(n)n.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('a')){n.classList.remove('open');if(t)t.setAttribute('aria-expanded','false')}});
 function openFold(id,scroll){var cur=document.querySelector('.fold.open'),nx=document.getElementById(id);if(!nx)return;
 function show(){document.querySelectorAll('.fold').forEach(function(f){f.classList.remove('open','closing')});nx.classList.add('open');
 nx.querySelectorAll('.rv').forEach(function(e){e.classList.add('in')});if(scroll)nx.scrollIntoView({behavior:rm?'auto':'smooth'})}
