@@ -732,7 +732,7 @@ ul.checks li::before{content:"";position:absolute;left:0;top:6px;width:18px;heig
 
 @media (max-width:900px){.cols{grid-template-columns:1fr}.side{display:none}.three,.g3,.split,.ptabs,.kitband,.feat,.fgrid{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}
 .filmcta{flex-direction:column;align-items:flex-start}.mtog{display:block}
-nav.main{display:none;position:fixed;top:64px;left:0;right:0;max-height:calc(100vh - 64px);max-height:calc(100dvh - 64px);overflow:auto;overscroll-behavior:contain;background:#f5f7fb;flex-direction:column;align-items:stretch;padding:8px 22px 16px;border-bottom:1px solid var(--line);box-shadow:0 18px 40px rgb(14 29 51/.14)}
+nav.main{display:none;position:fixed;top:64px;left:0;right:0;box-sizing:border-box;max-height:calc(100vh - 64px);max-height:calc(100dvh - 64px);overflow:auto;overscroll-behavior:contain;background:#f5f7fb;flex-direction:column;align-items:stretch;padding:8px 22px 16px;border-bottom:1px solid var(--line);box-shadow:0 18px 40px rgb(14 29 51/.14)}
 nav.main.open{display:flex}nav.main>a,.dd>a{padding:10px 0}.ddm{position:static;opacity:1;visibility:visible;transform:none}.ddin{width:auto;box-shadow:none;background:transparent;border:0;padding:0 0 0 8px}
 .video{flex-direction:column;align-items:stretch}.vthumb{flex:none;width:100%}.bills{grid-template-columns:1fr;gap:10px}.ptab{aspect-ratio:16/9}}
 /* home photo strip: three across on a tablet, two on a phone */
