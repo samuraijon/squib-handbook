@@ -7,4 +7,8 @@ Static site about blood squibs and how the effect is made behind the scenes. Liv
 - Optional hero loop: put a muted `site/img/hero-loop.mp4` and rebuild.
 - Fonts: DINish (SIL Open Font License), from the samuraijon house style.
 
+House rules:
+
+- Commit every change to `main` and push it, so the repo and the live site always match. Do not leave edits only on a local branch.
+
 Content rules: no charge-making steps; nothing about unfiled patent work.
