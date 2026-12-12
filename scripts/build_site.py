@@ -240,7 +240,8 @@ home = (hero("Three ways to shoot someone", "Behind the scenes", "Everything abo
  + sec('<p class="eyebrow">From the archive</p><h2>Photos and videos</h2><div class="gallery g3 homegal">'
    + fig("four-hits-after.jpg", "Four hits, one take. Navy rain jacket, just after.", "tallimg")
    + fig("scrubs-after.jpg", "Six hits on scrubs. Light colours show every drop.", "tallimg")
-   + fig("hit-river.jpg", "The moment of the hit.", "tallimg") + '</div><p class="center"><a class="btn ghost" href="portfolio.html">See the portfolio</a></p>'))
+   + fig("hit-river.jpg", "The moment of the hit.", "tallimg")
+   + fig("scrubs-before.jpg", "Scrubs before the squibs fire: the hits sit flat under the fabric.", "tallimg") + '</div><p class="center"><a class="btn ghost" href="portfolio.html">See the portfolio</a></p>'))
 page("index.html", "Blood squibs behind the scenes", home, "Everything about blood squibs and how movie bullet hits are made behind the scenes.", search=True)
 
 # ================================================================ CHAPTER 1: BACKGROUND
