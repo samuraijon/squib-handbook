@@ -138,7 +138,9 @@ def otp(items):
     return '<nav class="otp"><b>On this page</b>' + ''.join(f'<a href="#{a}">{t}</a>' for a, t in items) + '</nav>'
 def sec(inner, cls="", id_=""):
     i = f' id="{id_}"' if id_ else ''
-    return f'<section class="{cls}"{i}><div class="w">{inner}</div></section>'
+    x = (f'<button class="foldx" type="button" data-close="{id_}" aria-label="Close this section">&#215;</button>'
+         if id_ and 'fold' in cls else '')
+    return f'<section class="{cls}"{i}>{x}<div class="w">{inner}</div></section>'
 def prose(inner, aside=""):
     return f'<section><div class="w cols"><article class="prose">{inner}</article><aside class="side">{aside}</aside></div></section>'
 
@@ -181,7 +183,9 @@ def hero(title, kicker, lead, img=None, accent="#418FDE", full=False, extra="", 
     else:
         bg = f'<div class="layer grad" data-px=".25" style="--a:{accent}"></div>'
     art = '' if img else f'<div class="layer art" data-px=".55">{burst_svg(seed=len(title), colour=accent)}</div>'
-    cue = '<a class="cue" href="#start" aria-label="Scroll down"><span></span></a>' if full else ''
+    cue = ('<a class="cue" href="#start" aria-label="Scroll down">'
+           '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" '
+           'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></a>') if full else ''
     return (f'<section class="hero{" full" if full else ""}" style="--a:{accent}">{bg}<div class="layer haze" data-px=".15"></div>{art}'
             f'<div class="shade"></div><div class="w hin"><p class="kicker">{kicker}</p><h1>{title}</h1><p class="lead">{lead}</p>{extra}</div>{cue}</section>')
 
@@ -221,7 +225,7 @@ home = (hero("Three ways to shoot someone", "Behind the scenes", "Everything abo
  + sec('<p class="eyebrow">Where do you want to start?</p><div class="doors">'
    f'<a class="door" href="#three" data-open="three" style="--a:#418FDE"><span class="q">{icon("q")}</span><h3>How do people get shot in movies?</h3><p>The short answer, with pictures.</p><em>Show me</em></a>'
    f'<a class="door" href="#behind" data-open="behind" style="--a:#ff6fae"><span class="q">{icon("gear")}</span><h3>I want to nerd out. How is it made?</h3><p>The whole process, from the costume to the device to the filming day.</p><em>Take me behind the scenes</em></a>'
-   f'<a class="door" href="#film" data-open="film" style="--a:#FF8A3D"><span class="q">{icon("play")}</span><h3>Help me get blood hits in my film</h3><p>A few options, depending on your shoot and budget.</p><em>See the options</em></a></div>', id_="start")
+   f'<a class="door" href="#film" data-open="film" style="--a:#FF8A3D"><span class="q">{icon("play")}</span><h3>Help me get blood hits in my film</h3><p>A few options, depending on your shoot and budget.</p><em>See the options</em></a></div>', "startsec", "start")
  + '<div class="folds">'
  + sec('<div class="bigblock"><div class="narrow"><p class="eyebrow">How do people get shot in movies?</p><h2>Every person shot in a movie is one of three things</h2>'
    '<p class="lead2">Very simply: there is usually something hidden under the costume. Either a small charge or a puff of air pushes out fake blood. Or the blood isn\'t there at all, and gets added afterwards.</p></div>'
@@ -568,7 +572,7 @@ nav.main>a:hover::after,nav.main>a[aria-current]::after,.dd:hover>a::after,.dd>a
 .mtog{display:none;background:none;border:1px solid var(--line);color:var(--ink);border-radius:8px;font-size:20px;padding:4px 10px;cursor:pointer}
 /* hero */
 .hero{position:relative;overflow:hidden;color:#fff;background:#0E1D33;min-height:min(70vh,640px);display:flex;align-items:flex-end;isolation:isolate}
-.hero.full{min-height:calc(100svh - 86px)}
+.hero.full{min-height:calc(100vh - 64px);min-height:calc(100svh - 64px)}
 .layer{position:absolute;inset:-14% 0;will-change:transform;z-index:-2}
 .layer.img{background-size:cover;overflow:hidden}.layer.img video{width:100%;height:100%;object-fit:cover}
 .layer.grad{background:radial-gradient(60% 80% at 80% 20%,color-mix(in srgb,var(--a) 65%,transparent),transparent 70%),radial-gradient(50% 70% at 10% 90%,rgb(142 92 240/.5),transparent 70%),linear-gradient(135deg,#0E1D33,#1a1747 60%,#2b1236)}
@@ -581,9 +585,10 @@ nav.main>a:hover::after,nav.main>a[aria-current]::after,.dd:hover>a::after,.dd>a
 .kicker{display:inline-flex;align-items:center;gap:10px;font-size:13px;letter-spacing:.2em;text-transform:uppercase;font-weight:600;color:#fff;margin-bottom:14px}
 .kicker::before{content:"";width:30px;height:3px;border-radius:2px;background:var(--glow)}
 .hero h1{max-width:15ch;text-shadow:0 2px 30px rgb(0 0 0/.35)}
-.cue{position:absolute;left:50%;bottom:22px;width:26px;height:42px;border:2px solid rgb(255 255 255/.7);border-radius:14px;transform:translateX(-50%)}
-.cue span{position:absolute;left:50%;top:8px;width:4px;height:8px;margin-left:-2px;border-radius:2px;background:#fff;animation:cue 1.6s infinite}
-@keyframes cue{0%{opacity:0;transform:translateY(0)}40%{opacity:1}100%{opacity:0;transform:translateY(12px)}}
+.cue{position:absolute;left:50%;bottom:26px;width:46px;height:46px;border:2px solid rgb(255 255 255/.75);border-radius:50%;transform:translateX(-50%);display:grid;place-items:center;color:#fff}
+.cue:hover{border-color:#fff;background:rgb(255 255 255/.14)}
+.cue svg{animation:cue 1.9s infinite}
+@keyframes cue{0%,100%{transform:translateY(-2px);opacity:.9}50%{transform:translateY(4px);opacity:1}}
 /* laurels */
 .bills{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 20px;margin-top:34px}
 .bill{display:flex;align-items:center;justify-content:center;text-align:center;min-width:0}
@@ -591,7 +596,7 @@ nav.main>a:hover::after,nav.main>a[aria-current]::after,.dd:hover>a::after,.dd>a
 .bt{display:grid;line-height:1.15;padding:0 4px;width:190px}
 .bt small{font-size:9.5px;letter-spacing:.22em;text-transform:uppercase;color:#cdd6e6}.bt b{font-size:15px;letter-spacing:.08em;text-transform:uppercase;color:#fff;font-weight:700}
 /* sections */
-section{padding:80px 0}section.tint{background:linear-gradient(180deg,#eaf1fb,#efeafb 60%,#fbeef4)}
+section{padding:80px 0}.startsec{padding:112px 0 104px}section.tint{background:linear-gradient(180deg,#eaf1fb,#efeafb 60%,#fbeef4)}
 .eyebrow{font-size:13px;letter-spacing:.18em;text-transform:uppercase;font-weight:600;color:var(--mut);margin-bottom:8px}
 .center{text-align:center}
 .doors,.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:18px}
@@ -600,6 +605,9 @@ section{padding:80px 0}section.tint{background:linear-gradient(180deg,#eaf1fb,#e
 .door::before,.way::before,a.chap::before{content:"";position:absolute;inset:0 0 auto;height:4px;background:var(--a)}
 .door::after{content:"";position:absolute;right:-60px;top:-60px;width:180px;height:180px;border-radius:50%;background:radial-gradient(color-mix(in srgb,var(--a) 18%,transparent),transparent 70%)}
 .door:hover,a.chap:hover{transform:translateY(-3px);box-shadow:0 18px 40px rgb(14 29 51/.14);border-color:color-mix(in srgb,var(--a) 50%,transparent)}
+/* house style: a card frame lights up with the gradient border on hover */
+.door{border:2px solid transparent;background:linear-gradient(var(--card),var(--card)) padding-box,var(--line) border-box}
+.door:hover,.door:focus-visible{border-color:transparent;background:linear-gradient(var(--card),var(--card)) padding-box,var(--glow) border-box;box-shadow:0 20px 44px rgb(14 29 51/.16)}
 .door .q{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:color-mix(in srgb,var(--a) 14%,#fff);color:var(--a);font-size:22px;font-weight:800;margin-bottom:14px}
 .door em{font-style:normal;font-weight:600;color:var(--a)}.door em::after{content:" \2193"}
 .door p,.way p,a.chap p{color:var(--mut)}
@@ -700,7 +708,9 @@ footer .logo{margin-bottom:12px}.fine{margin-top:30px;font-size:12.5px;color:#6f
 .q .ico{display:block}
 a.chap .q{width:40px;height:40px;margin-bottom:10px}
 .ddin i{width:30px;height:30px;border-radius:9px;background:color-mix(in srgb,var(--a) 14%,#fff);color:var(--a);display:flex;align-items:center;justify-content:center;margin-top:0;box-shadow:none}
-.fold{display:none}.fold.open{display:flex;align-items:center;min-height:calc(100svh - 64px);animation:open .45s ease}.fold.open>.w{width:100%}
+.fold{display:none;position:relative}.fold.open{display:flex;align-items:center;min-height:calc(100svh - 64px);animation:open .45s ease}.fold.open>.w{width:100%}
+.foldx{position:absolute;top:22px;right:22px;z-index:6;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font:400 26px/1 var(--font);display:grid;place-items:center;cursor:pointer;box-shadow:0 8px 22px rgb(14 29 51/.14)}
+.foldx:hover,.foldx:focus-visible{color:var(--pink);border-color:var(--pink)}
 .fold.closing{animation:close .3s ease forwards}
 @keyframes close{to{opacity:0;transform:translateY(-10px)}}
 .filmcta{min-height:min(60vh,520px)}
@@ -729,7 +739,7 @@ ul.checks li::before{content:"";position:absolute;left:0;top:6px;width:18px;heig
 .buyone{display:grid;gap:4px;margin:24px 0;padding:20px 24px;border-radius:18px;text-decoration:none;color:#fff;background:radial-gradient(60% 120% at 100% 100%,rgb(255 138 61/.35),transparent),linear-gradient(135deg,#0E1D33,#2a1a57)}
 .buyone b{font-size:22px}.buyone span:last-child{color:#cdd6e6}.buyone .badge{justify-self:start}
 @media (max-width:900px){.filmcta{padding:30px!important}.bt{width:auto;min-width:150px;max-width:210px}}
-@media (max-width:700px){.pcards,.doors{grid-template-columns:1fr}.chaps{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}}
+@media (max-width:700px){.pcards,.doors{grid-template-columns:1fr}.chaps{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.foldx{display:none}}
 
 @media (max-width:900px){.cols{grid-template-columns:1fr}.side{display:none}.three,.g3,.split,.ptabs,.kitband,.feat,.fgrid{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}
 .filmcta{flex-direction:column;align-items:flex-start}.mtog{display:block}
@@ -753,7 +763,9 @@ function openFold(id,scroll){var cur=document.querySelector('.fold.open'),nx=doc
 function show(){document.querySelectorAll('.fold').forEach(function(f){f.classList.remove('open','closing')});nx.classList.add('open');
 nx.querySelectorAll('.rv').forEach(function(e){e.classList.add('in')});if(scroll)nx.scrollIntoView({behavior:rm?'auto':'smooth'})}
 if(cur&&cur!==nx&&!rm){cur.classList.add('closing');setTimeout(show,300)}else show()}
-document.querySelectorAll('[data-open]').forEach(function(b){b.addEventListener('click',function(ev){ev.preventDefault();openFold(b.dataset.open,true);history.replaceState(null,'','#'+b.dataset.open)})});
+function closeFold(f){if(!f)return;f.classList.remove('open','closing');var s=document.getElementById('start');if(s)s.scrollIntoView({behavior:rm?'auto':'smooth'});history.replaceState(null,'','#start')}
+document.querySelectorAll('[data-open]').forEach(function(b){b.addEventListener('click',function(ev){ev.preventDefault();var id=b.dataset.open,t=document.getElementById(id);if(t&&t.classList.contains('open')){closeFold(t);return}openFold(id,true);history.replaceState(null,'','#'+id)})});
+document.querySelectorAll('[data-close]').forEach(function(b){b.addEventListener('click',function(){closeFold(document.getElementById(b.dataset.close))})});
 if(location.hash){var h=document.getElementById(location.hash.slice(1));if(h&&h.classList.contains('fold'))openFold(h.id,true)}
 if('IntersectionObserver' in window&&!rm){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'});
 document.querySelectorAll('.fig,.take,.tldr,.way,.chap,.video,.pcard').forEach(function(e){e.classList.add('rv');io.observe(e)})}
