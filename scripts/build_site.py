@@ -1,0 +1,756 @@
+#!/usr/bin/env python3
+"""The Squib Handbook v4. Usage: build_v4.py OUT_DIR  (images in OUT_DIR/img; fonts copied server-side to fonts/dinish/)
+Optional hero loop video: put a muted mp4 at OUT_DIR/img/hero-loop.mp4 and it is used automatically."""
+import os, sys, math, random
+OUT = sys.argv[1]
+NAME = "The Squib Handbook"      # working title
+EMAIL = "hello@[domain]"         # placeholder
+os.makedirs(OUT, exist_ok=True)
+HERO_VIDEO = os.path.exists(os.path.join(OUT, "img/hero-loop.mp4"))
+
+HB = [  # chapters: file, short, title, accent, one-liner, sub-entries
+    ("history.html", "Background", "Background and history", "#418FDE", "Where squibs came from and the films that made them famous.", []),
+    ("device.html", "The device", "What is a squib: the device", "#ff6f8f", "What's hidden under the costume, and the two ways to make it go.",
+        [("device.html#pyro", "2.1 The pyro squib"), ("device.html#pneumatic", "2.2 The pneumatic squib and make your own")]),
+    ("digital.html", "Digital", "Digital hits", "#6a7dff", "Composites, simulations, AI and hybrids. When digital is the right call.", []),
+    ("blood.html", "Fake blood", "Fake blood", "#e0345a", "What it's made of, how much, the pack, and whether it shows.", []),
+    ("costume.html", "Costume and rigging", "Costume prep and rigging", "#FF8A3D", "Choosing and weakening garments, placing hits, wiring and firing.", []),
+    ("on-set.html", "On set", "On set and safety", "#e0a21b", "Roles, the order of a take, misfires, and what happens after.", []),
+    ("faq.html", "Questions", "Questions", "#8e5cf0", "Does it hurt? What does it cost? Can I do it myself?", []),
+]
+HB_ICON = {'history.html':'clock','device.html':'layers','digital.html':'screen','blood.html':'drop','costume.html':'jacket','on-set.html':'clap','faq.html':'q'}
+NAV = [("index.html#behind", "Behind the scenes", True), ("portfolio.html", "Portfolio", False),
+       ("get-it-done.html", "Get it done", False), ("kit.html", "The kit", False), ("about.html", "About", False)]
+
+# ---------------------------------------------------------------- art
+
+ICON = {
+ "clock": '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+ "layers": '<path d="M12 3 3 8l9 5 9-5-9-5Z"/><path d="m3 13 9 5 9-5"/>',
+ "screen": '<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/>',
+ "drop": '<path d="M12 3s6 7 6 11a6 6 0 0 1-12 0c0-4 6-11 6-11Z"/>',
+ "jacket": '<path d="M8 3 4 6v15h5v-9M16 3l4 3v15h-5v-9M8 3l4 4 4-4M12 7v14"/>',
+ "clap": '<path d="M3 10h18v10H3zM3 10l2-6 16 2-1 4"/><path d="M8 4.5 7 10M13 5l-1 5"/>',
+ "q": '<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5v.7"/><circle cx="12" cy="17" r=".6" fill="currentColor"/>',
+ "gear": '<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/>',
+ "play": '<path d="M8 5v14l11-7z" fill="currentColor"/>',
+ "pin": '<path d="M12 21s7-6.5 7-12a7 7 0 0 0-14 0c0 5.5 7 12 7 12Z"/><circle cx="12" cy="9" r="2.5"/>',
+ "wrench": '<path d="M14.5 6.5a4 4 0 0 0 5 5L12 19a2.1 2.1 0 0 1-3-3l7.5-7.5"/><path d="M14.5 6.5 17 4l3 3-2.5 2.5"/>',
+ "chat": '<path d="M4 5h16v11H9l-5 4z"/>',
+}
+def icon(k, size=22):
+    return f'<svg class="ico" viewBox="0 0 24 24" width="{size}" height="{size}" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{ICON[k]}</svg>'
+def leaf(x, y, ang, s):
+    return (f'<path d="M0 0 C{4*s:.1f} {-3.2*s:.1f} {10*s:.1f} {-3.4*s:.1f} {15*s:.1f} 0 C{10*s:.1f} {3.4*s:.1f} {4*s:.1f} {3.2*s:.1f} 0 0Z" '
+            f'transform="translate({x:.1f} {y:.1f}) rotate({ang:.1f})"/>')
+
+def laurel_branch():
+    """Left branch: stem arcs from bottom centre up the left side; leaves alternate outward and inward."""
+    out, cx, cy, r = [], 60, 58, 46
+    a0, a1 = 100, 250                      # degrees around centre (90 = bottom)
+    out.append(f'<path d="M{cx + r*math.cos(math.radians(a0)):.1f} {cy + r*math.sin(math.radians(a0)):.1f} '
+               f'A{r} {r} 0 0 1 {cx + r*math.cos(math.radians(a1)):.1f} {cy + r*math.sin(math.radians(a1)):.1f}" fill="none" stroke="url(#gold)" stroke-width="1.6" stroke-linecap="round"/>')
+    n = 9
+    for i in range(n):
+        t = i / (n - 1)
+        a = math.radians(a0 + (a1 - a0) * t)
+        x, y = cx + r * math.cos(a), cy + r * math.sin(a)
+        tang = math.degrees(a) + 90          # direction of travel along the arc
+        s = 1.25 - 0.55 * t
+        out.append(leaf(x, y, tang - 38, s))            # outer leaf
+        if i < n - 1:
+            out.append(leaf(x, y, tang + 30, s * .85))  # inner leaf
+    # berry tip
+    a = math.radians(a1 + 4)
+    out.append(leaf(cx + r*math.cos(a), cy + r*math.sin(a), math.degrees(a) + 90, .7))
+    return ''.join(out)
+
+LAUREL_DEFS = ('<defs><linearGradient id="gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6dc8a"/>'
+               '<stop offset=".55" stop-color="#d9a93f"/><stop offset="1" stop-color="#a8752a"/></linearGradient></defs>')
+
+def laurel(side):
+    tr = '' if side == 1 else ' transform="translate(120 0) scale(-1 1)"'
+    return (f'<svg class="laurel" viewBox="0 0 120 120" aria-hidden="true">{LAUREL_DEFS}'
+            f'<g fill="url(#gold)"{tr}>{laurel_branch()}</g></svg>')
+
+def billing(top, mid, bot=""):
+    return (f'<div class="bill">{laurel(1)}<div class="bt"><small>{top}</small><b>{mid}</b>'
+            + (f'<small>{bot}</small>' if bot else '') + f'</div>{laurel(-1)}</div>')
+
+def logo_svg(size=34):
+    """ECG electrode patch symbol: foam pad with tab, gel ring, snap stud."""
+    return (f'<svg viewBox="0 0 48 48" width="{size}" height="{size}" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1">'
+            '<stop offset="0" stop-color="#418FDE"/><stop offset=".33" stop-color="#8e5cf0"/><stop offset=".67" stop-color="#ff6fae"/>'
+            '<stop offset="1" stop-color="#FF8A3D"/></linearGradient><radialGradient id="stud" cx=".38" cy=".35" r=".7"><stop offset="0" stop-color="#ffffff"/>'
+            '<stop offset=".5" stop-color="#c3cbd9"/><stop offset="1" stop-color="#7d889d"/></radialGradient></defs>'
+            '<path d="M24 3 C36 3 44 10 44 22 C44 34 36 42 26 43 L22 47 L20 43 C10 41 4 33 4 22 C4 10 12 3 24 3Z" fill="#fff" stroke="url(#lg)" stroke-width="3"/>'
+            '<circle cx="24" cy="22" r="11.5" fill="none" stroke="url(#lg)" stroke-width="1.6" stroke-dasharray="2.2 2.2" opacity=".8"/>'
+            '<circle cx="24" cy="22" r="7.5" fill="#e3eaf6"/><circle cx="24" cy="22" r="4.6" fill="url(#stud)" stroke="#6f7a90" stroke-width=".8"/>'
+            '<circle cx="24" cy="22" r="1.6" fill="#e0345a"/></svg>')
+
+def burst_svg(seed=3, colour="#fff", n=11):
+    random.seed(seed); parts = []
+    for k in range(n):
+        a = 2 * math.pi * k / n + random.uniform(-.2, .2); pts = [(200, 200)]; L = random.uniform(120, 190)
+        for s in range(7):
+            r = L * (s + 1) / 7; aa = a + random.uniform(-.25, .25); pts.append((200 + r * math.cos(aa), 200 + r * math.sin(aa)))
+        parts.append('<path d="M' + " L".join(f"{p[0]:.0f} {p[1]:.0f}" for p in pts) + '"/>')
+        bx, by = pts[3]; ba = a + random.choice([-1, 1]) * random.uniform(.5, .9)
+        parts.append(f'<path d="M{bx:.0f} {by:.0f} L{bx + 50 * math.cos(ba):.0f} {by + 50 * math.sin(ba):.0f}"/>')
+    return (f'<svg class="burst" viewBox="0 0 400 400" aria-hidden="true"><g fill="none" stroke="{colour}" stroke-width="3" stroke-linecap="round" '
+            f'stroke-linejoin="round" stroke-dasharray="9 5">' + ''.join(parts) + f'</g><circle cx="200" cy="200" r="14" fill="{colour}"/></svg>')
+
+KIT_SVG = ('<svg class="kitart" viewBox="0 0 640 420" aria-hidden="true"><defs>'
+  '<linearGradient id="kg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#418FDE"/><stop offset=".4" stop-color="#8e5cf0"/><stop offset=".75" stop-color="#ff6fae"/><stop offset="1" stop-color="#FF8A3D"/></linearGradient>'
+  '<linearGradient id="kb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#26324a"/><stop offset="1" stop-color="#121a2b"/></linearGradient></defs>'
+  '<ellipse cx="320" cy="380" rx="250" ry="22" fill="#000" opacity=".35"/>'
+  '<rect x="120" y="150" width="250" height="200" rx="28" fill="url(#kb)" stroke="#3a4866"/>'
+  '<rect x="145" y="175" width="120" height="70" rx="10" fill="#0b1220" stroke="#2f3c58"/>'
+  '<path d="M152 215 H178 L186 196 L196 232 L208 186 L218 222 L226 210 H258" fill="none" stroke="url(#kg)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>'
+  '<circle cx="320" cy="200" r="22" fill="#ff6f8f"/><circle cx="320" cy="200" r="28" fill="none" stroke="#ff6f8f" opacity=".35" stroke-width="4"/>'
+  '<g fill="#2f3c58">' + ''.join(f'<rect x="{150+i*34}" y="280" width="22" height="40" rx="6"/>' for i in range(6)) + '</g>'
+  '<g fill="none" stroke="url(#kg)" stroke-width="4" stroke-linecap="round">'
+  '<path d="M370 300 C430 300 430 120 520 120"/><path d="M370 315 C450 315 460 210 540 210"/><path d="M370 330 C470 330 480 300 550 300"/></g>'
+  '<g fill="#e9eef8">' + ''.join(f'<circle cx="{x}" cy="{y}" r="15"/>' for x, y in [(530, 120), (550, 210), (560, 300)]) + '</g>'
+  '<g fill="#ff6f8f">' + ''.join(f'<circle cx="{x}" cy="{y}" r="5"/>' for x, y in [(530, 120), (550, 210), (560, 300)]) + '</g></svg>')
+
+# ---------------------------------------------------------------- content helpers
+def fig(srcf, cap, cls=""):
+    return f'<figure class="fig {cls}"><img src="img/{srcf}" alt="{cap}" loading="lazy"><figcaption>{cap}</figcaption></figure>'
+def slot(title, note):
+    return f'<figure class="fig"><div class="slot"><b>{title}</b>{note}</div></figure>'
+def take(text, title="Jon's take"):
+    return f'<aside class="take"><img src="img/jon.jpg" alt=""><div><span class="tlabel">{title} <em>opinion</em></span>{text}</div></aside>'
+def tldr(items):
+    return '<div class="tldr"><span class="badge">TL;DR</span><ul>' + ''.join(f'<li>{i}</li>' for i in items) + '</ul></div>'
+def video(vid, title, sub, thumb=None):
+    bg = f' style="background-image:linear-gradient(0deg,rgb(8 12 24/.75),rgb(8 12 24/.15)),url(img/{thumb})"' if thumb else ''
+    return (f'<div class="video"><div class="vthumb"{bg}><span class="play" aria-hidden="true">&#9654;</span><span class="vid">{vid}</span>'
+            f'<span class="soon">Coming soon</span></div><div><b>{title}</b><span>{sub}</span></div></div>')
+def guess(t="guess"):
+    return f' <span class="guess">{t}</span>'
+def facts(label="Facts"):
+    return f'<span class="flabel">{label}</span>'
+def src(t):
+    return f'<p class="sources"><b>Sources.</b> {t}</p>'
+def otp(items):
+    return '<nav class="otp"><b>On this page</b>' + ''.join(f'<a href="#{a}">{t}</a>' for a, t in items) + '</nav>'
+def sec(inner, cls="", id_=""):
+    i = f' id="{id_}"' if id_ else ''
+    return f'<section class="{cls}"{i}><div class="w">{inner}</div></section>'
+def prose(inner, aside=""):
+    return f'<section><div class="w cols"><article class="prose">{inner}</article><aside class="side">{aside}</aside></div></section>'
+
+def nextprev(fname):
+    files = [h[0] for h in HB]
+    if fname not in files:
+        return ""
+    i = files.index(fname)
+    prev = (HB[i-1][0], HB[i-1][2]) if i > 0 else ("index.html#behind", "Behind the scenes")
+    nxt = (HB[i+1][0], HB[i+1][2]) if i < len(HB) - 1 else ("get-it-done.html", "Get it done")
+    return (f'<nav class="np w"><a href="{prev[0]}"><small>Previous</small>{prev[1]}</a>'
+            f'<a class="r" href="{nxt[0]}"><small>Next</small>{nxt[1]}</a></nav>')
+
+def header(cur):
+    items = []
+    for f, t, dd in NAV:
+        ac = ' aria-current="page"' if f == cur or (dd and cur in [h[0] for h in HB]) else ''
+        if dd:
+            sub = ''.join(f'<a href="{h[0]}" style="--a:{h[3]}"><i>{icon(HB_ICON[h[0]], 18)}</i><span>{i+1}. {h[2]}<small>{h[4]}</small></span></a>'  for i, h in enumerate(HB))
+            items.append(f'<div class="dd"><a href="{f}"{ac}>{t} <span class="car" aria-hidden="true">&#9662;</span></a><div class="ddm"><div class="ddin">{sub}</div></div></div>')
+        else:
+            items.append(f'<a href="{f}"{ac}>{t}</a>')
+    return (f'<div class="preview">Private preview · working title · placeholder email</div>'
+            f'<header class="site"><div class="w"><a class="logo" href="index.html">{logo_svg()}<span>The Squib<b> Handbook</b></span></a>'
+            f'<button class="mtog" aria-label="Menu" aria-expanded="false">&#9776;</button><nav class="main">{"".join(items)}</nav></div></header>')
+
+def footer():
+    hb = ''.join(f'<a href="{h[0]}">{h[2]}</a>' for h in HB)
+    return (f'<footer><div class="w fgrid"><div><a class="logo" href="index.html">{logo_svg()}<span>The Squib<b> Handbook</b></span></a>'
+            f'<p>Everything about blood squibs and how the effect is made behind the scenes.</p><p class="mut">{EMAIL}</p></div>'
+            f'<div><b>Behind the scenes</b>{hb}</div><div><b>Site</b>'
+            + ''.join(f'<a href="{f}">{t}</a>' for f, t, _ in NAV) + '<a href="legal.html">Privacy and terms</a>'
+            + '</div></div><div class="w fine">This site explains how effects are done. It is not a build guide for pyrotechnics: live charges are licensed work. '
+            'Some text is paraphrased from Wikipedia articles under CC BY-SA 4.0.</div></footer>')
+
+def hero(title, kicker, lead, img=None, accent="#418FDE", full=False, extra="", pos="center", video_ok=False):
+    if video_ok and HERO_VIDEO:
+        bg = f'<div class="layer img" data-px=".4"><video autoplay muted loop playsinline poster="img/{img}"><source src="img/hero-loop.mp4" type="video/mp4"></video></div>'
+    elif img:
+        bg = f'<div class="layer img zoom" data-px=".4" style="background-image:url(img/{img});background-position:{pos}"></div>'
+    else:
+        bg = f'<div class="layer grad" data-px=".25" style="--a:{accent}"></div>'
+    art = '' if img else f'<div class="layer art" data-px=".55">{burst_svg(seed=len(title), colour=accent)}</div>'
+    cue = '<a class="cue" href="#start" aria-label="Scroll down"><span></span></a>' if full else ''
+    return (f'<section class="hero{" full" if full else ""}" style="--a:{accent}">{bg}<div class="layer haze" data-px=".15"></div>{art}'
+            f'<div class="shade"></div><div class="w hin"><p class="kicker">{kicker}</p><h1>{title}</h1><p class="lead">{lead}</p>{extra}</div>{cue}</section>')
+
+def page(fname, title, body, desc, search=False):
+    meta = '<meta name="claude:search" content="Blood squibs behind the scenes: how movie bullet hits are made">' if search else ''
+    html = f'''<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{title} · {NAME}</title><meta name="description" content="{desc}">{meta}
+<link rel="stylesheet" href="fonts/dinish/dinish.css"><link rel="stylesheet" href="style.css"></head>
+<body>{header(fname)}<main>{body}</main>{nextprev(fname)}{footer()}<script src="site.js"></script></body></html>'''
+    open(os.path.join(OUT, fname), "w").write(html)
+
+# ================================================================ HOME
+panels = [
+ ("Pyro", "hit-river.jpg", "#ff6f8f",
+  "The good old-fashioned way. Hidden under the costume is a blood pack with a small charge and some protective backing behind it. The charge fires, blows a hole in the costume and bursts the pack, and the blood sprays out, just like in the movies. It needs a licensed technician, and every costume is used once."),
+ ("Pneumatic", "G20_air_squib_principle.png", "#2bc0ad",
+  "Instead of a charge, a short blast of compressed air pushes the fake blood out through a hole prepared in the costume beforehand. Probably more common these days: no explosive, no licence, and you can build one yourself. The limit is that it can't tear its own hole through thick fabric."),
+ ("Digital", "G19_cgi_vs_practical.png", "#6a7dff",
+  "The blood is added in post: filmed blood composited on top, a full CGI simulation, or these days AI. Cheapest on the day and nothing can go wrong on set, but nothing physically happens either: no tear, no flinch."),
+]
+pcards = ''.join(f'<div class="pcard" style="--a:{a}"><div class="pimg" style="background-image:url(img/{im})"><span class="pname">{t}</span></div><p>{txt}</p></div>' for t, im, a, txt in panels)
+
+steps = [("Pick the costumes", "One jacket on screen is four to ten in real life: hero, backups, test, aftermath."),
+         ("Weaken the fabric", "Scored from the inside so it tears into a ragged hole, not a neat cross."),
+         ("Build the hits", "Padding, a plate, the charge or air outlet, and a blood pack. Flat as possible."),
+         ("Rig and wire", "Hits fixed inside the shell, wired or plumbed to the firing system, labelled and tested."),
+         ("Test", "A test hit on a matching costume, filmed, before the real day."),
+         ("Bang", "The same safety order every take: check, dress, check, clear, arm, countdown, fire, hold."),
+         ("Aftermath", "Photos for continuity, everything counted, costumes kept until the edit is locked.")]
+stepshtml = '<ol class="flow">' + ''.join(f'<li><b>{a}</b><span>{b}</span></li>' for a, b in steps) + '</ol>'
+chapcards = '<div class="chaps">' + ''.join(f'<a class="chap" href="{h[0]}" style="--a:{h[3]}"><span class="q">{icon(HB_ICON[h[0]])}</span><span class="n">{i+1:02d}</span><h3>{h[2]}</h3><p>{h[4]}</p></a>' for i, h in enumerate(HB)) + '</div>'
+
+home = (hero("Three ways to shoot someone", "Blood squibs · behind the scenes", "Everything about blood squibs and how the effect is made.",
+   img="hit-river.jpg", full=True, pos="30% 40%", video_ok=True,
+   extra='<div class="bills">' + billing("where", "Engineering", "meets art") + billing("shot", "In camera", "real fabric, real blood")
+         + billing("questions?", "Ask me anything") + '</div>')
+ + sec('<p class="eyebrow">Where do you want to start?</p><div class="doors">'
+   f'<a class="door" href="#three" data-open="three" style="--a:#418FDE"><span class="q">{icon("q")}</span><h3>How do people get shot in movies?</h3><p>The short answer, with pictures.</p><em>Show me</em></a>'
+   f'<a class="door" href="#behind" data-open="behind" style="--a:#ff6fae"><span class="q">{icon("gear")}</span><h3>I want to nerd out. How is it made?</h3><p>The whole process, from the costume to the device to the filming day.</p><em>Take me behind the scenes</em></a>'
+   f'<a class="door" href="#film" data-open="film" style="--a:#FF8A3D"><span class="q">{icon("play")}</span><h3>Help me get blood hits in my film</h3><p>A few options, depending on your shoot and budget.</p><em>See the options</em></a></div>', id_="start")
+ + '<div class="folds">'
+ + sec('<div class="bigblock"><div class="narrow"><p class="eyebrow">How do people get shot in movies?</p><h2>Every person shot in a movie is one of three things</h2>'
+   '<p class="lead2">Very simply: there is usually something hidden under the costume. Either a small charge or a puff of air pushes out fake blood. Or the blood isn\'t there at all, and gets added afterwards.</p></div>'
+   f'<div class="pcards">{pcards}</div><p class="center"><a class="btn" href="#behind" data-open="behind">Next: how is it made &#8594;</a></p></div>', "tint fold", "three")
+ + sec('<div class="split"><div><p class="eyebrow">How is it made?</p><h2>Let me walk you through it</h2>'
+   '<p>I love this effect. It\'s where engineering and art meet: a tiny piece of hardware, a bit of chemistry, a costume that has been quietly sabotaged, and an actor who sells it. Every part can be refined, and I\'ve spent years doing exactly that.</p>'
+   '<p>So here\'s how it\'s made, from costumes to devices to rigging and a day on set. Feel free to explore.</p>'
+   + fig("four-hits-after.jpg", "Four hits, one take.", "wideimg") + '</div>'
+   '<div class="tldr"><span class="badge">TL;DR · how it\'s made</span>' + stepshtml + '</div></div>'
+   '<h3 class="mt">Dive into any chapter</h3>' + chapcards
+   + '<p class="center"><a class="btn" href="#film" data-open="film">Next: help me get blood hits in my film &#8594;</a></p>', "fold", "behind")
+ + sec('<div class="filmcta"><div><p class="eyebrow">Help me get blood hits in my film</p><h2>There are a few options</h2>'
+   '<p>Find a licensed technician near you, go air or digital yourself, or keep an eye on the ready-to-use kit.</p></div>'
+   '<a class="btn" href="get-it-done.html">Get it done</a></div>', "tint fold", "film")
+ + '</div>'
+
+ + sec('<p class="eyebrow">From the archive</p><h2>Photos and videos</h2><div class="gallery g3">'
+   + fig("four-hits-after.jpg", "Four hits, one take. Navy rain jacket, just after.", "tallimg")
+   + fig("scrubs-after.jpg", "Six hits on scrubs. Light colours show every drop.", "tallimg")
+   + fig("hit-river.jpg", "The moment of the hit.", "tallimg") + '</div><p class="center"><a class="btn ghost" href="portfolio.html">See the portfolio</a></p>'))
+page("index.html", "Blood squibs behind the scenes", home, "Everything about blood squibs and how movie bullet hits are made behind the scenes.", search=True)
+
+# ================================================================ CHAPTER 1: BACKGROUND
+hist = (hero("Background and history", "Chapter 01", "From war films in the 1940s to today's mix of practical, air and digital.", accent=HB[0][3])
+ + prose(tldr(["Squib effects for bullet hits go back to the 1940s; condoms full of blood showed up in the 1950s.",
+               "Late-1960s films made the bloody, slow-motion bullet hit famous, and action cinema ran on squibs for decades.",
+               "CGI blood and air rigs both arrived around the 2000s; AI tools joined in the mid-2020s.",
+               "Practical hits are a selling point again, especially in indie films."])
+   + f'<h2 id="early">Early days</h2>{facts()}'
+   '<p>The word squib is old: it means a small firework. In film, small charges were used for bullet hits in war films of the 1940s; the 1943 film <i>Bataan</i> is often named as an early example. In the 1955 Polish film <i>Pokolenie</i>, a condom filled with fake blood was reportedly used to make the hit bleed, a trick that stayed standard for decades.</p>'
+   + fig("G11_history_timeline.png", "A short history. Dates to be double-checked before publishing.")
+   + f'<h2 id="classic">The classic era</h2>{facts()}'
+   '<p>The late 1960s made the bloody, slow-motion bullet hit famous. <i>Bonnie and Clyde</i> (1967) ends with a shootout that changed what audiences expected; <i>The Wild Bunch</i> reportedly used more than 3,000 squibs. From the 1970s to the 1990s squibs were everywhere: <i>The Terminator</i>, <i>Goodfellas</i>, <i>The Matrix</i>, even music videos.</p>'
+   '<p>Industry estimates suggest something like 130,000 squibs are used a year. A record often quoted is a stunt performer taking 157 of 160 squibs that fired in one take, in 2005.</p>'
+   + f'<h2 id="modern">Patents, packs and air</h2>{facts()}'
+   '<p>From the early 1990s people patented improvements: pre-assembled hits that rig faster, safer initiators, and pneumatic designs. Classic squibs contain lead compounds, and lead-free alternatives exist.</p>'
+   '<p>Around the 2000s, two things arrived: CGI blood, cheap on the day and with no licence needed, and pneumatic rigs that push blood with compressed air. In the mid-2020s, AI tools started generating hits and blood too. Many productions now mix practical close-ups with digital background hits.</p>'
+   + take('<p>From what I hear, practical hits are becoming a selling point again, especially in indie films. Audiences can tell, and "we did it for real" is a story in itself.</p>', "Jon\'s take: practical is back")
+   + f'<h2 id="sources">Patents and further reading</h2>{facts("Sources")}'
+   '<p>A few published patents that show how people have approached the problem over the years. All are public documents.</p>'
+   '<ul class="t refs"><li><a href="https://patents.google.com/patent/US4917372A/en">US4917372A</a>, "Liquid-containing illusory device"</li>'
+   '<li><a href="https://patents.google.com/patent/US6093475">US6093475A</a>, "Bleeding costume element"</li>'
+   '<li><a href="https://patents.google.com/patent/US20080070476A1/en">US20080070476A1</a>, Warshaw, "Pneumatic blood-hit effect"</li>'
+   '<li><a href="https://patents.google.com/patent/WO2015081447A1/en">WO2015081447A1</a> / US9533237B2, Testa, "Device for a special effect explosion or burst"</li>'
+   '<li><a href="https://patents.google.com/patent/US20160169637A1/en">US20160169637A1</a>, Eng, "Impact activated explosion simulator"</li>'
+   '<li><a href="https://patents.google.com/patent/US11359894B2/en">US11359894B2</a> (also EP3753917), Nefzer, "Bullet hit squib and method for manufacturing"</li>'
+   '<li>RU2009443C1, RU2402740C1, DE10164381B4 (as cited on Wikipedia)</li>'
+   '<li>Wikipedia: <a href="https://en.wikipedia.org/wiki/Bullet_hit_squib">Bullet hit squib</a> and <a href="https://en.wikipedia.org/wiki/Dead-character_costume">Dead-character costume</a></li></ul>'
+   + take('<p>Every generation solved the same problem with what they had: condoms, then plastic pouches, then air, now 3D printing. That\'s the spirit of this site too.</p>')
+   + src("Wikipedia, \"Bullet hit squib\" (paraphrased, CC BY-SA 4.0); patents via Google Patents. Record and usage figures as reported there; not independently checked."),
+   otp([("early", "Early days"), ("classic", "The classic era"), ("modern", "Patents, packs and air"), ("sources", "Patents and reading")])))
+page("history.html", HB[0][2], hist, "A short history of the bullet hit squib.")
+
+# ================================================================ CHAPTER 2: DEVICE
+dv = (hero("What is a squib: the device", "Chapter 02", "A small sandwich hidden under the costume, and the two ways to make it go: a charge or a puff of air.", img="thumb-how-made.jpg", accent=HB[1][3], pos="20% 40%")
+ + prose(tldr(["Strictly, a squib is the small electrical charge. On set, people call the whole hit a squib.",
+               "A hit is a sandwich: padding, a plate, something that pushes (a charge or air), a blood pack, under a weakened costume.",
+               "Pyro tears its own hole, and the costume is destroyed afterwards.",
+               "Air needs a hole prepared in the costume beforehand, but no explosive and no licence.",
+               "The art is building it thin and flat, so nothing shows through the fabric."])
+   + f'<h2 id="illusion">The illusion</h2>{facts()}'
+   '<p>A real bullet makes a small, messy hole and often little visible blood. Films show something bigger: the fabric bursts, blood catches the light, and a stream runs down. It isn\'t realistic. It\'s readable, so the audience understands instantly.</p>'
+   + fig("G01_squib_layers.png", "What's under the costume. Illustration, not to scale.")
+   + f'<h2 id="parts">The parts</h2>{facts()}'
+   '<ul class="t"><li><b>The push.</b> A small electrically fired charge (pyro), or a tube that delivers a pulse of air (pneumatic).</li>'
+   '<li><b>A plate.</b> Between the push and the body. It protects the wearer and sends the energy outwards.</li>'
+   '<li><b>Padding.</b> Foam behind the plate, often two densities.</li><li><b>The blood pack.</b> A sealed plastic pouch, traditionally a condom.</li>'
+   '<li><b>Wiring or tubing</b> to the firing system.</li><li><b>The costume,</b> weakened from the inside.</li></ul>'
+   '<table><tr><th>Typical numbers</th><th></th></tr><tr><td>Blood per hit</td><td>10 to 30 ml common; up to about 40 ml for a big hit</td></tr>'
+   '<tr><td>Size of a finished hit</td><td>Around 100 × 50 × 25 mm, about 50 to 100 g</td></tr><tr><td>Prep time</td><td>10 to 20 minutes per hit</td></tr>'
+   '<tr><td>Cost (pyro)</td><td>Roughly $20 to $60 per squib and $150 to $300 per finished hit; a take with ten hits can run from about $7,000 to $40,000 with crew and costumes</td></tr></table>'
+   + f'<h2 id="challenge">The challenge: thin and flat</h2>{facts()}'
+   '<p>The costume is pressed against the body, and against everything taped to it. Any lump, hard edge or step in thickness shows through the fabric as a bulge, especially on thin or tight clothes, and the audience reads it before the hit even fires. So the craft is in making the sandwich as thin and flat as possible, with soft edges that fade into the body, while still protecting the wearer and pushing the blood out.</p>'
+   + take('<p>This is the part I enjoy most. It\'s where engineering and art meet: every millimetre counts, and the best hit is the one nobody sees until it goes.</p>')
+   + f'<h3 id="other">Other ways people have done it</h3>{facts()}'
+   '<p>Before and alongside squibs: hits pulled open with fishing line, electric matches instead of squibs for very small hits, and lead-free initiators such as silver azide in place of the classic lead compounds.</p>'
+   + f'<h2 id="pyro">2.1 The pyro squib</h2>{facts()}'
+   '<div class="note"><b>About the charge.</b> Squib charges are bought ready-made from licensed suppliers; nobody makes their own. This section is about everything built around it: the sandwich that turns a small pop into a bullet hit. Firing it is licensed work.</div>'
+   '<p>The charge sits on the plate, behind the blood pack. A short pulse of current fires it; the plate sends the push outwards, the pack bursts, the fabric opens along its weak spot, and blood sprays, then keeps running. Charges come in standard sizes, measured in grains, and the rule is always the smallest that does the job.</p>'
+   '<p>Where the charge sits against the pack changes the look. Under the pack: a fine mist. At the bottom of a long pack: a burst, then a stream. Pressed against the costume: a rip and a run.</p>'
+   + f'<h3 id="pyrobuild">Build process</h3>{facts("How the sandwich goes together")}'
+   '<ol class="steps"><li><b>Backing.</b> Cut the foam and the strike plate to size.</li><li><b>Carrier.</b> The 3D-printed carrier goes on the plate; the bought charge and its igniter are fitted by the licensed technician.</li>'
+   '<li><b>Pack.</b> Fill and heat-seal the blood pack, spray the front red.</li><li><b>Assemble.</b> Pack on top, taped down with a window left over the charge.</li>'
+   '<li><b>Wire and test.</b> Lead out, labelled, circuit tested.</li></ol>'
+   + fig("carrier-stack.png", "My single-use carrier, exploded: foam, strike plate, carrier, lid, 40 ml long pack. Render.")
+   + take('<p>Commercial pre-made hits are expensive and slow to rig in quantity, so I designed a small 3D-printed carrier: load, close, tape in, fire, bin. I like a long thin pack worn charge-end down: a sharp burst, then the rest keeps streaming. And everything as flat as possible, because every millimetre shows through the fabric.</p>')
+   + video("V17", "Test day 1: a four-hit jacket", "Mannequin first, then me", "four-hits-after.jpg")
+   + f'<h2 id="pneumatic">2.2 The pneumatic squib and make your own</h2>{facts()}'
+   '<p>An air supply (a small CO2 cartridge, a tank or a compressor) feeds a regulator that sets the pressure. An electric valve opens for a fraction of a second and a thin tube carries the pulse under the costume to the hit point, where it pushes the blood out through a pre-cut, disguised hole.</p>'
+   + fig("G20_air_squib_principle.png", "How an air squib works.")
+   + '<table><tr><th></th><th>Pyro</th><th>Air</th></tr><tr><td>Makes its own hole</td><td>Yes</td><td>No, needs a prepared hole</td></tr>'
+   '<tr><td>Licence</td><td>Yes</td><td>No</td></tr><tr><td>Costume afterwards</td><td>Torn, used once</td><td>Pre-cut hole</td></tr>'
+   '<tr><td>Cost per hit</td><td>High</td><td>Low' + guess() + '</td></tr><tr><td>Actor feels</td><td>A real jolt</td><td>Softer</td></tr></table>'
+   + take('<p>For most small productions air is the way to go: safer, anyone can use it, and you can do ten takes in an afternoon. I still love pyro for the tear.</p>')
+   + f'<h3 id="build">Make your own</h3>{facts("Build process, overview")}'
+   '<p>My own rig is a small unit (gas, regulator, valves and battery) that hooks onto the costume, with thin tubes running to each hit. Keep it simple.</p>'
+   '<ol class="steps"><li><b>Air.</b> A regulated supply at a few bar, with a relief valve and a gas-on switch.</li>'
+   '<li><b>Valves.</b> Small 12 V valves that vent when unpowered, one per hit.</li><li><b>Firing.</b> The same firing box as for pyro, in air mode.</li>'
+   '<li><b>Tubes.</b> Thin tubing routed inside the lining.</li><li><b>The hit point.</b> Where the air meets the blood. Still in testing; the full guide comes when it\'s ready.</li>'
+   '<li><b>The costume.</b> Holes cut and disguised beforehand.</li></ol>'
+   '<div class="soonbox"><span class="badge warm">Coming soon</span><h3>The full build guide</h3><p>Parts list, step-by-step photos and a video once testing is done.</p></div>'
+   + video("V22", "Air squibs, part 1", "How they work and the first tests")
+   + '<a class="buyone" href="kit.html"><span class="badge warm">Collecting interest</span><b>Rather buy one?</b><span>A ready-to-use air squib kit, if enough people want one.</span></a>'
+   + src("Wikipedia, \"Bullet hit squib\" (paraphrased); my craft notes, build logs and rig design notes. Pressures and costs are first estimates."),
+   otp([("illusion", "The illusion"), ("parts", "The parts"), ("challenge", "Thin and flat"), ("pyro", "2.1 Pyro"), ("pneumatic", "2.2 Pneumatic and make your own")])
+   + '<div class="sidecard"><b>Rather buy one?</b><a href="kit.html">The kit (register interest)</a></div>'))
+page("device.html", HB[1][2], dv, "What a bullet hit squib is: pyro and pneumatic devices, fake blood and packs.")
+
+# ================================================================ CHAPTER 3: DIGITAL
+dg = (hero("Digital hits", "Chapter 03", "Blood added after the shoot. Sometimes exactly the right call.", accent=HB[2][3])
+ + prose(tldr(["2D: real blood filmed separately and composited on top. Cheap and common.",
+               "3D: blood simulated in software and lit to match. Close to real, but slow and skilled work.",
+               "AI tools now generate blood and wounds too. Hybrid: a practical hit on set, digital extras later."])
+   + f'<h2 id="kinds">The kinds</h2>{facts()}'
+   '<p><b>2D composite.</b> Libraries of filmed blood sprays layered over the shot. Fast and affordable, but the blood doesn\'t follow the body or the light unless an artist works on it.</p>'
+   '<p><b>3D simulation.</b> Blood simulated as a fluid and rendered to match the camera. Excellent when done well, expensive per shot.</p>'
+   '<p><b>AI.</b> Generative tools can add hits, blood and torn fabric to footage. Quick to try; consistency between shots is the hard part.</p>'
+   '<p><b>Hybrid.</b> A squib or air hit gives the real tear and reaction; post adds blood, or removes a hole that fired early or a bulge that shows.</p>'
+   + fig("G19_cgi_vs_practical.png", "Practical vs two kinds of CGI blood.")
+   + f'<h2 id="when">When digital makes sense</h2>{facts()}'
+   '<ul class="t"><li>No budget or time for duplicate costumes.</li><li>Locations where no charge or mess is allowed.</li><li>Many background hits nobody looks at closely.</li><li>Shots where the actor can\'t safely wear a rig.</li></ul>'
+   + take('<p>I\'m not anti-CGI. If digital gets you 80% of the effect for 20% of the cost, that\'s a fair choice. What I miss is the physics: real fabric tearing, the spray catching a backlight, the actor actually jumping. Practical on the close-ups, digital on the rest.</p>')
+   + src("My notes; general industry practice."),
+   otp([("kinds", "The kinds"), ("when", "When it makes sense")])))
+page("digital.html", HB[2][2], dg, "Digital blood hits: composites, simulations, AI and hybrids.")
+
+
+# ================================================================ CHAPTER 4: BLOOD
+bl = (hero("Fake blood", "Chapter 04", "Thin and bright for a mist, thick and dark for a run. And a pack that lets it out at the right moment.", img="scrubs-after.jpg", accent=HB[3][3], pos="center 45%")
+ + prose(tldr(["Stage blood is mostly water, colouring and a thickener, with a little white pigment so it reads on dark clothes.",
+               "10 to 30 ml per hit is common, up to about 40 ml. A long thin pack gives a burst, then a stream.",
+               "Light costumes show every drop; avoid red. It stains, so plan the clean-up."])
+   + f'<h2 id="recipe">What it\'s made of</h2>{facts()}'
+   '<p>Stage blood usually starts with water and red food colouring, a touch of other colours for shade, a thickener, and a little white pigment so it reads dense on dark fabric. Thin bright blood mists in backlight; thick dark blood strings and looks heavy. Salt stops it freezing in the cold. Hair gel gives a "wet" look that stays dry for aftermath costumes.</p>'
+   + f'<h2 id="recipes">A few starting recipes</h2>{facts("Starting points")}'
+   '<p>Test every batch on a scrap of the real costume, under the real light. Quantities are starting points' + guess('tweak by test') + '.</p>'
+   '<div class="recipes"><div class="recipe" style="--a:#ff6f8f"><b>Thin squib blood</b><span>For a mist and a fast run</span><ul><li>250 ml water</li><li>2 to 3 tsp red food colouring</li><li>1 drop blue or green, to darken</li><li>A few drops of washing-up liquid, helps it flow and wash out</li></ul></div>'
+   '<div class="recipe" style="--a:#e0345a"><b>Running blood</b><span>Heavier, strings and runs down</span><ul><li>200 ml water</li><li>100 ml glucose or corn syrup</li><li>Red food colouring to taste, 1 drop blue</li><li>A pinch of cocoa, or a tiny bit of white pigment, for an opaque look on dark fabric</li></ul></div>'
+   '<div class="recipe" style="--a:#8e5cf0"><b>Aftermath "wet" look</b><span>Looks wet, stays dry for hours</span><ul><li>Clear hair gel</li><li>Red food colouring, a touch of blue</li><li>Dab into the holes and runs on the aftermath costume</li></ul></div></div>'
+   '<p class="small mut">Cold shoots: add salt, roughly 20 to 30% by weight, so it doesn\'t freeze. Sugar-based blood is sticky; plan for wipes.</p>'
+   f'<h2 id="packs">The pack</h2>{facts()}<p>Packs are heat-sealed plastic pouches; condoms are the old Hollywood way, pouches lie flatter. Spraying the pack and the front red makes the open hole read as a wound. Make them a few days to a few weeks ahead: the plastic slowly lets water through.</p>'
+   f'<h2 id="colour">Does it show?</h2>{facts()}<p>Light colours show every drop. Dark fabrics need backlight or more opaque blood. Avoid red costumes. On waterproof shells, use it thicker. And plan the clean-up: it stains skin, base layers and floors.</p>'
+   + take('<p>My standard is a long rectangular pack of about 40 ml with the sealed end over the charge. A pouch shrinks in width and length as you fill it, so I cut it bigger than you\'d think.</p>')
+   + video("V02", "What makes a hit look real", "Six variables, side by side")
+   + src("My craft notes and tests; Wikipedia \"Bullet hit squib\" for typical amounts."),
+   otp([("recipe", "What it's made of"), ("recipes", "Recipes"), ("packs", "The pack"), ("colour", "Does it show?")])))
+page("blood.html", HB[3][2], bl, "Fake blood for squibs: what it is, how much, packs, colours.")
+
+# ================================================================ CHAPTER 5: COSTUME AND RIGGING
+co = (hero("Costume prep and rigging", "Chapter 05", "One jacket on screen is four or more in real life. Each one is quietly sabotaged from the inside, then wired up.", img="scrubs-before.jpg", accent=HB[4][3], pos="center 30%")
+ + prose(tldr(["Buy duplicates: hero, backup, test, rehearsal, stunt, spare. Six to ten for a main character.",
+               "Thick fabric is weakened from the inside so it tears into a ragged hole, not a neat cross.",
+               "Hits start on the chest, fixed inside the shell; wires run to one exit, labelled and tested.",
+               "Fire with a proper system: key, arm, test, two-hand fire, a countdown you can stop."])
+   + f'<h2 id="choose">Choosing garments</h2>{facts()}'
+   '<p>It starts with the script and the character. The writer and director decide who gets shot and when; the costume designer picks what the character wears for the story. Then wardrobe and the effects team source duplicates of that exact garment and prepare them. When there\'s a choice, some garments make the effect much easier:</p>'
+   '<p>Jackets are easiest: comfortable, they hide several hits and the wiring, and they swap quickly. Waterproof shells keep blood on the outside so you can wipe and reuse them. Down jackets give the hole depth. Thin, tight clothes like cycling jerseys need the flattest possible hit and less blood. Real brands read as real; big productions may need clearance, and logos are easy to remove in post.</p>'
+   + take('<p><b>Why I like down jackets:</b> the puff and the baffles give the hole real depth, and a bit of down in the air sells the hit. The downside is bulk and mess.</p>'
+          '<p><b>Why I like cycling kits:</b> ex-pro team kits are cheap, you can get two dozen identical pieces, they\'re thin so they show everything, and they look fantastic on camera. They\'re also the hardest to hide a rig under, which I enjoy.</p>', "Jon's take: down jackets and cycling kits")
+   + f'<h2 id="dupes">How many you need</h2>{facts()}' + fig("G02_four_jackets.png", "One jacket on screen = four jackets: clean, hit, aftermath, spare.")
+   + '<p>Hero, hero backup, test, rehearsal, a few stunt pieces, plus spares and an aftermath piece. Extras with a few hits need two or three each. Plan for one take, do two, and treat the rest as insurance. Squibs cost far more than jackets, so buy plenty, secondhand, months ahead.</p>'
+   + f'<h2 id="rehearse">Rehearsing without a hit</h2>{facts()}'
+   '<p>Rehearsals happen in a clean duplicate with no live hits, sometimes with a dry stand-in such as powder so the actor and camera can time the moment. For quick, cheap wounds there is also the old trick of a painted tulle or mesh patch, glued on as a pre-made hole.</p>'
+   + f'<h2 id="weaken">Weakening the fabric</h2>{facts()}'
+   '<p>Thin fabric can be used as it is. Thick fabric is scored from the inside so the outside looks untouched. A plain cut opens like a neat plus sign, which reads as fake. Holes are typically about 50 mm across. Reusable jackets can be cut fully, held closed from behind and repaired later. Test the tear somewhere hidden first.</p>'
+   + fig("G04_cross_vs_burst.png", "A hand cut opens in a plus sign; a perforated burst tears into a ragged hole.")
+   + fig("burst-patterns.png", "Laser-perforated burst patterns I'm testing, 35 to 65 mm.")
+   + f'<h2 id="place">Placing the hits</h2>{facts()}'
+   '<p>The chest reads best. Then abdomen, torso and arms; keep away from the face. Avoid seams, stitching and where the hood hangs. Space hits so they look random and leave room for the blood to run.</p>'
+   '<div class="g3">' + fig("G14a_hit_map_4.png", "Four hits.") + fig("G14b_hit_map_8_jersey.png", "Eight on a jersey.") + fig("G14c_hit_map_20.png", "Twenty.") + '</div>'
+   + take('<p>My favourite: one each side of the chest first, then build out from there.</p>')
+   + f'<h2 id="mount">Mounting and wiring</h2>{facts()}'
+   '<p>Hits go upright on the inside of the outer shell, reached through the lining, a back zip or pockets; on down jackets clear the down from that baffle first. Fix them with hook-and-loop pads or glue and tape around the edges, never over the spot that has to burst. All lines run to one exit with a taped loop for strain relief. Label every wire and log it. Keep closures fastened so the costume hangs as it will on camera.</p>'
+   + f'<h2 id="fire">Firing systems</h2>{facts()}'
+   '<p>A good firing system has a key, an arm step separate from fire, a circuit test with a proper meter, a fire action that needs two hands, and a countdown you can abort. Cheap consumer radio remotes are best avoided for live work.</p>'
+   + f'<h3 id="app">What I\'m developing: a phone-controlled system</h3>{facts("Work in progress")}'
+   '<p>A phone app talks over Wi-Fi to small firing boxes (little IoT devices) near the actor. Each box handles up to 24 channels, for pyro or air. The app shows each circuit, lets you test it, arm with a key, run single hits or timed sequences, and fire with a two-step action and a countdown you can cancel. It runs on AA batteries and simple plug-in cards, so it\'s easy to fix on set.</p>'
+   + slot("App screenshots", "Coming once the first version runs")
+   + take('<p>I wanted one system that does pyro and air, that I can fix with a screwdriver on set, and that makes the safety steps impossible to skip. So I\'m building it.</p>')
+   + f'<h2 id="camera">Light and camera</h2>{facts()}'
+   '<p>Backlight catches the spray; a soft angled key makes tears look 3D. Cover it wide, mid, tight on the hit, and on the face. Several cameras on one take, plus slow motion, stretch a two-second moment. The bang is replaced in post with gunshot, body-hit and fabric-rip sounds.</p>'
+   + video("V03", "Costume prep and selection", "Why a two-second shot needs ten jackets", "scrubs-before.jpg")
+   + video("V08", "Getting shot 20 times: I built a phone-controlled firing box", "The firing box build")
+   + src("Wikipedia, \"Dead-character costume\" (paraphrased, CC BY-SA 4.0); my craft notes; firing box design notes."),
+   otp([("choose", "Choosing garments"), ("dupes", "How many"), ("rehearse", "Rehearsing"), ("weaken", "Weakening"), ("place", "Placing hits"), ("mount", "Mounting and wiring"), ("fire", "Firing systems"), ("app", "My phone system"), ("camera", "Light and camera")])))
+page("costume.html", HB[4][2], co, "Preparing and rigging costumes for bullet hits.")
+
+# ================================================================ CHAPTER 5: ON SET
+os_ = (hero("On set and safety", "Chapter 06", "Calm, boring, and the same every time. That's what a good squib day looks like.", img="four-hits-after.jpg", accent=HB[5][3], pos="center 30%")
+ + prose(tldr(["The pyrotechnician is the only one who touches live work; the 1st AD or safety officer runs the set.",
+               "Every take follows the same order: check, dress, check, clear, arm, countdown, fire, hold.",
+               "If something doesn't fire, everyone stays put and waits. Keep every costume until the edit is locked."])
+   + f'<h2 id="roles">Who does what</h2>{facts()}'
+   '<p>A safety officer or 1st AD, the licensed pyrotechnician (the only authority on live work), wardrobe, a medic, camera, and the actor. Everyone knows the plan before the first take. Eye protection and earplugs for the actor, and a clear zone around them.</p>'
+   + f'<h2 id="day">What a squib day looks like</h2>{facts("A typical shoot")}'
+   '<div class="daybox"><div><b>A few days before</b><p>A test hit on a matching costume, filmed and checked with the director. The risk assessment is written, permits sorted, costumes rigged, numbered and logged.</p></div>'
+   '<div><b>The morning</b><p>Every circuit checked as it arrives. A safety briefing for the whole crew: where the hits are, where everyone stands, what the words are.</p></div>'
+   '<div><b>Rehearsal</b><p>The actor rehearses in a clean jacket, no live hits. Camera finds the angles; the actor learns when it goes.</p></div>'
+   '<div><b>The take</b><p>The actor dresses in the live costume as late as possible. Check again, clear the set, arm, countdown, fire, hold. Then everyone waits for "clear".</p></div>'
+   '<div><b>After</b><p>Continuity photos, everything counted, the actor cleaned up, the next costume ready. Then it all happens again.</p></div></div>'
+   + f'<h2 id="risk">The risk assessment</h2>{facts()}'
+   '<p>Every job starts with one. It isn\'t paperwork for its own sake: it\'s where you think through what could go wrong and what you\'ll do about it. What gets considered:</p>'
+   '<ul class="t two"><li>Charge size and the smallest that does the job</li><li>Distance from face, eyes and ears</li><li>Hearing and eye protection</li><li>Padding and plates for the wearer</li><li>Fire, sparks and debris</li><li>Slippery floors from blood</li><li>The actor\'s health, comfort and consent</li><li>Crew and camera positions</li><li>Misfires and how to make safe</li><li>Storage and transport</li><li>Weather and location rules</li><li>First aid and emergency plan</li></ul>'
+   '<p>I keep templates for the risk assessment, checklists and forms. If you\'re a filmmaker or technician and want to see them, <a href="get-it-done.html#ask">ask</a>.</p>'
+   + f'<h3 id="check">A quick checklist</h3>'
+   '<ul class="checks"><li>Licence, permit and insurance in place</li><li>Risk assessment shared with the 1st AD</li><li>Every circuit tested and logged</li><li>Actor briefed and happy</li><li>Eye and ear protection on</li><li>Set cleared, cameras in position</li><li>Clear words for arm, fire and hold</li><li>Spare costume ready</li></ul>'
+   + f'<h2 id="order">The order of a take</h2>{facts()}' + fig("G09_safety_order.png", "Before every take. The order never changes.")
+   + '<p>Keep the actor out of the live costume as long as possible. If they have to wait in it: system off and shunted, sitting on a stool, not leaning back.</p>'
+   + fig("G10_squib_day_timeline.png", "A squib day, start to finish.")
+   + f'<h2 id="misfire">Misfires</h2>{facts()}<p>If a hit doesn\'t fire, the actor stays still and everyone waits the set time before anyone approaches, as the licence rules say. Then it\'s made safe and removed.</p>'
+   + f'<h2 id="rules">Distances, permits, health</h2>{facts()}<p>Typical distances between crew and hits are around 0.5 to 2.5 m depending on the charge. Most countries require permits and a licensed person on set. Classic squibs contain lead compounds: wash hands and dispose of waste properly.</p>'
+   + f'<h2 id="licence">Licences and certification</h2>{facts("General picture, not legal advice")}'
+   '<p>The rules differ per country, so the first step is always to find out what\'s required where you work, and get certified for that. In the EU, theatrical pyrotechnics are classed T1 or T2 and other pyrotechnic articles P1 or P2; squibs for bullet hits are generally for professionals only' + guess('check your country') + '.</p>'
+   '<p>In practice, squib distributors usually want to see your licence and insurance before they sell to you, and studios and productions usually want to see your certification and insurance before you work. Getting certified can mean a course, a test, supervised work experience logged in a logbook, or a mix. I can\'t give qualified advice for your country, so do the research for your own jurisdiction.</p>'
+   + take('<p>If you\'re looking into this, great. It\'s simpler than it sounds once you know what your country asks for.</p>')
+   + f'<h2 id="after">After the shoot</h2>{facts()}<p>Continuity photos before anything comes off. Keep every costume until the edit is locked; reshoots happen. Remove unused hits. Damaged costumes are often binned, sold or given to the actor; clean ones can be repaired and donated.</p>'
+   + take('<p>The best compliment on a squib day is that it was boring. Everyone knew what was happening, nothing surprised anyone, and we went home early. Afterwards I keep the best bloodied jackets; some get framed, the holed ones become practice jackets for air squibs.</p>')
+   + video("V23", "A squib day on set", "From the night before to wrap", "hit-river.jpg")
+   + src("My craft notes; Wikipedia \"Bullet hit squib\" (paraphrased). Rules differ by country: follow your licence."),
+   otp([("roles", "Who does what"), ("day", "A squib day"), ("risk", "Risk assessment"), ("order", "The order of a take"), ("misfire", "Misfires"), ("rules", "Distances, permits, health"), ("licence", "Licences"), ("after", "After the shoot")])))
+page("on-set.html", HB[5][2], os_, "How a squib day runs safely on set.")
+
+# ================================================================ CHAPTER 6: QUESTIONS
+qa = [("Does it hurt?", "No, it shouldn't. You feel something move, like someone tapping your chest, and that's it. Stories online about squibs hurting a lot come from the old days. If it's built properly by someone who knows what they're doing, it doesn't hurt. That's exactly why you want someone with the know-how and experience."),
+      ("Is it dangerous?", "Done properly, with the smallest charge, a plate, padding and a set that follows the same safety order every take, the risk is very low. Done badly it isn't. See <a href=\"on-set.html\">On set and safety</a>."),
+      ("Can I do pyro squibs myself?", "Not legally without the right licence in most countries. Air squibs and digital blood are the DIY routes: see <a href=\"device.html#pneumatic\">pneumatic</a> and <a href=\"digital.html\">digital</a>. Interested in getting certified? See <a href=\"on-set.html#licence\">licences</a>."),
+      ("Can I use firecrackers?", "Not as a shortcut, no. Anything with a charge on a person is licensed work. If you have no licence, go air or digital."),
+      ("How long does it take to rig?", "Roughly 10 to 20 minutes per hit, plus costume prep and testing. A ten-hit jacket is a good part of a day."),
+      ("Can a costume be reused?", "A pyro hit destroys that spot. Reusable jackets can be cut and repaired; most productions buy duplicates instead. See <a href=\"costume.html#dupes\">how many you need</a>."),
+      ("Does fake blood stain?", "Yes: skin, base layers, sets and floors. Cover what you can and test on the real fabric. Recipes on the <a href=\"blood.html#recipes\">fake blood</a> page."),
+      ("Why do movie hits look so big?", "Because real ones are hard to read on screen. Films make the hit bigger and bloodier so the audience gets it instantly."),
+      ("Does the actor know when it goes?", "Yes. There's a countdown or a clear cue, and the actor rehearses the moment. Surprising an actor is never part of it."),
+      ("What does a squib cost?", "Commercial squibs cost roughly $20 to $60 each, before costumes, crew and time. A take with ten hits easily costs thousands."),
+      ("How many costumes do I need?", "Six to ten for a main character who gets shot; two or three for extras. See <a href=\"costume.html#dupes\">Costume prep and rigging</a>."),
+      ("Why not just use CGI?", "Sometimes you should. <b>Jon's take:</b> practical on the close-ups, digital on the rest is usually the sweet spot."),
+      ("Do you sell anything?", "Not yet. I'm collecting interest for a ready-to-use air squib kit. <a href=\"kit.html\">Register interest</a>."),
+      ("Are you taking jobs?", "Not right now. See <a href=\"get-it-done.html\">Get it done</a> for other options.")]
+fq = (hero("Questions", "Chapter 07", "Short answers. Follow the links for the long ones.", accent=HB[6][3])
+ + sec('<div class="faq narrow">' + ''.join(f'<details><summary>{q}</summary><p>{a}</p></details>' for q, a in qa) + '</div>')
+ + sec('<div class="split"><div><h2>What should I cover next?</h2><p>Anything you want me to go deeper on? Safety, a build, a scene you saw in a film? Tell me and I\'ll add it.</p></div>'
+   '<form class="interest" data-subject="Feedback for the site"><label>What would you like to know more about?<textarea name="topic"></textarea></label><label>Email (optional)<input name="email" type="email"></label><button class="btn">Send</button>'
+   '<p class="small mut">Preview: this shows a ready-made email. Nothing is stored.</p><div class="sent"><p>Copy this into an email to ' + EMAIL + ':</p><pre></pre></div></form></div>', "tint"))
+page("faq.html", HB[6][2], fq, "Questions about movie bullet hits.")
+
+# ================================================================ PORTFOLIO
+vids = [("V01", "Blood squibs 101", "Overview", "thumb-how-made.jpg"), ("V17", "Test day 1: a four-hit jacket", "Mannequin first, then me", "four-hits-after.jpg"),
+        ("V08", "Getting shot 20 times", "The firing box", None), ("V22", "Air squibs, part 1", "Pneumatic", None),
+        ("V03", "Costume prep and selection", "Behind the scenes", "scrubs-before.jpg"), ("V38", "Why squib holes look fake", "Laser burst tests", None),
+        ("V23", "A squib day on set", "Long form", "hit-river.jpg"), ("V19", "Test day 3: cycling jersey", "Does a jersey need scoring?", None),
+        ("V13", "Kill the cyclist now", "Short film", None), ("V28", "Art film: the woods", "One jacket, twenty hits", None)]
+shorts = [("V30", "What is a bullet hit squib"), ("V50", "One jacket on screen is four"), ("V41", "Cross tear vs laser burst"),
+          ("V49", "What getting squibbed feels like"), ("V42", "Safety check in 15 seconds"), ("V44", "€100 a squib")]
+pf = (hero("Portfolio", "Photos and videos", "Everything shot so far, and what's coming. Videos also sit inside each chapter.", img="four-hits-after.jpg", accent="#ff6fae", pos="center 35%")
+ + sec('<h2>Photos</h2><div class="masonry">' + fig("hit-river.jpg", "Rain jacket hit by a river, golden hour.")
+       + fig("four-hits-after.jpg", "Four hits, navy jacket, just after the take.") + fig("scrubs-after.jpg", "Six hits on scrubs.")
+       + fig("scrubs-before.jpg", "Same scrubs, before.") + fig("thumb-how-made.jpg", "Thumbnail for the how-it's-made video.")
+       + slot("Photo slot", "Test day 1 stills go here") + '</div>')
+ + sec('<h2>Videos</h2><div class="vgrid">' + ''.join(video(*v) for v in vids) + '</div>'
+       + '<h2 class="mt">Shorts</h2><div class="vgrid sm">' + ''.join(video(v, t, "Short") for v, t in shorts) + '</div>', "tint"))
+page("portfolio.html", "Portfolio", pf, "Photos and videos of practical bullet hits.")
+
+# ================================================================ GET IT DONE
+gd = (hero("Get it done", "Blood hits in your film", "A few options, depending on your shoot and budget.", img="hit-river.jpg", accent="#FF8A3D", pos="30% 40%")
+ + sec('<div class="three">'
+   f'<div class="way" style="--a:#418FDE"><span class="q">{icon("pin")}</span><h3>Someone near you</h3><p>For pyro you need a licensed technician where you shoot. I know, or have worked with, a few people I can recommend:</p><ul class="t recs"><li>[Name], [country] · pyro and air</li><li>[Name], [country] · pyro</li><li>[Name], [country] · effects company</li></ul><p class="small mut">Not listed? Ask your national film commission or a local special effects company, and check their licence and insurance.</p></div>'
+   f'<div class="way" style="--a:#2bc0ad"><span class="q">{icon("wrench")}</span><h3>Make your own: air or digital</h3><p>No licence needed.</p><ul class="t"><li><a href="device.html#build">Build a pneumatic rig</a></li><li><a href="kit.html">The ready-to-use kit</a> (register interest)</li><li><a href="digital.html">Add blood in post</a></li></ul></div>'
+   f'<div class="way" style="--a:#ff6fae"><span class="q">{icon("chat")}</span><h3>Ask a question</h3><p>Stuck on a scene or not sure which route fits? Send me a question. I\'m not taking jobs at the moment, but I\'m happy to point you in the right direction.</p><a class="btn sm" href="#ask">Ask</a></div></div>')
+ + sec('<div class="kitband"><div><span class="badge warm">Future build · collecting interest</span><h2>A ready-to-use air squib kit</h2>'
+   '<p>I\'m currently seeing if there\'s enough interest to sell an off-the-shelf, ready-to-use device. If you\'d use one, let me know.</p>'
+   '<a class="btn" href="kit.html">See the kit and register interest</a></div>' + KIT_SVG + '</div>', "tint")
+ + sec('<div class="split"><div><h2 id="ask">Ask a question</h2><p>What\'s the scene, what are they wearing, and what have you tried? I\'ll answer when I can.</p></div>'
+   '<form class="interest" data-subject="Question"><label>Name<input name="name" required></label><label>Email<input name="email" type="email" required></label>'
+   '<label>Your question<textarea name="question"></textarea></label><button class="btn">Send</button>'
+   '<p class="small mut">Preview: this shows a ready-made email. Nothing is stored.</p><div class="sent"><p>Copy this into an email to ' + EMAIL + ':</p><pre></pre></div></form></div>'))
+page("get-it-done.html", "Get it done", gd, "Options for getting blood hits in your film.")
+
+# ================================================================ KIT (product page)
+kit = ('<section class="phero"><div class="w"><p class="kicker">Future build · collecting interest</p><h1 class="glow-text">Air Squib Kit</h1>'
+   '<p class="lead">Blood hits without explosives. Ready to use, out of the box.</p>' + KIT_SVG +
+   '<p><a class="btn" href="#register">Register interest</a></p></div></section>'
+ + sec('<div class="stats three-s"><div><b>0</b><span>pyro licences needed</span></div><div><b>1</b><span>small unit, hooks onto any costume</span></div><div><b>1</b><span>phone to fire it</span></div></div>')
+ + sec('<div class="feat"><div><h2>Hooks onto any costume.</h2><p>One small unit with the air, valves and battery. Clip it on, run the tubes to the hits, done.</p></div>'
+   '<div><h2>Fire from your phone.</h2><p>Arm, test, countdown and fire from a phone-controlled firing box, one hit at a time or in sequence. Cancel at any point.</p></div>'
+   '<div><h2>Made for real fabric.</h2><p>Thin and medium fabrics, with the hole prepared in advance. Real blood, real spray, in camera.</p></div>'
+   '<div><h2>Made for small crews.</h2><p>Student films, indies, theatre and content creators who want the real thing on camera without the licence and the cost per hit.</p></div></div>', "tint")
+ + sec('<div class="split"><div><h2 id="register">Is there enough interest?</h2><p>I\'m currently seeing if enough people would use an off-the-shelf, ready-to-use air squib device to make it worth producing. No price or date yet. Register interest and I\'ll let you know if it happens.</p>'
+   '<p class="small mut">Everything on this page is a plan, not a promise.</p></div>'
+   '<form class="interest" data-subject="Air squib kit: register interest"><label>Name<input name="name" required></label><label>Email<input name="email" type="email" required></label>'
+   '<label>What would you use it for?<select name="use"><option>Student film</option><option>Indie film</option><option>Theatre or live</option><option>YouTube / content</option><option>Other</option></select></label>'
+   '<label>Country<input name="country"></label><button class="btn">Register interest</button>'
+   '<p class="small mut">Preview: this shows a ready-made email. Nothing is stored.</p><div class="sent"><p>Copy this into an email to ' + EMAIL + ':</p><pre></pre></div></form></div>'))
+page("kit.html", "Air Squib Kit (coming soon)", kit, "A ready-to-use air squib kit. Coming soon: register interest.")
+
+# ================================================================ ABOUT
+ab = (hero("Hey, I'm Jon", "About", "I do engineering for special effects.", img="jon.jpg", accent="#8e5cf0", pos="center 25%")
+ + prose('<p class="big">I model, build and rapid-prototype things. I do other custom and bespoke work too, but the thing I focus on is blood squibs and arrow hits.</p>'
+   '<p>Focusing on one effect means I can keep refining it: flatter hits, faster prep, better tears, safer firing. Most of what I\'ve learned is on this site.</p>'
+   '<p>I\'m a licensed pyrotechnician, and lately I\'ve been spending a lot of time on air squibs, because they make the effect possible for many more filmmakers.</p>'
+   + take('<p>This effect is where engineering and art meet. A few grams of hardware, a bit of chemistry, a sabotaged jacket and an actor who sells it. I find that endlessly fun.</p>', "Why I do this")
+   + '<h2>How I work</h2><ol class="steps"><li><b>Talk.</b> What the scene needs.</li><li><b>Test.</b> A filmed test hit on a matching costume.</li>'
+   '<li><b>Plan.</b> Hit map, costume list, risk assessment, permits.</li><li><b>Shoot.</b> The same safety order every take.</li><li><b>Wrap.</b> Everything counted and photographed.</li></ol>'
+   '<p>I keep a small quality system: written procedures for building, testing, the shoot day and publishing, with checklists and logs.</p>'))
+page("about.html", "About", ab, "About Jon: engineering for special effects.")
+
+lg = (hero("Privacy and terms", "Legal", "Short and readable.", accent="#418FDE")
+ + prose('<h2>Privacy</h2><p>No cookies or tracking. Forms only prepare an email; nothing is stored here.</p>'
+   '<h2>Terms</h2><p>This site explains how effects work. It isn\'t a build guide for pyrotechnics. Follow the law and your licence where you live.</p>'
+   '<h2>Credits</h2><p>Some text is paraphrased from the Wikipedia articles "Bullet hit squib" and "Dead-character costume" (CC BY-SA 4.0). Photos are my own unless stated. Font: DINish (SIL Open Font License).</p>'))
+page("legal.html", "Privacy and terms", lg, "Privacy, terms and credits.")
+
+# ================================================================ CSS + JS
+CSS = r"""
+:root{--bg:#f5f7fb;--bg2:#e9eff8;--card:#fff;--card2:#f0f4fa;--ink:#0E1D33;--mut:#55617a;--line:rgb(14 29 51/.11);
+--blue:#418FDE;--purple:#8e5cf0;--pink:#ff6fae;--orange:#FF8A3D;--glow:linear-gradient(135deg,#418FDE,#8e5cf0 33%,#ff6fae 67%,#FF8A3D);
+--font:"DINish","D-DIN","Barlow",system-ui,sans-serif;color-scheme:light}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:80px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.65 var(--font);overflow-x:clip}
+a{color:#2463ad}img{max-width:100%;display:block}p{margin:0 0 1em}
+h1,h2,h3{font-weight:700;line-height:1.1;margin:0 0 .5em;text-wrap:balance}
+h1{font-size:clamp(40px,6.4vw,84px);font-weight:800;text-transform:uppercase;letter-spacing:.01em}
+h2{font-size:clamp(24px,2.6vw,34px)}h3{font-size:19px}.mt{margin-top:44px}
+.w{max-width:1160px;margin:0 auto;padding:0 22px}.narrow{max-width:760px}
+.preview{background:#060c17;color:#7f8eaa;font-size:11.5px;text-align:center;padding:4px 10px;letter-spacing:.04em}
+.guess{font:700 10px/1 var(--font);background:#ffd75e;color:#2a2200;padding:3px 6px;border-radius:3px;white-space:nowrap;vertical-align:middle;text-transform:uppercase;letter-spacing:.04em}
+/* header */
+header.site{position:sticky;top:0;z-index:100;background:rgb(245 247 251/.86);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+header.site::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:linear-gradient(90deg,#418FDE,#8e5cf0,#ff6fae,#FF8A3D)}
+header.site .w{display:flex;align-items:center;gap:18px;min-height:64px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-weight:700;font-size:16px;letter-spacing:.08em;text-transform:uppercase;margin-right:auto}
+.logo b{font-weight:400}.logo span{white-space:nowrap}
+nav.main{display:flex;gap:4px 24px;align-items:center;font-size:15px;font-weight:500}
+nav.main>a,.dd>a{color:var(--ink);text-decoration:none;padding:21px 0;display:inline-block;position:relative}
+nav.main>a::after,.dd>a::after{content:"";position:absolute;left:0;right:0;bottom:14px;height:2px;background:var(--glow);transform:scaleX(0);transition:transform .2s}
+nav.main>a:hover::after,nav.main>a[aria-current]::after,.dd:hover>a::after,.dd>a[aria-current]::after{transform:none}
+.car{font-size:11px;opacity:.7}
+.dd{position:relative}
+.ddm{position:absolute;top:100%;left:50%;transform:translate(-50%,8px);opacity:0;visibility:hidden;transition:opacity .18s,transform .18s,visibility 0s .18s;z-index:110;padding-top:0}
+.dd:hover .ddm,.dd:focus-within .ddm{opacity:1;visibility:visible;transform:translate(-50%,0);transition:opacity .18s,transform .18s}
+.ddin{display:grid;gap:2px;width:min(400px,90vw);background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px;box-shadow:0 24px 50px rgb(14 29 51/.18)}
+.ddin a{display:flex;gap:12px;align-items:flex-start;padding:9px 10px;border-radius:10px;color:var(--ink);text-decoration:none}.ddin a:hover{background:var(--bg2)}.ddin a.subl{padding:5px 10px 5px 32px;font-size:14px;color:var(--mut)}
+.ddin i{width:10px;height:10px;border-radius:50%;background:var(--a);flex:none;margin-top:6px;box-shadow:0 0 10px var(--a)}
+.ddin span{display:grid;font-weight:600}.ddin small{font-weight:400;color:var(--mut);font-size:13px;line-height:1.35}
+.mtog{display:none;background:none;border:1px solid var(--line);color:var(--ink);border-radius:8px;font-size:20px;padding:4px 10px;cursor:pointer}
+/* hero */
+.hero{position:relative;overflow:hidden;color:#fff;background:#0E1D33;min-height:min(70vh,640px);display:flex;align-items:flex-end;isolation:isolate}
+.hero.full{min-height:calc(100svh - 86px)}
+.layer{position:absolute;inset:-14% 0;will-change:transform;z-index:-2}
+.layer.img{background-size:cover;overflow:hidden}.layer.img video{width:100%;height:100%;object-fit:cover}
+.layer.grad{background:radial-gradient(60% 80% at 80% 20%,color-mix(in srgb,var(--a) 65%,transparent),transparent 70%),radial-gradient(50% 70% at 10% 90%,rgb(142 92 240/.5),transparent 70%),linear-gradient(135deg,#0E1D33,#1a1747 60%,#2b1236)}
+.layer.art{display:flex;justify-content:flex-end;align-items:center;padding-right:5vw;opacity:.85}
+.layer.art .burst{width:min(50vw,520px);height:auto;filter:drop-shadow(0 0 22px color-mix(in srgb,var(--a) 60%,transparent))}
+.layer.haze{background:radial-gradient(50% 70% at 75% 35%,rgb(65 143 222/.28),transparent 70%),radial-gradient(35% 50% at 92% 75%,rgb(142 92 240/.22),transparent 70%),radial-gradient(35% 45% at 60% 100%,rgb(255 111 174/.18),transparent 70%),radial-gradient(30% 40% at 100% 100%,rgb(255 138 61/.2),transparent 70%);mix-blend-mode:screen}
+.shade{position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,rgb(11 21 37/.92),rgb(11 21 37/.4) 50%,rgb(11 21 37/.12))}
+.hin{padding:140px 22px 70px;width:100%}
+.hin .lead{font-size:clamp(17px,1.7vw,22px);max-width:46ch;color:#dfe6f3}
+.kicker{display:inline-flex;align-items:center;gap:10px;font-size:13px;letter-spacing:.2em;text-transform:uppercase;font-weight:600;color:#fff;margin-bottom:14px}
+.kicker::before{content:"";width:30px;height:3px;border-radius:2px;background:var(--glow)}
+.hero h1{max-width:15ch;text-shadow:0 2px 30px rgb(0 0 0/.35)}
+.cue{position:absolute;left:50%;bottom:22px;width:26px;height:42px;border:2px solid rgb(255 255 255/.7);border-radius:14px;transform:translateX(-50%)}
+.cue span{position:absolute;left:50%;top:8px;width:4px;height:8px;margin-left:-2px;border-radius:2px;background:#fff;animation:cue 1.6s infinite}
+@keyframes cue{0%{opacity:0;transform:translateY(0)}40%{opacity:1}100%{opacity:0;transform:translateY(12px)}}
+/* laurels */
+.bills{display:flex;gap:18px 34px;flex-wrap:wrap;margin-top:34px}
+.bill{display:flex;align-items:center;text-align:center}
+.laurel{width:64px;height:64px;flex:none;margin:0 -6px}
+.bt{display:grid;line-height:1.15;padding:0 4px;width:190px}
+.bt small{font-size:9.5px;letter-spacing:.22em;text-transform:uppercase;color:#cdd6e6}.bt b{font-size:15px;letter-spacing:.08em;text-transform:uppercase;color:#fff;font-weight:700}
+/* sections */
+section{padding:80px 0}section.tint{background:linear-gradient(180deg,#eaf1fb,#efeafb 60%,#fbeef4)}
+.eyebrow{font-size:13px;letter-spacing:.18em;text-transform:uppercase;font-weight:600;color:var(--mut);margin-bottom:8px}
+.center{text-align:center}
+.doors,.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:18px}
+.chaps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:16px}
+.door,.way,a.chap{position:relative;display:block;background:var(--card);border-radius:18px;padding:26px 24px 22px;text-decoration:none;color:inherit;border:1px solid var(--line);overflow:hidden;transition:transform .2s,box-shadow .2s,border-color .2s}
+.door::before,.way::before,a.chap::before{content:"";position:absolute;inset:0 0 auto;height:4px;background:var(--a)}
+.door::after{content:"";position:absolute;right:-60px;top:-60px;width:180px;height:180px;border-radius:50%;background:radial-gradient(color-mix(in srgb,var(--a) 18%,transparent),transparent 70%)}
+.door:hover,a.chap:hover{transform:translateY(-3px);box-shadow:0 18px 40px rgb(14 29 51/.14);border-color:color-mix(in srgb,var(--a) 50%,transparent)}
+.door .q{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:color-mix(in srgb,var(--a) 14%,#fff);color:var(--a);font-size:22px;font-weight:800;margin-bottom:14px}
+.door em{font-style:normal;font-weight:600;color:var(--a)}.door em::after{content:" \2193"}
+.door p,.way p,a.chap p{color:var(--mut)}
+a.chap .n{font-size:13px;font-weight:700;letter-spacing:.12em;color:var(--a)}
+/* expandable panels */
+.ptabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:26px}
+.ptab{position:relative;display:block;border:0;padding:0;border-radius:18px;overflow:hidden;cursor:pointer;aspect-ratio:4/3;background:#0E1D33;color:#fff;font:inherit;text-align:left;outline-offset:3px;box-shadow:0 0 0 1px var(--line)}
+.pimg{position:absolute;inset:0;background-size:cover;background-position:center;transition:transform .5s}
+.ptab::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgb(8 14 26/.9),rgb(8 14 26/.1) 60%)}
+.ptab:hover .pimg{transform:scale(1.05)}
+.pname{position:absolute;left:20px;bottom:16px;z-index:1;font-size:26px;font-weight:800;text-transform:uppercase;letter-spacing:.04em}
+.pname::after{content:"+";display:inline-grid;place-items:center;width:28px;height:28px;margin-left:12px;border-radius:50%;background:var(--a);color:#0b1525;font-size:20px;vertical-align:3px}
+.ptab[aria-expanded=true]{box-shadow:0 0 0 3px var(--a)}.ptab[aria-expanded=true] .pname::after{content:"\2212"}
+.pbody{margin-top:18px;background:var(--card);border-radius:18px;padding:26px 28px;border-left:5px solid var(--a);box-shadow:0 10px 30px rgb(14 29 51/.08);animation:open .35s ease}
+@keyframes open{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+.pbody p{max-width:70ch}.plinks{font-weight:600}
+/* flow */
+ol.flow{list-style:none;padding:0;margin:12px 0 0;counter-reset:f}
+ol.flow li{counter-increment:f;position:relative;padding:0 0 12px 40px;display:grid}
+ol.flow li::before{content:counter(f);position:absolute;left:0;top:0;width:26px;height:26px;border-radius:50%;background:var(--glow);color:#fff;font-size:13px;font-weight:700;display:grid;place-items:center}
+ol.flow li::after{content:"";position:absolute;left:12.5px;top:28px;bottom:2px;width:1px;background:var(--line)}ol.flow li:last-child::after{display:none}
+ol.flow span{color:var(--mut);font-size:14.5px}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start}
+.filmcta{display:flex;justify-content:space-between;align-items:center;gap:30px;background:radial-gradient(60% 120% at 100% 100%,rgb(255 138 61/.18),transparent),radial-gradient(60% 120% at 0 0,rgb(65 143 222/.14),transparent),var(--card);border-radius:22px;padding:34px 38px;border:1px solid var(--line)}
+.filmcta p{color:var(--mut);margin:0}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.fig{margin:22px 0}.fig img{border-radius:14px;width:100%}.fig figcaption{font-size:13.5px;color:var(--mut);margin-top:8px}
+.tallimg img{aspect-ratio:3/4;object-fit:cover}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:10px 22px;border-radius:999px;background:linear-gradient(135deg,#ff6fae,#FF8A3D);color:#1a0d14;text-decoration:none;border:0;cursor:pointer;font:700 15px var(--font);white-space:nowrap}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px rgb(14 29 51/.35)}
+.btn.sm{min-height:38px;padding:8px 18px;font-size:14px;margin-top:4px}
+/* prose */
+.cols{display:grid;grid-template-columns:minmax(0,1fr) 240px;gap:60px}
+.prose{max-width:72ch}.prose h2{margin-top:56px}.prose h3{margin-top:30px}.prose p.big{font-size:21px;line-height:1.5}
+.side{position:sticky;top:96px;align-self:start}
+.otp{display:grid;border-left:2px solid var(--line);font-size:14.5px}.otp b{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);padding:0 0 8px 14px}
+.otp a{color:var(--ink);text-decoration:none;padding:5px 14px;margin-left:-2px;border-left:2px solid transparent}.otp a:hover{border-color:var(--pink);color:var(--pink)}
+.sidecard{margin-top:26px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;display:grid;gap:6px;font-size:14.5px}
+.tldr{background:linear-gradient(var(--card),var(--card)) padding-box,var(--glow) border-box;border:2px solid transparent;border-radius:18px;padding:22px 24px 14px}
+.tldr ul{margin:10px 0 0;padding-left:1.1em}.tldr li{margin:.35em 0}
+.badge{display:inline-block;font-size:11.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;background:linear-gradient(135deg,#418FDE,#8e5cf0);color:#fff;padding:4px 10px;border-radius:999px}
+.badge.warm{background:linear-gradient(135deg,#ff6fae,#FF8A3D);color:#1a0d14}
+.flabel{display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#2463ad;background:rgb(65 143 222/.12);border-radius:4px;padding:3px 8px;margin-bottom:10px}
+.take{display:flex;gap:16px;margin:28px 0;padding:20px 22px;border-radius:18px;background:linear-gradient(135deg,#fff1e6,#ffeef5);border-left:5px solid var(--orange)}
+.take img{width:52px;height:52px;border-radius:50%;object-fit:cover;flex:none}.take p:last-child{margin:0}
+.tlabel{display:block;font-weight:700;font-size:14px;color:#b24b12;margin-bottom:6px}.tlabel em{font-style:normal;font-size:10px;letter-spacing:.14em;text-transform:uppercase;background:var(--orange);color:#1a0d14;padding:2px 7px;border-radius:999px;margin-left:6px}
+.note{background:rgb(142 92 240/.08);border-left:4px solid var(--purple);border-radius:0 12px 12px 0;padding:14px 18px;margin:20px 0}
+.sources{font-size:13px;color:var(--mut);border-top:1px solid var(--line);padding-top:14px;margin-top:44px}
+table{width:100%;border-collapse:collapse;font-size:15px;margin:12px 0 22px}th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}th{font-size:13px;color:var(--mut)}
+ol.steps{counter-reset:s;list-style:none;padding:0}ol.steps li{counter-increment:s;position:relative;padding:4px 0 12px 46px}
+ol.steps li::before{content:counter(s);position:absolute;left:0;top:2px;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#418FDE,#8e5cf0);color:#fff;font-weight:700;font-size:14px}
+.soonbox{border:2px dashed rgb(255 138 61/.5);border-radius:16px;padding:18px 22px;margin:22px 0;background:rgb(255 138 61/.06)}
+form{display:grid;gap:12px}label{display:grid;gap:4px;font-size:14px;font-weight:600}
+input,select,textarea{font:16px var(--font);padding:11px 13px;border:1px solid rgb(14 29 51/.18);border-radius:10px;background:#fff;color:var(--ink)}textarea{min-height:120px}
+form.interest{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px}
+.small{font-size:13px}.mut{color:var(--mut)}
+.sent{display:none}.sent.on{display:block}.sent pre{white-space:pre-wrap;background:var(--bg2);padding:12px;border-radius:8px;font-size:13.5px}
+/* video */
+.video{display:flex;gap:16px;align-items:center;margin:18px 0}
+.vthumb{position:relative;flex:0 0 min(300px,46%);aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:var(--glow);background-size:cover;background-position:center}
+.vthumb .play{position:absolute;inset:0;margin:auto;width:52px;height:52px;border-radius:50%;background:rgb(255 255 255/.92);color:#14182a;display:grid;place-items:center;font-size:18px;padding-left:4px}
+.vthumb .vid{position:absolute;left:10px;top:8px;font-size:12px;font-weight:700;color:#fff;letter-spacing:.1em}
+.vthumb .soon{position:absolute;right:10px;bottom:8px;font-size:11px;font-weight:700;color:#fff;background:rgb(0 0 0/.45);padding:2px 8px;border-radius:999px}
+.video b{display:block;font-size:16px}.video span{color:var(--mut);font-size:14px}
+.vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:8px 24px}.vgrid .video{flex-direction:column;align-items:stretch}.vgrid .vthumb{flex:none;width:100%}
+.vgrid.sm{grid-template-columns:repeat(auto-fill,minmax(170px,1fr))}.vgrid.sm .vthumb{aspect-ratio:9/16}
+.masonry{columns:3 280px;column-gap:18px}.masonry .fig{break-inside:avoid;margin:0 0 18px}
+.slot{aspect-ratio:4/3;border:2px dashed var(--line);border-radius:14px;display:grid;place-content:center;text-align:center;color:var(--mut);font-size:13px;padding:14px}.slot b{color:var(--ink)}
+.faq details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:15px 20px;margin:0 0 10px}.faq summary{font-weight:700;cursor:pointer}.faq p{margin:10px 0 0;color:#2b3852}
+.np{display:flex;justify-content:space-between;gap:20px;padding-top:10px;padding-bottom:70px}
+.np a{display:grid;text-decoration:none;color:var(--ink);font-weight:700;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 18px;max-width:48%}
+.np a.r{text-align:right;margin-left:auto}.np small{font-weight:500;color:var(--mut);font-size:12px;letter-spacing:.12em;text-transform:uppercase}
+/* kit */
+.kitband{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center}.kitband p{color:var(--mut)}
+.kitart{width:100%;height:auto;max-width:640px;margin:10px auto}.kitband .kitart{background:radial-gradient(60% 60% at 50% 45%,#22305a,#0b1220);border-radius:22px;padding:10px}
+.phero{text-align:center;padding:110px 0 70px;background:radial-gradient(50% 60% at 50% 40%,rgb(142 92 240/.25),transparent 70%),radial-gradient(40% 50% at 70% 80%,rgb(255 138 61/.15),transparent 70%),#070d18}
+.phero h1{font-size:clamp(48px,9vw,120px);text-transform:none;letter-spacing:-.01em;margin-bottom:.2em}
+.phero{color:#fff}.phero .lead{font-size:clamp(18px,2vw,24px);color:#cdd6e6}.phero .kicker{justify-content:center}
+.glow-text{background:linear-gradient(90deg,#7db5f0,#8e5cf0 40%,#ff6fae 70%,#FF8A3D);-webkit-background-clip:text;background-clip:text;color:transparent}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;text-align:center}
+.stats b{display:block;font-size:clamp(40px,5vw,64px);font-weight:800;background:linear-gradient(90deg,#7db5f0,#8e5cf0 40%,#ff6fae 70%,#FF8A3D);-webkit-background-clip:text;background-clip:text;color:transparent;line-height:1.1}
+.stats span{color:var(--mut)}
+.feat{display:grid;grid-template-columns:1fr 1fr;gap:50px 60px}.feat p{color:var(--mut);font-size:17px}
+footer{background:#060c17;color:#9fb0cc;padding:56px 0 30px;font-size:14.5px;position:relative}
+footer::before{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:linear-gradient(90deg,#418FDE,#8e5cf0,#ff6fae,#FF8A3D)}
+.fgrid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:30px}.fgrid b{display:block;color:#fff;margin-bottom:8px}.fgrid a{display:block;color:#dfe5f1;text-decoration:none;padding:2px 0}
+footer .logo{margin-bottom:12px}.fine{margin-top:30px;font-size:12.5px;color:#6f7d98;border-top:1px solid rgb(255 255 255/.08);padding-top:16px}
+.rv{opacity:0;transform:translateY(18px);transition:opacity .6s,transform .6s}.rv.in{opacity:1;transform:none}
+:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+.hero h1{margin-bottom:.12em}.hero .kicker{margin-bottom:10px}
+.door,.way,a.chap{transition:transform .2s,box-shadow .2s,border-color .2s}
+.door:hover,a.door:hover,a.chap:hover,.way:hover{transform:translateY(-3px);box-shadow:0 18px 40px rgb(14 29 51/.14);border-color:color-mix(in srgb,var(--a) 50%,transparent)}
+.door .q,.way .q,a.chap .q{display:flex;align-items:center;justify-content:center;width:48px;height:48px;border-radius:50%;background:color-mix(in srgb,var(--a) 14%,#fff);color:var(--a);margin-bottom:14px;font-size:0;line-height:0}
+.q .ico{display:block}
+a.chap .q{width:40px;height:40px;margin-bottom:10px}
+.ddin i{width:30px;height:30px;border-radius:9px;background:color-mix(in srgb,var(--a) 14%,#fff);color:var(--a);display:flex;align-items:center;justify-content:center;margin-top:0;box-shadow:none}
+.fold{display:none}.fold.open{display:flex;align-items:center;min-height:calc(100svh - 64px);animation:open .45s ease}.fold.open>.w{width:100%}
+.fold.closing{animation:close .3s ease forwards}
+@keyframes close{to{opacity:0;transform:translateY(-10px)}}
+.filmcta{min-height:min(60vh,520px)}
+.recipes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:16px 0}
+.recipe{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--a);border-radius:14px;padding:16px 18px}
+.recipe b{display:block;font-size:17px}.recipe>span{color:var(--mut);font-size:13.5px}.recipe ul{padding-left:1.1em;margin:10px 0 0;font-size:14.5px}
+.daybox{display:grid;gap:12px;margin:14px 0 6px}.daybox>div{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--purple);border-radius:12px;padding:14px 18px}
+.daybox b{display:block;margin-bottom:4px}.daybox p{margin:0}
+ul.two{columns:2;column-gap:30px}
+ul.checks{list-style:none;padding:0;columns:2;column-gap:30px}ul.checks li{position:relative;padding:3px 0 3px 30px;break-inside:avoid}
+ul.checks li::before{content:"";position:absolute;left:0;top:6px;width:18px;height:18px;border-radius:5px;border:2px solid var(--purple)}
+.refs li{margin:.4em 0}.recs{margin:6px 0 10px}
+.stats.three-s{grid-template-columns:repeat(3,1fr)}
+@media (max-width:900px){.recipes{grid-template-columns:1fr}ul.two,ul.checks{columns:1}.stats.three-s{grid-template-columns:1fr}.fold.open{min-height:auto}}
+
+.bigblock .lead2{font-size:19px;line-height:1.6}
+.pcards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin:30px 0}
+.pcard{background:var(--card);border-radius:20px;overflow:hidden;border:1px solid var(--line);box-shadow:0 10px 30px rgb(14 29 51/.07)}
+.pcard .pimg{position:relative;aspect-ratio:4/3;background-size:cover;background-position:center}
+.pcard .pimg::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgb(8 14 26/.85),transparent 55%)}
+.pcard .pname{position:absolute;left:20px;bottom:14px;z-index:1;color:#fff;font-size:26px;font-weight:800;text-transform:uppercase;letter-spacing:.04em}
+.pcard .pname::before{content:"";display:block;width:34px;height:4px;border-radius:2px;background:var(--a);margin-bottom:8px}
+.pcard p{padding:18px 22px 22px;margin:0;color:#2b3852}
+.filmcta{padding:56px 52px!important;min-height:260px}
+.wideimg img{aspect-ratio:16/10;object-fit:cover;object-position:center 30%}
+.buyone{display:grid;gap:4px;margin:24px 0;padding:20px 24px;border-radius:18px;text-decoration:none;color:#fff;background:radial-gradient(60% 120% at 100% 100%,rgb(255 138 61/.35),transparent),linear-gradient(135deg,#0E1D33,#2a1a57)}
+.buyone b{font-size:22px}.buyone span:last-child{color:#cdd6e6}.buyone .badge{justify-self:start}
+@media (max-width:900px){.pcards{grid-template-columns:1fr}.filmcta{padding:30px!important}.bt{width:auto;min-width:120px}}
+
+@media (max-width:900px){.cols{grid-template-columns:1fr}.side{display:none}.doors,.three,.g3,.split,.chaps,.ptabs,.kitband,.feat,.fgrid{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}
+.filmcta{flex-direction:column;align-items:flex-start}.mtog{display:block}
+nav.main{display:none;position:absolute;top:64px;left:0;right:0;background:#f5f7fb;flex-direction:column;align-items:stretch;padding:8px 22px 16px;border-bottom:1px solid var(--line)}
+nav.main.open{display:flex}nav.main>a,.dd>a{padding:10px 0}.ddm{position:static;opacity:1;visibility:visible;transform:none}.ddin{width:auto;box-shadow:none;background:transparent;border:0;padding:0 0 0 8px}
+.video{flex-direction:column;align-items:stretch}.vthumb{flex:none;width:100%}.bills{gap:10px}.ptab{aspect-ratio:16/9}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.layer{transform:none!important;animation:none!important}.rv{opacity:1;transform:none;transition:none}*{transition:none!important;animation:none!important}}
+"""
+JS = r"""
+(function(){
+var L=[].slice.call(document.querySelectorAll('[data-px]'));var rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function px(){var y=scrollY;L.forEach(function(e){e.style.transform='translate3d(0,'+(y*parseFloat(e.dataset.px))+'px,0)'})}
+if(!rm){addEventListener('scroll',function(){requestAnimationFrame(px)},{passive:true});px()}
+var t=document.querySelector('.mtog'),n=document.querySelector('nav.main');if(t)t.onclick=function(){var o=n.classList.toggle('open');t.setAttribute('aria-expanded',o)};
+function openFold(id,scroll){var cur=document.querySelector('.fold.open'),nx=document.getElementById(id);if(!nx)return;
+function show(){document.querySelectorAll('.fold').forEach(function(f){f.classList.remove('open','closing')});nx.classList.add('open');
+nx.querySelectorAll('.rv').forEach(function(e){e.classList.add('in')});if(scroll)nx.scrollIntoView({behavior:rm?'auto':'smooth'})}
+if(cur&&cur!==nx&&!rm){cur.classList.add('closing');setTimeout(show,300)}else show()}
+document.querySelectorAll('[data-open]').forEach(function(b){b.addEventListener('click',function(ev){ev.preventDefault();openFold(b.dataset.open,true);history.replaceState(null,'','#'+b.dataset.open)})});
+if(location.hash){var h=document.getElementById(location.hash.slice(1));if(h&&h.classList.contains('fold'))openFold(h.id,true)}
+if('IntersectionObserver' in window&&!rm){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'});
+document.querySelectorAll('.fig,.take,.tldr,.way,.chap,.video,.pcard').forEach(function(e){e.classList.add('rv');io.observe(e)})}
+document.querySelectorAll('form.interest').forEach(function(f){f.addEventListener('submit',function(ev){ev.preventDefault();
+var lines=[].slice.call(f.elements).filter(function(e){return e.name}).map(function(e){return e.name+': '+e.value});
+var box=f.querySelector('.sent');box.querySelector('pre').textContent='Subject: '+f.dataset.subject+'\n\n'+lines.join('\n');box.classList.add('on')})});
+})();
+"""
+open(os.path.join(OUT, "style.css"), "w").write(CSS)
+open(os.path.join(OUT, "site.js"), "w").write(JS)
+print("built", sorted(f for f in os.listdir(OUT) if f.endswith('.html')))

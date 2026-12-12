@@ -1,0 +1,18 @@
+
+(function(){
+var L=[].slice.call(document.querySelectorAll('[data-px]'));var rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function px(){var y=scrollY;L.forEach(function(e){e.style.transform='translate3d(0,'+(y*parseFloat(e.dataset.px))+'px,0)'})}
+if(!rm){addEventListener('scroll',function(){requestAnimationFrame(px)},{passive:true});px()}
+var t=document.querySelector('.mtog'),n=document.querySelector('nav.main');if(t)t.onclick=function(){var o=n.classList.toggle('open');t.setAttribute('aria-expanded',o)};
+function openFold(id,scroll){var cur=document.querySelector('.fold.open'),nx=document.getElementById(id);if(!nx)return;
+function show(){document.querySelectorAll('.fold').forEach(function(f){f.classList.remove('open','closing')});nx.classList.add('open');
+nx.querySelectorAll('.rv').forEach(function(e){e.classList.add('in')});if(scroll)nx.scrollIntoView({behavior:rm?'auto':'smooth'})}
+if(cur&&cur!==nx&&!rm){cur.classList.add('closing');setTimeout(show,300)}else show()}
+document.querySelectorAll('[data-open]').forEach(function(b){b.addEventListener('click',function(ev){ev.preventDefault();openFold(b.dataset.open,true);history.replaceState(null,'','#'+b.dataset.open)})});
+if(location.hash){var h=document.getElementById(location.hash.slice(1));if(h&&h.classList.contains('fold'))openFold(h.id,true)}
+if('IntersectionObserver' in window&&!rm){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'});
+document.querySelectorAll('.fig,.take,.tldr,.way,.chap,.video,.pcard').forEach(function(e){e.classList.add('rv');io.observe(e)})}
+document.querySelectorAll('form.interest').forEach(function(f){f.addEventListener('submit',function(ev){ev.preventDefault();
+var lines=[].slice.call(f.elements).filter(function(e){return e.name}).map(function(e){return e.name+': '+e.value});
+var box=f.querySelector('.sent');box.querySelector('pre').textContent='Subject: '+f.dataset.subject+'\n\n'+lines.join('\n');box.classList.add('on')})});
+})();
