@@ -819,9 +819,9 @@ ul.checks li::before{content:"";position:absolute;left:0;top:6px;width:18px;heig
  .hero h1{font-size:clamp(27px,7.6vw,36px);max-width:100%;line-height:1.06}
  .hin .lead{font-size:16px;max-width:100%}
  .cue{display:none}
- .bills{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:14px}
- .laurel{width:24px;height:24px;margin:0 -4px}
- .bt{width:auto;padding:0 2px}.bt small{font-size:7px;letter-spacing:.12em}.bt b{font-size:10px;letter-spacing:.03em}
+ .hero .bills{grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin-top:16px}
+ .laurel{width:22px;height:22px;margin:0 -2px}
+ .bt{width:auto;padding:0}.bt small{font-size:7.5px;letter-spacing:.1em}.bt b{font-size:10.5px;letter-spacing:.02em}
 }
 
 @media (max-width:900px){.cols{grid-template-columns:1fr}.side{display:none}.three,.g3,.split,.ptabs,.kitband,.feat,.fgrid{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}
