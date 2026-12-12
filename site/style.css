@@ -49,8 +49,8 @@ nav.main>a:hover::after,nav.main>a[aria-current]::after,.dd:hover>a::after,.dd>a
 .cue span{position:absolute;left:50%;top:8px;width:4px;height:8px;margin-left:-2px;border-radius:2px;background:#fff;animation:cue 1.6s infinite}
 @keyframes cue{0%{opacity:0;transform:translateY(0)}40%{opacity:1}100%{opacity:0;transform:translateY(12px)}}
 /* laurels */
-.bills{display:flex;gap:18px 34px;flex-wrap:wrap;margin-top:34px}
-.bill{display:flex;align-items:center;text-align:center}
+.bills{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 20px;margin-top:34px}
+.bill{display:flex;align-items:center;justify-content:center;text-align:center;min-width:0}
 .laurel{width:64px;height:64px;flex:none;margin:0 -6px}
 .bt{display:grid;line-height:1.15;padding:0 4px;width:190px}
 .bt small{font-size:9.5px;letter-spacing:.22em;text-transform:uppercase;color:#cdd6e6}.bt b{font-size:15px;letter-spacing:.08em;text-transform:uppercase;color:#fff;font-weight:700}
@@ -87,6 +87,10 @@ ol.flow li::before{content:counter(f);position:absolute;left:0;top:0;width:26px;
 ol.flow li::after{content:"";position:absolute;left:12.5px;top:28px;bottom:2px;width:1px;background:var(--line)}ol.flow li:last-child::after{display:none}
 ol.flow span{color:var(--mut);font-size:14.5px}
 .split{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start}
+.behind{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"text tldr" "fig tldr";gap:6px 48px;align-items:start}
+.behind .btext{grid-area:text}.behind .bfig{grid-area:fig}.behind .btldr{grid-area:tldr}.behind .bfig .fig{margin-top:10px}
+@media (max-width:1000px){.behind{grid-template-areas:"text text" "fig tldr";gap:6px 26px}}
+@media (max-width:700px){.behind{grid-template-columns:1fr;grid-template-areas:"text" "fig" "tldr";gap:6px}}
 .filmcta{display:flex;justify-content:space-between;align-items:center;gap:30px;background:radial-gradient(60% 120% at 100% 100%,rgb(255 138 61/.18),transparent),radial-gradient(60% 120% at 0 0,rgb(65 143 222/.14),transparent),var(--card);border-radius:22px;padding:34px 38px;border:1px solid var(--line)}
 .filmcta p{color:var(--mut);margin:0}
 .g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
@@ -188,11 +192,12 @@ ul.checks li::before{content:"";position:absolute;left:0;top:6px;width:18px;heig
 .wideimg img{aspect-ratio:16/10;object-fit:cover;object-position:center 30%}
 .buyone{display:grid;gap:4px;margin:24px 0;padding:20px 24px;border-radius:18px;text-decoration:none;color:#fff;background:radial-gradient(60% 120% at 100% 100%,rgb(255 138 61/.35),transparent),linear-gradient(135deg,#0E1D33,#2a1a57)}
 .buyone b{font-size:22px}.buyone span:last-child{color:#cdd6e6}.buyone .badge{justify-self:start}
-@media (max-width:900px){.pcards{grid-template-columns:1fr}.filmcta{padding:30px!important}.bt{width:auto;min-width:120px}}
+@media (max-width:900px){.filmcta{padding:30px!important}.bt{width:auto;min-width:150px;max-width:210px}}
+@media (max-width:700px){.pcards{grid-template-columns:1fr}.chaps{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}}
 
-@media (max-width:900px){.cols{grid-template-columns:1fr}.side{display:none}.doors,.three,.g3,.split,.chaps,.ptabs,.kitband,.feat,.fgrid{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}
+@media (max-width:900px){.cols{grid-template-columns:1fr}.side{display:none}.doors,.three,.g3,.split,.ptabs,.kitband,.feat,.fgrid{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}
 .filmcta{flex-direction:column;align-items:flex-start}.mtog{display:block}
 nav.main{display:none;position:absolute;top:64px;left:0;right:0;background:#f5f7fb;flex-direction:column;align-items:stretch;padding:8px 22px 16px;border-bottom:1px solid var(--line)}
 nav.main.open{display:flex}nav.main>a,.dd>a{padding:10px 0}.ddm{position:static;opacity:1;visibility:visible;transform:none}.ddin{width:auto;box-shadow:none;background:transparent;border:0;padding:0 0 0 8px}
-.video{flex-direction:column;align-items:stretch}.vthumb{flex:none;width:100%}.bills{gap:10px}.ptab{aspect-ratio:16/9}}
+.video{flex-direction:column;align-items:stretch}.vthumb{flex:none;width:100%}.bills{grid-template-columns:1fr;gap:10px}.ptab{aspect-ratio:16/9}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.layer{transform:none!important;animation:none!important}.rv{opacity:1;transform:none;transition:none}*{transition:none!important;animation:none!important}}

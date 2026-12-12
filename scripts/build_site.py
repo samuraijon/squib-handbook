@@ -4,7 +4,7 @@ Optional hero loop video: put a muted mp4 at OUT_DIR/img/hero-loop.mp4 and it is
 import os, sys, math, random
 OUT = sys.argv[1]
 NAME = "Samurai ESFX"      # working title: Samurai Engineering Special Effects
-EMAIL = "hello@[domain]"         # placeholder
+EMAIL = "consulting@samuraijon.com"
 os.makedirs(OUT, exist_ok=True)
 HERO_VIDEO = os.path.exists(os.path.join(OUT, "img/hero-loop.mp4"))
 
@@ -160,8 +160,7 @@ def header(cur):
             items.append(f'<div class="dd"><a href="{f}"{ac}>{t} <span class="car" aria-hidden="true">&#9662;</span></a><div class="ddm"><div class="ddin">{sub}</div></div></div>')
         else:
             items.append(f'<a href="{f}"{ac}>{t}</a>')
-    return (f'<div class="preview">Private preview · working title · placeholder email</div>'
-            f'<header class="site"><div class="w"><a class="logo" href="index.html">{logo_svg()}<span>Samurai<b> ESFX</b></span></a>'
+    return (f'<header class="site"><div class="w"><a class="logo" href="index.html">{logo_svg()}<span>Samurai<b> ESFX</b></span></a>'
             f'<button class="mtog" aria-label="Menu" aria-expanded="false">&#9776;</button><nav class="main">{"".join(items)}</nav></div></header>')
 
 def footer():
@@ -214,7 +213,7 @@ steps = [("Pick the costumes", "One jacket on screen is four to ten in real life
 stepshtml = '<ol class="flow">' + ''.join(f'<li><b>{a}</b><span>{b}</span></li>' for a, b in steps) + '</ol>'
 chapcards = '<div class="chaps">' + ''.join(f'<a class="chap" href="{h[0]}" style="--a:{h[3]}"><span class="q">{icon(HB_ICON[h[0]])}</span><span class="n">{i+1:02d}</span><h3>{h[2]}</h3><p>{h[4]}</p></a>' for i, h in enumerate(HB)) + '</div>'
 
-home = (hero("Three ways to shoot someone", "Blood squibs · behind the scenes", "Everything about blood squibs and how the effect is made.",
+home = (hero("Three ways to shoot someone", "Behind the scenes", "Everything about blood squibs and how the effect is made.",
    img="hit-river.jpg", full=True, pos="30% 40%", video_ok=True,
    extra='<div class="bills">' + billing("where", "Engineering", "meets art") + billing("shot", "In camera", "real fabric, real blood")
          + billing("questions?", "Ask me anything") + '</div>')
@@ -226,11 +225,11 @@ home = (hero("Three ways to shoot someone", "Blood squibs · behind the scenes",
  + sec('<div class="bigblock"><div class="narrow"><p class="eyebrow">How do people get shot in movies?</p><h2>Every person shot in a movie is one of three things</h2>'
    '<p class="lead2">Very simply: there is usually something hidden under the costume. Either a small charge or a puff of air pushes out fake blood. Or the blood isn\'t there at all, and gets added afterwards.</p></div>'
    f'<div class="pcards">{pcards}</div><p class="center"><a class="btn" href="#behind" data-open="behind">Next: how is it made &#8594;</a></p></div>', "tint fold", "three")
- + sec('<div class="split"><div><p class="eyebrow">How is it made?</p><h2>Let me walk you through it</h2>'
+ + sec('<div class="behind"><div class="btext"><p class="eyebrow">How is it made?</p><h2>Let me walk you through it</h2>'
    '<p>I love this effect. It\'s where engineering and art meet: a tiny piece of hardware, a bit of chemistry, a costume that has been quietly sabotaged, and an actor who sells it. Every part can be refined, and I\'ve spent years doing exactly that.</p>'
-   '<p>So here\'s how it\'s made, from costumes to devices to rigging and a day on set. Feel free to explore.</p>'
-   + fig("four-hits-after.jpg", "Four hits, one take.", "wideimg") + '</div>'
-   '<div class="tldr"><span class="badge">TL;DR · how it\'s made</span>' + stepshtml + '</div></div>'
+   '<p>So here\'s how it\'s made, from costumes to devices to rigging and a day on set. Feel free to explore.</p></div>'
+   '<div class="bfig">' + fig("four-hits-after.jpg", "Four hits, one take.", "wideimg") + '</div>'
+   '<div class="btldr tldr"><span class="badge">TL;DR · how it\'s made</span>' + stepshtml + '</div></div>'
    '<h3 class="mt">Dive into any chapter</h3>' + chapcards
    + '<p class="center"><a class="btn" href="#film" data-open="film">Next: help me get blood hits in my film &#8594;</a></p>', "fold", "behind")
  + sec('<div class="filmcta"><div><p class="eyebrow">Help me get blood hits in my film</p><h2>There are a few options</h2>'
@@ -584,8 +583,8 @@ nav.main>a:hover::after,nav.main>a[aria-current]::after,.dd:hover>a::after,.dd>a
 .cue span{position:absolute;left:50%;top:8px;width:4px;height:8px;margin-left:-2px;border-radius:2px;background:#fff;animation:cue 1.6s infinite}
 @keyframes cue{0%{opacity:0;transform:translateY(0)}40%{opacity:1}100%{opacity:0;transform:translateY(12px)}}
 /* laurels */
-.bills{display:flex;gap:18px 34px;flex-wrap:wrap;margin-top:34px}
-.bill{display:flex;align-items:center;text-align:center}
+.bills{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 20px;margin-top:34px}
+.bill{display:flex;align-items:center;justify-content:center;text-align:center;min-width:0}
 .laurel{width:64px;height:64px;flex:none;margin:0 -6px}
 .bt{display:grid;line-height:1.15;padding:0 4px;width:190px}
 .bt small{font-size:9.5px;letter-spacing:.22em;text-transform:uppercase;color:#cdd6e6}.bt b{font-size:15px;letter-spacing:.08em;text-transform:uppercase;color:#fff;font-weight:700}
@@ -622,6 +621,10 @@ ol.flow li::before{content:counter(f);position:absolute;left:0;top:0;width:26px;
 ol.flow li::after{content:"";position:absolute;left:12.5px;top:28px;bottom:2px;width:1px;background:var(--line)}ol.flow li:last-child::after{display:none}
 ol.flow span{color:var(--mut);font-size:14.5px}
 .split{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start}
+.behind{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"text tldr" "fig tldr";gap:6px 48px;align-items:start}
+.behind .btext{grid-area:text}.behind .bfig{grid-area:fig}.behind .btldr{grid-area:tldr}.behind .bfig .fig{margin-top:10px}
+@media (max-width:1000px){.behind{grid-template-areas:"text text" "fig tldr";gap:6px 26px}}
+@media (max-width:700px){.behind{grid-template-columns:1fr;grid-template-areas:"text" "fig" "tldr";gap:6px}}
 .filmcta{display:flex;justify-content:space-between;align-items:center;gap:30px;background:radial-gradient(60% 120% at 100% 100%,rgb(255 138 61/.18),transparent),radial-gradient(60% 120% at 0 0,rgb(65 143 222/.14),transparent),var(--card);border-radius:22px;padding:34px 38px;border:1px solid var(--line)}
 .filmcta p{color:var(--mut);margin:0}
 .g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
@@ -723,13 +726,14 @@ ul.checks li::before{content:"";position:absolute;left:0;top:6px;width:18px;heig
 .wideimg img{aspect-ratio:16/10;object-fit:cover;object-position:center 30%}
 .buyone{display:grid;gap:4px;margin:24px 0;padding:20px 24px;border-radius:18px;text-decoration:none;color:#fff;background:radial-gradient(60% 120% at 100% 100%,rgb(255 138 61/.35),transparent),linear-gradient(135deg,#0E1D33,#2a1a57)}
 .buyone b{font-size:22px}.buyone span:last-child{color:#cdd6e6}.buyone .badge{justify-self:start}
-@media (max-width:900px){.pcards{grid-template-columns:1fr}.filmcta{padding:30px!important}.bt{width:auto;min-width:120px}}
+@media (max-width:900px){.filmcta{padding:30px!important}.bt{width:auto;min-width:150px;max-width:210px}}
+@media (max-width:700px){.pcards{grid-template-columns:1fr}.chaps{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}}
 
-@media (max-width:900px){.cols{grid-template-columns:1fr}.side{display:none}.doors,.three,.g3,.split,.chaps,.ptabs,.kitband,.feat,.fgrid{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}
+@media (max-width:900px){.cols{grid-template-columns:1fr}.side{display:none}.doors,.three,.g3,.split,.ptabs,.kitband,.feat,.fgrid{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}
 .filmcta{flex-direction:column;align-items:flex-start}.mtog{display:block}
 nav.main{display:none;position:absolute;top:64px;left:0;right:0;background:#f5f7fb;flex-direction:column;align-items:stretch;padding:8px 22px 16px;border-bottom:1px solid var(--line)}
 nav.main.open{display:flex}nav.main>a,.dd>a{padding:10px 0}.ddm{position:static;opacity:1;visibility:visible;transform:none}.ddin{width:auto;box-shadow:none;background:transparent;border:0;padding:0 0 0 8px}
-.video{flex-direction:column;align-items:stretch}.vthumb{flex:none;width:100%}.bills{gap:10px}.ptab{aspect-ratio:16/9}}
+.video{flex-direction:column;align-items:stretch}.vthumb{flex:none;width:100%}.bills{grid-template-columns:1fr;gap:10px}.ptab{aspect-ratio:16/9}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.layer{transform:none!important;animation:none!important}.rv{opacity:1;transform:none;transition:none}*{transition:none!important;animation:none!important}}
 """
 JS = r"""
