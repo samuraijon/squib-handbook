@@ -655,22 +655,38 @@ hist_raw = body_of(hist)
 hist_only = hist_raw.split('<h2 id="sources">')[0] if '<h2 id="sources">' in hist_raw else hist_raw
 
 PATENTS = [
- ("US4917372A", "Liquid-containing illusory device", ["Eric S. Zeitlin"], "Granted 17 April 1990"),
- ("US6093475A", "Bleeding costume element", ["Alan Geller"], "Granted 25 July 2000"),
- ("US20080070476A1", "Pneumatic blood-hit effect", ["Waldo Ottoman Warshaw"], "Published 20 March 2008"),
- ("US20160169637A1", "Impact activated explosion simulator", ["Raymond Lee Eng"], "Published 16 June 2016"),
- ("US9533237B2", "Device for a special effect explosion or burst", ["Martin Timothy Testa"], "Granted 3 January 2017"),
+ ("US4917372A", "Liquid-containing illusory device", ["Eric S. Zeitlin"], "Granted 17 April 1990",
+  "Expired: lapsed 28 June 1994 (term would have ended 3 January 2009)"),
+ ("RU2009443C1", "Pyrotechnical device for bullet-hitting-obstacle simulation",
+  ["V. V. Gusev", "V. F. Lyudvigov", "S. P. Kanashin", "Yu. P. Kazakov"], "Granted 15 March 1994",
+  "Term would have ended 8 July 2011; the public record shows no status line"),
+ ("US6093475A", "Bleeding costume element", ["Alan Geller"], "Granted 25 July 2000",
+  "Expired 19 October 2018"),
+ ("DE10164381B4", "Low-signature and low-emission, pyrotechnic presentation body", ["Josef K\u00f6hler"],
+  "Granted 23 June 2005", "Expired 28 December 2021"),
+ ("US20080070476A1", "Pneumatic blood-hit effect", ["Waldo Ottoman Warshaw"], "Published 20 March 2008",
+  "Application abandoned 19 March 2012"),
+ ("RU2402740C1", "Device for imitation of bullet hitting against obstacle", ["Gleb Vladimirovich Lokshin"],
+  "Granted 27 October 2010", "Status not shown; term would end 9 June 2029"),
+ ("US20160169637A1", "Impact activated explosion simulator", ["Raymond Lee Eng"], "Published 16 June 2016",
+  "Application abandoned 6 September 2017"),
+ ("US9533237B2", "Device for a special effect explosion or burst", ["Martin Timothy Testa"],
+  "Granted 3 January 2017", "Expired: lapsed 3 January 2025 (term would have ended 5 December 2034)"),
  ("US11359894B2", "Bullet hit squib and method for manufacturing",
-  ["Gerd Nefzer", "Ulrich Nefzer", "Marcus Preu\u00dfing"], "Granted 14 June 2022"),
+  ["Gerd Nefzer", "Ulrich Nefzer", "Marcus Preu\u00dfing"], "Granted 14 June 2022",
+  "Active: expires 17 June 2040"),
 ]
 pat_items = ''
-for num, t, inv, when in PATENTS:
+for num, t, inv, when, status in PATENTS:
     who = ("Inventor" if len(inv) == 1 else "Inventors") + ": " + ", ".join(inv)
     pat_items += (f'<li><a href="https://patents.google.com/patent/{num}/en"><b>{t}</b></a>'
-                  f'<span>{who} &middot; {when} &middot; {num}</span></li>')
+                  f'<span>{who} &middot; {when} &middot; {num}</span>'
+                  f'<span class="pstat">{status}</span></li>')
 patents_body = ('<p>These are public patent records, listed separately with their title, inventor or inventors, '
-                'date and number. Each entry links to the full record.</p>'
+                'date, number and status. Each entry links to the full record.</p>'
                 f'<ul class="refs pats">{pat_items}</ul>'
+                '<p class="note"><b>Status.</b> Legal status is from Google Patents, checked 13 December 2026. '
+                'It is a record, not legal advice. Patent terms and fee rules differ by country.</p>'
                 '<h3>Further reading</h3><p><a href="https://en.wikipedia.org/wiki/Bullet_hit_squib">Bullet hit squib</a> '
                 'and <a href="https://en.wikipedia.org/wiki/Dead-character_costume">Dead-character costume</a> on Wikipedia.</p>')
 
@@ -1008,7 +1024,7 @@ ul.checks{list-style:none;padding:0;columns:2;column-gap:30px}ul.checks li{posit
 ul.checks li::before{content:"";position:absolute;left:0;top:6px;width:18px;height:18px;border-radius:5px;border:2px solid var(--purple)}
 .refs li{margin:.4em 0}.recs{margin:6px 0 10px}
 .pats li{display:grid;gap:2px;margin:.6em 0}
-.pats span{color:var(--mut);font-size:14px}
+.pats span{color:var(--mut);font-size:14px}.pats .pstat{font-size:13px}
 .stats.three-s{grid-template-columns:repeat(3,1fr)}
 @media (max-width:900px){.recipes{grid-template-columns:1fr}ul.two,ul.checks{columns:1}.stats.three-s{grid-template-columns:1fr}.fold.open{min-height:auto}}
 

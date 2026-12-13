@@ -229,7 +229,7 @@ ul.checks{list-style:none;padding:0;columns:2;column-gap:30px}ul.checks li{posit
 ul.checks li::before{content:"";position:absolute;left:0;top:6px;width:18px;height:18px;border-radius:5px;border:2px solid var(--purple)}
 .refs li{margin:.4em 0}.recs{margin:6px 0 10px}
 .pats li{display:grid;gap:2px;margin:.6em 0}
-.pats span{color:var(--mut);font-size:14px}
+.pats span{color:var(--mut);font-size:14px}.pats .pstat{font-size:13px}
 .stats.three-s{grid-template-columns:repeat(3,1fr)}
 @media (max-width:900px){.recipes{grid-template-columns:1fr}ul.two,ul.checks{columns:1}.stats.three-s{grid-template-columns:1fr}.fold.open{min-height:auto}}
 
