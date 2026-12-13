@@ -417,59 +417,55 @@ bl = (hero("Fake blood", "Effects", "Thin and bright for a mist, thick and dark 
 page("blood.html", "Fake blood", bl.replace("</article>", fig("ph-blood.jpg", "Placeholder image: fake blood. Photo: U.S. Air Force, public domain.", "wideimg") + '<p class="safetynote"><b>Safety.</b> Blood mixes and any effect device are set up by trained crews.</p></article>', 1), "Fake blood for squibs: what it is, how much, packs, colours.")
 
 # ================================================================ CHAPTER 5: COSTUME AND RIGGING
-co = (hero("Costume prep and rigging", "Guide", "One jacket on screen is four or more in real life. Each one is quietly sabotaged from the inside, then wired up.", img="scrubs-before.jpg", accent="#FF8A3D", pos="center 30%")
+co = (hero("Costume prep and rigging", "Guide", "One jacket on screen is four or more in real life. Each one is quietly prepared from the inside, then checked before the take.", img="scrubs-before.jpg", accent="#FF8A3D", pos="center 30%")
  + prose(tldr(["Buy duplicates: hero, backup, test, rehearsal, stunt, spare. Six to ten for a main character.",
-               "Thick fabric is weakened from the inside so it tears into a ragged hole, not a neat cross.",
-               "Hits start on the chest, fixed inside the shell; wires run to one exit, labelled and tested.",
-               "Fire with a proper system: key, arm, test, two-hand fire, a countdown you can stop."])
+               "Thick fabric is prepared so it tears into a ragged hole, not a neat cross.",
+               "Hits start on the chest and sit under the outer shell, with the bulk kept flat.",
+               "Live firing is work for a trained and certified crew, with a proper safety brief."])
    + f'<h2 id="choose">Choosing garments</h2>{facts()}'
    '<p>It starts with the script and the character. The writer and director decide who gets shot and when; the costume designer picks what the character wears for the story. Then wardrobe and the effects team source duplicates of that exact garment and prepare them. When there\'s a choice, some garments make the effect much easier:</p>'
-   '<p>Jackets are easiest: comfortable, they hide several hits and the wiring, and they swap quickly. Waterproof shells keep blood on the outside so you can wipe and reuse them. Down jackets give the hole depth. Thin, tight clothes like cycling jerseys need the flattest possible hit and less blood. Real brands read as real; big productions may need clearance, and logos are easy to remove in post.</p>'
+   '<p>Jackets are easiest: comfortable, they hide several hits and the rig, and they swap quickly. Waterproof shells keep blood on the outside so you can wipe and reuse them. Down jackets give the hole depth. Thin, tight clothes like cycling jerseys need the flattest possible hit and less blood. Real brands read as real; big productions may need clearance, and logos are easy to remove in post.</p>'
    + take('<p><b>Why I like down jackets:</b> the puff and the baffles give the hole real depth, and a bit of down in the air sells the hit. The downside is bulk and mess.</p>'
           '<p><b>Why I like cycling kits:</b> ex-pro team kits are cheap, you can get two dozen identical pieces, they\'re thin so they show everything, and they look fantastic on camera. They\'re also the hardest to hide a rig under, which I enjoy.</p>', "Jon's take: down jackets and cycling kits")
    + f'<h2 id="dupes">How many you need</h2>{facts()}' + fig("G02_four_jackets.png", "One jacket on screen = four jackets: clean, hit, aftermath, spare.")
    + '<p>Hero, hero backup, test, rehearsal, a few stunt pieces, plus spares and an aftermath piece. Extras with a few hits need two or three each. Plan for one take, do two, and treat the rest as insurance. Squibs cost far more than jackets, so buy plenty, secondhand, months ahead.</p>'
    + f'<h2 id="rehearse">Rehearsing without a hit</h2>{facts()}'
    '<p>Rehearsals happen in a clean duplicate with no live hits, sometimes with a dry stand-in such as powder so the actor and camera can time the moment. For quick, cheap wounds there is also the old trick of a painted tulle or mesh patch, glued on as a pre-made hole.</p>'
-   + f'<h2 id="weaken">Weakening the fabric</h2>{facts()}'
-   '<p>Thick fabric is weakened from the inside so the outside still looks untouched. A plain cut opens like a neat plus sign, which reads as fake, so the tear is prepared to open into a ragged hole. Test any preparation somewhere hidden first.</p>'
+   + f'<h2 id="weaken">Preparing the tear</h2>{facts()}'
+   '<p>Thick fabric is prepared so the outside still looks untouched. A plain cut opens like a neat plus sign, which reads as fake, so the opening is shaped to tear into a ragged hole.</p>'
    + fig("G04_cross_vs_burst.png", "A hand cut opens in a plus sign; a perforated burst tears into a ragged hole.")
    + f'<h2 id="place">Placing the hits</h2>{facts()}'
    '<p>The chest reads best. Then abdomen, torso and arms; keep away from the face. Avoid seams, stitching and where the hood hangs. Space hits so they look random and leave room for the blood to run.</p>'
    '<div class="g3">' + fig("G14a_hit_map_4.png", "Four hits.") + fig("G14b_hit_map_8_jersey.png", "Eight on a jersey.") + fig("G14c_hit_map_20.png", "Twenty.") + '</div>'
    + take('<p>My favourite: one each side of the chest first, then build out from there.</p>')
-   + f'<h2 id="mount">Mounting and wiring</h2>{facts()}'
-   '<p>Hits sit inside the outer shell, reached through the lining, a back zip or a pocket. All lines run to one exit, and every connection is labelled and logged so the crew can check it. Keep the closures fastened, so the costume hangs as it will on camera.</p>'
+   + f'<h2 id="mount">Hiding the rig</h2>{facts()}'
+   '<p>The hit sits under the outer shell, with the bulk kept as flat as possible so it does not show through the costume. The costume hangs as it will on camera.</p>'
    + f'<h2 id="camera">Light and camera</h2>{facts()}'
    '<p>Backlight catches the spray; a soft angled key makes tears look 3D. Cover it wide, mid, tight on the hit, and on the face. Several cameras on one take, plus slow motion, stretch a two-second moment. The bang is replaced in post with gunshot, body-hit and fabric-rip sounds.</p>'
    + video("V03", "Costume prep and selection", "Why a two-second shot needs ten jackets", "scrubs-before.jpg")
    + src("Wikipedia, \"Dead-character costume\" (paraphrased, CC BY-SA 4.0); my craft notes."),
-   otp([("choose", "Choosing garments"), ("dupes", "How many"), ("rehearse", "Rehearsing"), ("weaken", "Weakening"), ("place", "Placing hits"), ("mount", "Mounting and wiring"), ("camera", "Light and camera")])))
+   otp([("choose", "Choosing garments"), ("dupes", "How many"), ("rehearse", "Rehearsing"), ("weaken", "Preparing the tear"), ("place", "Placing hits"), ("mount", "Hiding the rig"), ("camera", "Light and camera")])))
 
 # ================================================================ CHAPTER 5: ON SET
 os_ = (hero("On set and safety", "Guide", "Calm, boring, and the same every time. That's what a good squib day looks like.", img="four-hits-after.jpg", accent="#e0a21b", pos="center 30%")
  + prose(tldr(["The pyrotechnician is the only one who touches live work; the 1st AD or safety officer runs the set.",
-               "Every take follows the same order: check, dress, check, clear, arm, countdown, fire, hold.",
+               "Every take follows the same safety brief and the rules where you work.",
                "If something doesn't fire, everyone stays put and waits. Keep every costume until the edit is locked."])
    + f'<h2 id="roles">Who does what</h2>{facts()}'
    '<p>A safety officer or 1st AD, the qualified pyrotechnician (the only authority on live work), wardrobe, a medic, camera, and the actor. Everyone knows the plan before the first take. Eye protection and earplugs for the actor, and a clear zone around them.</p>'
    + f'<h2 id="day">What a squib day looks like</h2>{facts("A typical shoot")}'
-   '<div class="daybox"><div><b>A few days before</b><p>A test hit on a matching costume, filmed and checked with the director. The risk assessment is written, permits sorted, costumes rigged, numbered and logged.</p></div>'
-   '<div><b>The morning</b><p>Every circuit checked as it arrives. A safety briefing for the whole crew: where the hits are, where everyone stands, what the words are.</p></div>'
-   '<div><b>Rehearsal</b><p>The actor rehearses in a clean jacket, no live hits. Camera finds the angles; the actor learns when it goes.</p></div>'
-   '<div><b>The take</b><p>The actor dresses in the live costume as late as possible. Check again, clear the set, arm, countdown, fire, hold. Then everyone waits for "clear".</p></div>'
-   '<div><b>After</b><p>Continuity photos, everything counted, the actor cleaned up, the next costume ready. Then it all happens again.</p></div></div>'
+   '<div class="daybox"><div><b>Before the shoot</b><p>A test on a matching costume is filmed and checked with the director. The risk assessment, permits and costume preparation are done in advance.</p></div>'
+   '<div><b>On the day</b><p>The crew briefs everyone on the plan, the actor rehearses in a clean costume, and the take follows the agreed safety procedure.</p></div>'
+   '<div><b>After</b><p>Continuity photos, everything counted, the actor cleaned up, the next costume ready.</p></div></div>'
    + f'<h2 id="risk">The risk assessment</h2>{facts()}'
    '<p>Every job starts with one. It isn\'t paperwork for its own sake: it\'s where you think through what could go wrong and what you\'ll do about it. What gets considered:</p>'
    '<ul class="t two"><li>Charge size and the smallest that does the job</li><li>Distance from face, eyes and ears</li><li>Hearing and eye protection</li><li>Padding and plates for the wearer</li><li>Fire, sparks and debris</li><li>Slippery floors from blood</li><li>The actor\'s health, comfort and consent</li><li>Crew and camera positions</li><li>Misfires and how to make safe</li><li>Storage and transport</li><li>Weather and location rules</li><li>First aid and emergency plan</li></ul>'
    '<p>I keep templates for the risk assessment, checklists and forms. If you\'re a filmmaker or technician and want to see them, <a href="get-it-done.html#ask">ask</a>.</p>'
    + f'<h3 id="check">A quick checklist</h3>'
-   '<ul class="checks"><li>Licence, permit and insurance in place</li><li>Risk assessment shared with the 1st AD</li><li>Every circuit tested and logged</li><li>Actor briefed and happy</li><li>Eye and ear protection on</li><li>Set cleared, cameras in position</li><li>Clear words for arm, fire and hold</li><li>Spare costume ready</li></ul>'
-   + f'<h2 id="order">The order of a take</h2>{facts()}' + fig("G09_safety_order.png", "Before every take. The order never changes.")
-   + '<p>Keep the actor out of the live costume as long as possible. If they have to wait in it: system off and shunted, sitting on a stool, not leaning back.</p>'
-   + fig("G10_squib_day_timeline.png", "A squib day, start to finish.")
-   + f'<h2 id="misfire">Misfires</h2>{facts()}<p>If a hit doesn\'t fire, the actor stays still and everyone waits the set time before anyone approaches, as the licence rules say. Then it\'s made safe and removed.</p>'
-   + f'<h2 id="rules">Distances, permits, health</h2>{facts()}<p>Typical distances between crew and hits are around 0.5 to 2.5 m depending on the charge. Most countries require permits and a licensed person on set. Classic squibs contain lead compounds: wash hands and dispose of waste properly.</p>'
+   '<ul class="checks"><li>Licence, permit and insurance in place</li><li>Risk assessment shared with the 1st AD</li><li>Rig checked by the responsible person</li><li>Actor briefed and happy</li><li>Eye and ear protection on</li><li>Set cleared, cameras in position</li><li>Emergency plan agreed</li><li>Spare costume ready</li></ul>'
+   + '<p>The actor stays out of the live costume until the last moment, and the crew keeps them briefed and comfortable. The details of the take follow the set procedure and the rules where you work.</p>'
+   + f'<h2 id="misfire">Misfires</h2>{facts()}<p>If a hit doesn\'t fire, the actor stays still, and the crew follows the set procedure and the rules where you work. The area is made safe before anyone approaches. Then it\'s made safe and removed.</p>'
+   + f'<h2 id="rules">Distances, permits, health</h2>{facts()}<p>Distances and charge sizes depend on the effect and the rules where you work. Most countries require permits and a certified person on set. Classic squibs contain lead compounds: wash hands and dispose of waste properly.</p>'
    + f'<h2 id="licence">Licences and certification</h2>{facts("General picture, not legal advice")}'
    '<p>The rules differ per country, so the first step is always to find out what\'s required where you work, and get certified for that. In the EU, theatrical pyrotechnics are classed T1 or T2 and other pyrotechnic articles P1 or P2. Check the rules for your own country.</p>'
    '<p>In practice, squib distributors usually want to see your licence and insurance before they sell to you, and studios and productions usually want to see your certification and insurance before you work. Getting certified can mean a course, a test, supervised work experience logged in a logbook, or a mix. I can\'t give qualified advice for your country, so do the research for your own jurisdiction.</p>'
@@ -478,7 +474,7 @@ os_ = (hero("On set and safety", "Guide", "Calm, boring, and the same every time
    + take('<p>The best compliment on a squib day is that it was boring. Everyone knew what was happening, nothing surprised anyone, and we went home early. Afterwards I keep the best bloodied jackets; some get framed, the holed ones become practice jackets for air squibs.</p>')
    + video("V23", "A squib day on set", "From the night before to wrap", "hit-river.jpg")
    + src("My craft notes; Wikipedia \"Bullet hit squib\" (paraphrased). Rules differ by country: follow your licence."),
-   otp([("roles", "Who does what"), ("day", "A squib day"), ("risk", "Risk assessment"), ("order", "The order of a take"), ("misfire", "Misfires"), ("rules", "Distances, permits, health"), ("licence", "Licences"), ("after", "After the shoot")])))
+   otp([("roles", "Who does what"), ("day", "A squib day"), ("risk", "Risk assessment"), ("misfire", "Misfires"), ("rules", "Distances, permits, health"), ("licence", "Licences"), ("after", "After the shoot")])))
 
 # ================================================================ CHAPTER 6: QUESTIONS
 qa = [      ("Does it hurt?", "No, it shouldn't. You feel something move, like someone tapping your chest, and that's it. Stories online about squibs hurting a lot come from the old days. If it's built properly by someone who knows what they're doing, it doesn't hurt. That's exactly why you want someone with the know-how and experience."),
@@ -639,8 +635,8 @@ def demote(b):
 def gsec(pre, heading, raw):
     return f'<h2 id="{pre}">{heading}</h2>' + demote(shift_ids(tidy(raw), pre))
 
-SAFETY = ('<p class="safetynote"><b>Safety.</b> Live charges and pneumatic devices are work for trained, '
-          'licensed crews. This guide explains how the effect reads on camera. It is not a build guide.</p>')
+SAFETY = ('<p class="safetynote"><b>Safety.</b> Live charges are work for trained and certified crews. '
+          'This guide explains how the effect reads on camera. It is not a build or firing guide.</p>')
 
 def guide(fname, title, lead, accent, intro, parts, deep_from=2, title_tag=None, img=None):
     body = ''
@@ -713,7 +709,7 @@ device_raw = ('<p>A bullet hit is a layered effect hidden under the costume. A p
                      'and the best hit is the one nobody sees until it goes.</p>'))
 
 approaches_raw = ('<p><b>Practical (pyrotechnic).</b> A small charge bursts the pack and tears the costume from '
-                  'the inside. The costume is used once. Live charges are work for trained, licensed crews.</p>'
+                  'the inside. The costume is used once. Live charges are work for trained and certified crews.</p>'
                   '<p><b>Pneumatic.</b> A pulse of air pushes the blood through a hole prepared in the costume. There '
                   'is no explosive and no pyrotechnic licence. The hit is softer than a charge, and a costume can be reused.</p>'
                   + fig("G20_air_squib_principle.png", "How an air squib works: air pushes the blood through a prepared hole. Diagram, not to scale.")
