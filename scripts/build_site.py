@@ -501,7 +501,8 @@ qa = [      ("Does it hurt?", "No, it shouldn't. You feel something move, like s
       ("Do you sell anything?", "Not yet. I'm collecting interest for the Pneumatic Squib Kit. <a href=\"pneumatic-squib-kit.html\">Register interest</a>."),
       ("Are you taking jobs?", "Not right now. See <a href=\"get-it-done.html\">Get it done</a> for other options.")]
 fq = (hero("Questions", "Guide", "Short answers. Follow the links for the long ones.", accent="#8e5cf0")
- + sec('<div class="faq narrow">' + ''.join(f'<details><summary>{q}</summary><p>{a}</p></details>' for q, a in qa) + '</div>')
+ + sec('<div class="faq narrow">' + ''.join(f'<details><summary>{q}</summary><p>{a}</p></details>' for q, a in qa) + '</div>'
+   '<p class="safetynote"><b>Safety.</b> Live charges and pneumatic devices are work for trained, licensed crews.</p>')
  + sec('<div class="split"><div><h2>What should I cover next?</h2><p>Anything you want me to go deeper on? Safety, a build, a scene you saw in a film? Tell me and I\'ll add it.</p></div>'
    '<form class="interest" data-subject="Feedback for the site"><label>What would you like to know more about?<textarea name="topic"></textarea></label><label>Email (optional)<input name="email" type="email"></label><button class="btn">Send</button>'
    '<p class="small mut">Preview: this shows a ready-made email. Nothing is stored.</p><div class="sent"><p>Copy this into an email:</p><pre></pre></div></form></div>', "tint"))
@@ -970,6 +971,8 @@ ul.two{columns:2;column-gap:30px}
 ul.checks{list-style:none;padding:0;columns:2;column-gap:30px}ul.checks li{position:relative;padding:3px 0 3px 30px;break-inside:avoid}
 ul.checks li::before{content:"";position:absolute;left:0;top:6px;width:18px;height:18px;border-radius:5px;border:2px solid var(--purple)}
 .refs li{margin:.4em 0}.recs{margin:6px 0 10px}
+.pats li{display:grid;gap:2px;margin:.6em 0}
+.pats span{color:var(--mut);font-size:14px}
 .stats.three-s{grid-template-columns:repeat(3,1fr)}
 @media (max-width:900px){.recipes{grid-template-columns:1fr}ul.two,ul.checks{columns:1}.stats.three-s{grid-template-columns:1fr}.fold.open{min-height:auto}}
 
@@ -1024,6 +1027,7 @@ header.site.shrink .brand .bshort{opacity:1}
 .logo{font-size:15px;letter-spacing:.05em}
 .fgrid .logo{gap:18px}
 footer .bills{margin:0 0 46px}
+footer .w .logo{gap:18px}
 @media (max-width:900px){.logo{font-size:12.5px;gap:8px}.logo svg{width:28px;height:28px}header.site .w{gap:12px}}
 @media (max-width:700px){.logo{font-size:10.5px;letter-spacing:.02em;gap:7px}.logo svg{width:26px;height:26px}header.site .w{gap:10px}}
 @media (max-width:380px){.logo{font-size:9.5px}}
