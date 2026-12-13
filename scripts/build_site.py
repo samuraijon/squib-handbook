@@ -32,6 +32,8 @@ HB = [  # guides: file, short, title, accent, one-liner
 HB_ICON = {'bullet.html':'drip','arrows.html':'arrow','blood.html':'drop'}
 NAV = [("index.html", "Effects", True), ("portfolio.html", "Portfolio", False),
        ("kit.html", "Kits", False), ("about.html", "About", False), ("get-it-done.html", "Get it done", False)]
+MENU = [(h[0], h[2], h[3], h[4]) for h in HB] + [
+    ("faq.html", "Frequently asked questions", "#2bc0ad", "Short answers about screen effects and production.")]
 
 # ---------------------------------------------------------------- art
 
@@ -171,14 +173,14 @@ def nextprev(fname):
             + ''.join(f'<a href="{u}">{t}</a>' for u, t in rel) + '</div></div>')
 
 BRAND = ('<span class="brand"><span class="bfull">Samurai Engineered Special Effects</span>'
-         '<span class="bshort">Samurai ESFX</span></span>')
+         '<span class="bshort"><b>Samurai</b> ESFX</span></span>')
 
 def header(cur):
     items = []
     for f, t, dd in NAV:
-        ac = ' aria-current="page"' if f == cur or (dd and cur in [h[0] for h in HB]) else ''
+        ac = ' aria-current="page"' if f == cur or (dd and cur in [m[0] for m in MENU]) else ''
         if dd:
-            sub = ''.join(f'<a href="{h[0]}" style="--a:{h[3]}"><i>{icon(HB_ICON[h[0]], 18)}</i><span>{h[2]}<small>{h[4]}</small></span></a>' for h in HB)
+            sub = ''.join(f'<a href="{u}" style="--a:{a}"><i>{icon(HB_ICON.get(u, "q"), 18)}</i><span>{tt}<small>{d}</small></span></a>' for u, tt, a, d in MENU)
             items.append(f'<div class="dd"><a href="{f}"{ac}>{t} <span class="car" aria-hidden="true">&#9662;</span></a><div class="ddm"><div class="ddin">{sub}</div></div></div>')
         elif f == "get-it-done.html":
             items.append(f'<a class="btn navbtn" href="{f}"{ac}>{t}</a>')
@@ -188,13 +190,15 @@ def header(cur):
             f'<button class="mtog" aria-label="Menu" aria-expanded="false">&#9776;</button><nav class="main">{"".join(items)}</nav></div></header>')
 
 def footer():
-    hb = ''.join(f'<a href="{h[0]}">{h[2]}</a>' for h in HB)
-    return (f'<footer><div class="w fgrid"><div><a class="logo" href="index.html">{logo_svg()}{BRAND}</a>'
+    hb = ''.join(f'<a href="{h[0]}">{h[2]}</a>' for h in HB) + '<a href="faq.html">Frequently asked questions</a>'
+    bills = ('<div class="bills">' + billing("where", "Engineering", "meets art")
+             + billing("shot", "In camera", "real fabric, fake blood") + billing("questions?", "Ask me anything") + '</div>')
+    return (f'<footer><div class="w">{bills}</div><div class="w fgrid"><div><a class="logo" href="index.html">{logo_svg()}{BRAND}</a>'
             '<p class="fcap">Engineering for film: blood squibs, arrow hits and stabbings.</p></div>'
             f'<div><b>Effects</b>{hb}</div><div><b>Site</b><a href="portfolio.html">Portfolio</a><a href="kit.html">Kits</a>'
-            '<a href="get-it-done.html">Get it done</a><a href="about.html">About</a><a href="faq.html">Questions</a>'
+            '<a href="get-it-done.html">Get it done</a><a href="about.html">About</a>'
             '<a href="legal.html">Privacy and terms</a></div></div>'
-            '<div class="w fine">&#169; Samurai ESFX</div></footer>')
+            '<div class="w fine">&#169; 2026</div></footer>')
 
 def hero(title, kicker, lead, img=None, accent="#418FDE", full=False, extra="", pos="center", video_ok=False):
     if video_ok and HERO_VIDEO:
@@ -220,63 +224,49 @@ def page(fname, title, body, desc, search=False):
     open(os.path.join(OUT, fname), "w").write(html)
 
 # ================================================================ HOME
-rows = [
- ("Bullet hits", "#ff6f8f", "img/hit-river.jpg", "drip",
-  "Often a blood squib hidden under the costume: a small blood pack that fires on cue. Some hits use a pneumatic rig, some rely on wardrobe movement, and some shots use no practical blood at all and add it in post.",
-  "bullet.html", "Read the bullet hits guide"),
- ("Arrow hits", "#8e5cf0", "img/ph-arrows.jpg", "arrow",
-  "A prop arrow, often guided by a wire or another controlled rig. The arrow is dulled and built to give way. Setups vary, and the costume does not always have a hole.",
-  "arrows.html#arrow", "Read the arrow guide"),
- ("Knife and sword stabs", "#2bc0ad", "img/ph-knife.jpg", "knife",
-  "A retractable or breakaway prop, and a performance that sells it. The blade gives way as the actor moves, so the moment reads on camera and nobody is hurt.",
-  "arrows.html#blade", "Read the stabbings guide"),
+TOPICS = [
+ ("bullet.html", "Bullet hits", "Squibs, pneumatic effects, and digital hits.", "#ff6f8f", "drip"),
+ ("arrows.html", "Arrow hits and stabbings", "Prop arrows, retractable or breakaway blades, and prepared costumes.", "#8e5cf0", "arrow"),
+ ("blood.html", "Fake blood", "How colour, thickness, and movement change the effect.", "#e0345a", "drop"),
+ ("faq.html", "Frequently asked questions", "Short answers about screen effects and production.", "#2bc0ad", "q"),
+]
+tiles = ''.join(f'<a class="tile" href="{u}" style="--a:{a}"><span class="q">{icon(ic, 28)}</span>'
+                f'<b>{t}</b><span class="td">{d}</span></a>' for u, t, d, a, ic in TOPICS)
+
+KITS = [
+ ("pneumatic-squib-kit.html", "Pneumatic Squib Kit", "#2bc0ad", "ph-tools.jpg",
+  "Blood hits pushed by air for thin and medium fabric, with the hole prepared in advance."),
+ ("retractable-blade-effects-kit.html", "Retractable Blade Effects Kit", "#ff6fae", "ph-knife.jpg",
+  "A safe blade prop that slides into its handle for stabbing scenes."),
+ ("arrow-base-plate-kit.html", "Arrow Base Plate Kit", "#8e5cf0", "ph-arrows.jpg",
+  "A base plate that helps hold a prop arrow on a costume."),
 ]
 
-def hrow(i, t, a, img, ic, txt, href, cta):
-    media = (f'<div class="rimg"><img src="{img}" alt="{t}" loading="lazy"></div>' if img
-             else f'<div class="rimg sym">{icon(ic, 64)}</div>')
-    copy = f'<div class="rcopy"><h3>{t}</h3><p>{txt}</p><a class="link" href="{href}">{cta} &#8594;</a></div>'
-    first, second = (copy, media) if i % 2 == 0 else (media, copy)
-    return f'<div class="rrow" style="--a:{a}">{first}{second}</div>'
+def kcard(fname, t, a, im, d):
+    return (f'<a class="ocard" href="{fname}" style="--a:{a}">'
+            f'<span class="oimg"><img src="img/{im}" alt="" loading="lazy"><span class="tag">Coming soon</span></span>'
+            f'<span class="otx"><b>{t}</b><em>{d}</em><span class="kgo">Register interest &#8594;</span></span></a>')
 
-rows_html = ''.join(hrow(i, *r) for i, r in enumerate(rows))
+kits_html = ''.join(kcard(*k) for k in KITS)
 
-home = (hero("Three ways to kill someone (in a movie)", "Samurai Engineered Special Effects",
+home = (hero("Three ways to kill someone (in a movie)", "Behind the scenes",
    "Everything about blood squibs, arrow hits, stabbings, and how the effects are made.",
-   img="hit-river.jpg", pos="30% 40%", video_ok=True,
-   extra='<p class="herocap">' + laurel(1) + '<span>Real fabric, fake blood</span>' + laurel(-1) + '</p>'
-         '<div class="hbtns"><a class="btn" href="#effects">Explore the effects</a>'
-         '<a class="btn" href="portfolio.html">View the portfolio</a></div>')
- + sec('<p class="eyebrow">Screen injuries</p><h2>How do movies show someone being shot or stabbed?</h2>'
-   '<p class="lead2">Screen injuries can combine props, costume preparation, practical effects and digital effects. '
-   'The mix changes with the shot and the production.</p>'
-   f'<div class="rows">{rows_html}</div>', "tint", "effects")
- + sec('<p class="eyebrow">Portfolio</p><h2>From the archive</h2>'
-   '<div class="gallery g3 homegal">'
-   + fig("four-hits-after.jpg", "Four hits, one take. Navy rain jacket, just after.", "tallimg")
-   + fig("scrubs-after.jpg", "Six hits on scrubs. Light colours show every drop.", "tallimg")
-   + fig("hit-river.jpg", "The moment of the hit.", "tallimg") + '</div>'
-   '<p class="center ctarow"><a class="btn" href="portfolio.html">See the portfolio</a></p>')
- + sec('<p class="eyebrow">How it is made</p><h2>Two guides, plus the shared basics</h2>'
-   '<p class="lead2">Each guide reads top to bottom, with the deep detail further down.</p>'
-   '<div class="guideduo">'
-   f'<a class="gcard" href="bullet.html" style="--a:#ff6f8f"><span class="q">{icon("drip", 30)}</span>'
-   '<span><b>Bullet hits</b><em>Squibs, the device, digital hits, costume prep and on-set safety.</em></span></a>'
-   f'<a class="gcard" href="arrows.html" style="--a:#8e5cf0"><span class="q">{icon("arrow", 30)}</span>'
-   '<span><b>Arrow hits and stabbings</b><em>Prop arrows, retractable blades, rigging and safety.</em></span></a></div>'
-   '<p class="center mut">Shared material: <a href="blood.html">fake blood</a> and <a href="faq.html">questions</a>.</p>')
+   img="hit-river.jpg", pos="30% 40%", video_ok=True)
+ + sec('<p class="eyebrow">Handbook</p><h2>Explore the handbook</h2>'
+   f'<div class="tgrid">{tiles}</div>')
+ + sec('<p class="eyebrow">Portfolio</p><h2>Selected work</h2>'
+   '<p class="lead2">A selected collection of pictures and videos from demos, tests, and films.</p>'
+   '<div class="selwork">'
+   + fig("four-hits-after.jpg", "Four hits, one take.", "tallimg")
+   + fig("scrubs-after.jpg", "Six hits on scrubs.", "tallimg")
+   + fig("hit-river.jpg", "A rain jacket hit by the river.", "tallimg")
+   + fig("thumb-how-made.jpg", "A test hit on camera.", "tallimg widehide") + '</div>'
+   '<p class="center ctarow"><a class="btn" href="portfolio.html">See the portfolio</a></p>', "tint")
  + sec('<p class="eyebrow">Kits</p><h2>Three kits in the plan</h2>'
-   '<p class="lead2">All three are proposals. None is for sale yet.</p>'
-   '<div class="kitlist">'
-   '<div class="kitrow"><b>Pneumatic Squib Kit</b><span class="tag">In development</span>'
-   '<em>Air-driven blood hits for thin and medium fabric.</em></div>'
-   '<div class="kitrow"><b>Retractable Blade Effects Kit</b><span class="tag">Proposed</span>'
-   '<em>A safe blade prop that slides into its handle.</em></div>'
-   '<div class="kitrow"><b>Arrow Base Plate Kit</b><span class="tag">Proposed</span>'
-   '<em>A base plate that helps hold a prop arrow on a costume.</em></div></div>'
-   '<p class="center ctarow"><a class="btn" href="kit.html">See the kits</a></p>', "tint")
- + sec('<div class="workblock"><p class="eyebrow">Work with us</p><h2>Help me get blood hits in my film</h2>'
-   '<p class="lead2">Tell me the scene, the costume and the schedule, and I will tell you what is possible.</p>'
+   '<p class="lead2">All three are coming soon. None is for sale yet.</p>'
+   f'<div class="kgrid">{kits_html}</div>')
+ + sec('<div class="workblock"><p class="eyebrow">Work with me</p><h2>Help me get blood hits in your film</h2>'
+   '<p class="lead2">Tell me about the scene, the costume, and the schedule. I\'ll tell you what\'s possible.</p>'
    '<p class="ctarow"><a class="btn" href="get-it-done.html">Get it done</a></p></div>', "worksec"))
 page("index.html", "Blood squibs behind the scenes", home, "Samurai Engineered Special Effects: blood squibs, arrow hits and stabbings, and how the effects are made.", search=True)
 
@@ -288,7 +278,7 @@ hist = (hero("Background and history", "Guide", "From war films in the 1940s to 
                "Practical hits are a selling point again, especially in indie films."])
    + f'<h2 id="early">Early days</h2>{facts()}'
    '<p>The word squib is old: it means a small firework. In film, small charges were used for bullet hits in war films of the 1940s; the 1943 film <i>Bataan</i> is often named as an early example. In the 1955 Polish film <i>Pokolenie</i>, a condom filled with fake blood was reportedly used to make the hit bleed, a trick that stayed standard for decades.</p>'
-   + fig("G11_history_timeline.png", "A short history. Dates to be double-checked before publishing.")
+   + fig("G11_history_timeline.png", "A short history of the effect.")
    + f'<h2 id="classic">The classic era</h2>{facts()}'
    '<p>The late 1960s made the bloody, slow-motion bullet hit famous. <i>Bonnie and Clyde</i> (1967) ends with a shootout that changed what audiences expected; <i>The Wild Bunch</i> reportedly used more than 3,000 squibs. From the 1970s to the 1990s squibs were everywhere: <i>The Terminator</i>, <i>Goodfellas</i>, <i>The Matrix</i>, even music videos.</p>'
    '<p>Industry estimates suggest something like 130,000 squibs are used a year. A record often quoted is a stunt performer taking 157 of 160 squibs that fired in one take, in 2005.</p>'
@@ -335,34 +325,22 @@ dv = (hero("What is a squib: the device", "Guide", "A small sandwich hidden unde
    '<p>Before and alongside squibs: hits pulled open with fishing line, electric matches instead of squibs for very small hits, and lead-free initiators such as silver azide in place of the classic lead compounds.</p>'
    + f'<h2 id="pyro">2.1 The pyro squib</h2>{facts()}'
    '<div class="note"><b>About the charge.</b> Squib charges are bought ready-made from licensed suppliers; nobody makes their own. This section is about everything built around it: the sandwich that turns a small pop into a bullet hit. Firing it is licensed work.</div>'
-   '<p>The charge sits on the plate, behind the blood pack. A short pulse of current fires it; the plate sends the push outwards, the pack bursts, the fabric opens along its weak spot, and blood sprays, then keeps running. Charges come in standard sizes, measured in grains, and the rule is always the smallest that does the job.</p>'
+   '<p>The charge sits on the plate, behind the blood pack. A short pulse of current fires it; the plate sends the push outwards, the pack bursts, the fabric opens along its weak spot, and blood sprays, then keeps running. The rule is always the smallest charge that does the job.</p>'
    '<p>Where the charge sits against the pack changes the look. Under the pack: a fine mist. At the bottom of a long pack: a burst, then a stream. Pressed against the costume: a rip and a run.</p>'
-   + f'<h3 id="pyrobuild">Build process</h3>{facts("How the sandwich goes together")}'
-   '<ol class="steps"><li><b>Backing.</b> Cut the foam and the strike plate to size.</li><li><b>Carrier.</b> The 3D-printed carrier goes on the plate; the bought charge and its igniter are fitted by the licensed technician.</li>'
-   '<li><b>Pack.</b> Fill and heat-seal the blood pack, spray the front red.</li><li><b>Assemble.</b> Pack on top, taped down with a window left over the charge.</li>'
-   '<li><b>Wire and test.</b> Lead out, labelled, circuit tested.</li></ol>'
-   + fig("carrier-stack.png", "My single-use carrier, exploded: foam, strike plate, carrier, lid, 40 ml long pack. Render.")
-   + take('<p>Commercial pre-made hits are expensive and slow to rig in quantity, so I designed a small 3D-printed carrier: load, close, tape in, fire, bin. I like a long thin pack worn charge-end down: a sharp burst, then the rest keeps streaming. And everything as flat as possible, because every millimetre shows through the fabric.</p>')
+   + '<p>The finished hit is a stack: padding, a plate, the charge, the pack, and the weakened fabric. Everything stays thin and flat, because every millimetre shows through the costume.</p>'
    + video("V17", "Test day 1: a four-hit jacket", "Mannequin first, then me", "four-hits-after.jpg")
-   + f'<h2 id="pneumatic">2.2 The pneumatic squib and make your own</h2>{facts()}'
+   + f'<h2 id="pneumatic">2.2 The pneumatic squib</h2>{facts()}'
    '<p>An air supply (a small CO2 cartridge, a tank or a compressor) feeds a regulator that sets the pressure. An electric valve opens for a fraction of a second and a thin tube carries the pulse under the costume to the hit point, where it pushes the blood out through a pre-cut, disguised hole.</p>'
    + fig("G20_air_squib_principle.png", "How an air squib works.")
    + '<table><tr><th></th><th>Pyro</th><th>Air</th></tr><tr><td>Makes its own hole</td><td>Yes</td><td>No, needs a prepared hole</td></tr>'
    '<tr><td>Licence</td><td>Yes</td><td>No</td></tr><tr><td>Costume afterwards</td><td>Torn, used once</td><td>Pre-cut hole</td></tr>'
-   '<tr><td>Cost per hit</td><td>High</td><td>Low' + guess() + '</td></tr><tr><td>Actor feels</td><td>A real jolt</td><td>Softer</td></tr></table>'
-   + take('<p>For most small productions air is the way to go: safer, anyone can use it, and you can do ten takes in an afternoon. I still love pyro for the tear.</p>')
-   + f'<h3 id="build">Make your own</h3>{facts("Build process, overview")}'
-   '<p>My own rig is a small unit (gas, regulator, valves and battery) that hooks onto the costume, with thin tubes running to each hit. Keep it simple.</p>'
-   '<ol class="steps"><li><b>Air.</b> A regulated supply at a few bar, with a relief valve and a gas-on switch.</li>'
-   '<li><b>Valves.</b> Small 12 V valves that vent when unpowered, one per hit.</li><li><b>Firing.</b> The same firing box as for pyro, in air mode.</li>'
-   '<li><b>Tubes.</b> Thin tubing routed inside the lining.</li><li><b>The hit point.</b> Where the air meets the blood. Still in testing; the full guide comes when it\'s ready.</li>'
-   '<li><b>The costume.</b> Holes cut and disguised beforehand.</li></ol>'
-   '<div class="soonbox"><span class="badge warm">Coming soon</span><h3>The full build guide</h3><p>Parts list, step-by-step photos and a video once testing is done.</p></div>'
+   '<tr><td>Cost per hit</td><td>High</td><td>Low</td></tr><tr><td>Actor feels</td><td>A real jolt</td><td>Softer</td></tr></table>'
+      + take('<p>For most small productions air is the way to go: safer, anyone can use it, and you can do ten takes in an afternoon. I still love pyro for the tear.</p>')
    + video("V22", "Air squibs, part 1", "How they work and the first tests")
-   + '<a class="buyone" href="kit.html"><span class="badge warm">Collecting interest</span><b>Rather buy one?</b><span>A ready-to-use air squib kit, if enough people want one.</span></a>'
-   + src("Wikipedia, \"Bullet hit squib\" (paraphrased); my craft notes, build logs and rig design notes. Pressures and costs are first estimates."),
-   otp([("illusion", "The illusion"), ("parts", "The parts"), ("challenge", "Thin and flat"), ("pyro", "2.1 Pyro"), ("pneumatic", "2.2 Pneumatic and make your own")])
-   + '<div class="sidecard"><b>Rather buy one?</b><a href="kit.html">The kit (register interest)</a></div>'))
+   + '<a class="buyone" href="pneumatic-squib-kit.html"><span class="badge warm">Coming soon</span><b>Rather buy one?</b><span>The Pneumatic Squib Kit, if enough people want one.</span></a>'
+   + src("Wikipedia, \"Bullet hit squib\" (paraphrased); my craft notes and test logs. Costs are first estimates."),
+   otp([("illusion", "The illusion"), ("parts", "The parts"), ("challenge", "Thin and flat"), ("pyro", "2.1 Pyro"), ("pneumatic", "2.2 Pneumatic")])
+   + '<div class="sidecard"><b>Rather buy one?</b><a href="pneumatic-squib-kit.html">The kit (register interest)</a></div>'))
 
 # ================================================================ CHAPTER 3: DIGITAL
 dg = (hero("Digital hits", "Guide", "Blood added after the shoot. Sometimes exactly the right call.", accent="#6a7dff")
@@ -414,24 +392,30 @@ ab = (hero("Arrow and blade hits", "Guide", "Prop arrows, retractable blades and
 
 
 # ================================================================ CHAPTER 4: BLOOD
-bl = (hero("Fake blood", "Guide", "Thin and bright for a mist, thick and dark for a run. And a pack that lets it out at the right moment.", img="scrubs-after.jpg", accent="#e0345a", pos="center 45%")
+bl = (hero("Fake blood", "Effects", "Thin and bright for a mist, thick and dark for a run. And a pack that lets it out at the right moment.", img="scrubs-after.jpg", accent="#e0345a", pos="center 45%")
  + prose(tldr(["Stage blood is mostly water, colouring and a thickener, with a little white pigment so it reads on dark clothes.",
-               "10 to 30 ml per hit is common, up to about 40 ml. A long thin pack gives a burst, then a stream.",
+               "Thin blood makes a fine spray. Thick blood runs slowly down the costume.",
+               "10 to 30 ml per hit is common, up to about 40 ml. Test wet-look products on a costume sample.",
                "Light costumes show every drop; avoid red. It stains, so plan the clean-up."])
    + f'<h2 id="recipe">What it\'s made of</h2>{facts()}'
    '<p>Stage blood usually starts with water and red food colouring, a touch of other colours for shade, a thickener, and a little white pigment so it reads dense on dark fabric. Thin bright blood mists in backlight; thick dark blood strings and looks heavy. Salt stops it freezing in the cold. Hair gel gives a "wet" look that stays dry for aftermath costumes.</p>'
-   + f'<h2 id="recipes">A few starting recipes</h2>{facts("Starting points")}'
-   '<p>Test every batch on a scrap of the real costume, under the real light. Quantities are starting points' + guess('tweak by test') + '.</p>'
-   '<div class="recipes"><div class="recipe" style="--a:#ff6f8f"><b>Thin squib blood</b><span>For a mist and a fast run</span><ul><li>250 ml water</li><li>2 to 3 tsp red food colouring</li><li>1 drop blue or green, to darken</li><li>A few drops of washing-up liquid, helps it flow and wash out</li></ul></div>'
-   '<div class="recipe" style="--a:#e0345a"><b>Running blood</b><span>Heavier, strings and runs down</span><ul><li>200 ml water</li><li>100 ml glucose or corn syrup</li><li>Red food colouring to taste, 1 drop blue</li><li>A pinch of cocoa, or a tiny bit of white pigment, for an opaque look on dark fabric</li></ul></div>'
-   '<div class="recipe" style="--a:#8e5cf0"><b>Aftermath "wet" look</b><span>Looks wet, stays dry for hours</span><ul><li>Clear hair gel</li><li>Red food colouring, a touch of blue</li><li>Dab into the holes and runs on the aftermath costume</li></ul></div></div>'
-   '<p class="small mut">Cold shoots: add salt, roughly 20 to 30% by weight, so it doesn\'t freeze. Sugar-based blood is sticky; plan for wipes.</p>'
+   + f'<h2 id="thin">Thin squib blood</h2>{facts()}'
+   '<p>Thin blood gives a fine spray or a mist-like hit. It breaks into small drops in the air, so backlight catches the spray.</p>'
+   '<div class="recipes one"><div class="recipe" style="--a:#ff6f8f"><b>Thin squib blood</b><span>For a mist and a fast run</span><ul><li>250 ml water</li><li>2 to 3 tsp red food colouring</li><li>1 drop blue or green, to darken</li><li>A few drops of washing-up liquid, helps it flow and wash out</li></ul></div></div>'
+   '<p class="small mut">Test every batch on a scrap of the real costume, under the real light. Quantities are starting points: adjust them by test.</p>'
+   + f'<h2 id="thick">Thick running blood</h2>{facts()}'
+   '<p>Thick blood gives a visible stream that moves more slowly down the costume. The slower movement can read well in slow motion.</p>'
+   '<div class="recipes one"><div class="recipe" style="--a:#e0345a"><b>Thick running blood</b><span>Heavier, strings and runs down</span><ul><li>200 ml water</li><li>100 ml glucose or corn syrup</li><li>Red food colouring to taste, 1 drop blue</li><li>A pinch of cocoa, or a tiny bit of white pigment, for an opaque look on dark fabric</li></ul></div></div>'
+   '<p class="small mut">Cold shoots: add salt, roughly 20 to 30% by weight, so it does not freeze. Sugar-based blood is sticky; plan for wipes.</p>'
+   + f'<h2 id="wet">Wet-look effects</h2>'
+   '<p>For a wet look I have tried acrylic paint and silicone-based products. This is my own experience, not a universal result or a recipe.</p>'
+   '<p>Results depend on the material. Test any product on a sample of the real costume first. A product may smudge or transfer, so do not assume it will stay put.</p>'
    f'<h2 id="packs">The pack</h2>{facts()}<p>Packs are heat-sealed plastic pouches; condoms are the old Hollywood way, pouches lie flatter. Spraying the pack and the front red makes the open hole read as a wound. Make them a few days to a few weeks ahead: the plastic slowly lets water through.</p>'
    f'<h2 id="colour">Does it show?</h2>{facts()}<p>Light colours show every drop. Dark fabrics need backlight or more opaque blood. Avoid red costumes. On waterproof shells, use it thicker. And plan the clean-up: it stains skin, base layers and floors.</p>'
    + take('<p>My standard is a long rectangular pack of about 40 ml with the sealed end over the charge. A pouch shrinks in width and length as you fill it, so I cut it bigger than you\'d think.</p>')
    + video("V02", "What makes a hit look real", "Six variables, side by side")
    + src("My craft notes and tests; Wikipedia \"Bullet hit squib\" for typical amounts."),
-   otp([("recipe", "What it's made of"), ("recipes", "Recipes"), ("packs", "The pack"), ("colour", "Does it show?")])))
+   otp([("recipe", "What it's made of"), ("thin", "Thin squib blood"), ("thick", "Thick running blood"), ("wet", "Wet-look effects"), ("packs", "The pack"), ("colour", "Does it show?")])))
 page("blood.html", "Fake blood", bl.replace("</article>", fig("ph-blood.jpg", "Placeholder image: fake blood. Photo: U.S. Air Force, public domain.", "wideimg") + '<p class="safetynote"><b>Safety.</b> Blood mixes and any effect device are set up by trained crews.</p></article>', 1), "Fake blood for squibs: what it is, how much, packs, colours.")
 
 # ================================================================ CHAPTER 5: COSTUME AND RIGGING
@@ -460,17 +444,12 @@ co = (hero("Costume prep and rigging", "Guide", "One jacket on screen is four or
    + f'<h2 id="mount">Mounting and wiring</h2>{facts()}'
    '<p>Hits go upright on the inside of the outer shell, reached through the lining, a back zip or pockets; on down jackets clear the down from that baffle first. Fix them with hook-and-loop pads or glue and tape around the edges, never over the spot that has to burst. All lines run to one exit with a taped loop for strain relief. Label every wire and log it. Keep closures fastened so the costume hangs as it will on camera.</p>'
    + f'<h2 id="fire">Firing systems</h2>{facts()}'
-   '<p>A good firing system has a key, an arm step separate from fire, a circuit test with a proper meter, a fire action that needs two hands, and a countdown you can abort. Cheap consumer radio remotes are best avoided for live work.</p>'
-   + f'<h3 id="app">What I\'m developing: a phone-controlled system</h3>{facts("Work in progress")}'
-   '<p>A phone app talks over Wi-Fi to small firing boxes (little IoT devices) near the actor. Each box handles up to 24 channels, for pyro or air. The app shows each circuit, lets you test it, arm with a key, run single hits or timed sequences, and fire with a two-step action and a countdown you can cancel. It runs on AA batteries and simple plug-in cards, so it\'s easy to fix on set.</p>'
-   + slot("App screenshots", "Coming once the first version runs")
-   + take('<p>I wanted one system that does pyro and air, that I can fix with a screwdriver on set, and that makes the safety steps impossible to skip. So I\'m building it.</p>')
+   '<p>Live firing is controlled by the qualified technician. A good system keeps arming separate from firing, tests every circuit, and lets the countdown stop at any point.</p>'
    + f'<h2 id="camera">Light and camera</h2>{facts()}'
    '<p>Backlight catches the spray; a soft angled key makes tears look 3D. Cover it wide, mid, tight on the hit, and on the face. Several cameras on one take, plus slow motion, stretch a two-second moment. The bang is replaced in post with gunshot, body-hit and fabric-rip sounds.</p>'
    + video("V03", "Costume prep and selection", "Why a two-second shot needs ten jackets", "scrubs-before.jpg")
-   + video("V08", "Getting shot 20 times: I built a phone-controlled firing box", "The firing box build")
-   + src("Wikipedia, \"Dead-character costume\" (paraphrased, CC BY-SA 4.0); my craft notes; firing box design notes."),
-   otp([("choose", "Choosing garments"), ("dupes", "How many"), ("rehearse", "Rehearsing"), ("weaken", "Weakening"), ("place", "Placing hits"), ("mount", "Mounting and wiring"), ("fire", "Firing systems"), ("app", "My phone system"), ("camera", "Light and camera")])))
+   + src("Wikipedia, \"Dead-character costume\" (paraphrased, CC BY-SA 4.0); my craft notes."),
+   otp([("choose", "Choosing garments"), ("dupes", "How many"), ("rehearse", "Rehearsing"), ("weaken", "Weakening"), ("place", "Placing hits"), ("mount", "Mounting and wiring"), ("fire", "Firing systems"), ("camera", "Light and camera")])))
 
 # ================================================================ CHAPTER 5: ON SET
 os_ = (hero("On set and safety", "Guide", "Calm, boring, and the same every time. That's what a good squib day looks like.", img="four-hits-after.jpg", accent="#e0a21b", pos="center 30%")
@@ -478,7 +457,7 @@ os_ = (hero("On set and safety", "Guide", "Calm, boring, and the same every time
                "Every take follows the same order: check, dress, check, clear, arm, countdown, fire, hold.",
                "If something doesn't fire, everyone stays put and waits. Keep every costume until the edit is locked."])
    + f'<h2 id="roles">Who does what</h2>{facts()}'
-   '<p>A safety officer or 1st AD, the licensed pyrotechnician (the only authority on live work), wardrobe, a medic, camera, and the actor. Everyone knows the plan before the first take. Eye protection and earplugs for the actor, and a clear zone around them.</p>'
+   '<p>A safety officer or 1st AD, the qualified pyrotechnician (the only authority on live work), wardrobe, a medic, camera, and the actor. Everyone knows the plan before the first take. Eye protection and earplugs for the actor, and a clear zone around them.</p>'
    + f'<h2 id="day">What a squib day looks like</h2>{facts("A typical shoot")}'
    '<div class="daybox"><div><b>A few days before</b><p>A test hit on a matching costume, filmed and checked with the director. The risk assessment is written, permits sorted, costumes rigged, numbered and logged.</p></div>'
    '<div><b>The morning</b><p>Every circuit checked as it arrives. A safety briefing for the whole crew: where the hits are, where everyone stands, what the words are.</p></div>'
@@ -497,7 +476,7 @@ os_ = (hero("On set and safety", "Guide", "Calm, boring, and the same every time
    + f'<h2 id="misfire">Misfires</h2>{facts()}<p>If a hit doesn\'t fire, the actor stays still and everyone waits the set time before anyone approaches, as the licence rules say. Then it\'s made safe and removed.</p>'
    + f'<h2 id="rules">Distances, permits, health</h2>{facts()}<p>Typical distances between crew and hits are around 0.5 to 2.5 m depending on the charge. Most countries require permits and a licensed person on set. Classic squibs contain lead compounds: wash hands and dispose of waste properly.</p>'
    + f'<h2 id="licence">Licences and certification</h2>{facts("General picture, not legal advice")}'
-   '<p>The rules differ per country, so the first step is always to find out what\'s required where you work, and get certified for that. In the EU, theatrical pyrotechnics are classed T1 or T2 and other pyrotechnic articles P1 or P2; squibs for bullet hits are generally for professionals only' + guess('check your country') + '.</p>'
+   '<p>The rules differ per country, so the first step is always to find out what\'s required where you work, and get certified for that. In the EU, theatrical pyrotechnics are classed T1 or T2 and other pyrotechnic articles P1 or P2. Check the rules for your own country.</p>'
    '<p>In practice, squib distributors usually want to see your licence and insurance before they sell to you, and studios and productions usually want to see your certification and insurance before you work. Getting certified can mean a course, a test, supervised work experience logged in a logbook, or a mix. I can\'t give qualified advice for your country, so do the research for your own jurisdiction.</p>'
    + take('<p>If you\'re looking into this, great. It\'s simpler than it sounds once you know what your country asks for.</p>')
    + f'<h2 id="after">After the shoot</h2>{facts()}<p>Continuity photos before anything comes off. Keep every costume until the edit is locked; reshoots happen. Remove unused hits. Damaged costumes are often binned, sold or given to the actor; clean ones can be repaired and donated.</p>'
@@ -507,19 +486,19 @@ os_ = (hero("On set and safety", "Guide", "Calm, boring, and the same every time
    otp([("roles", "Who does what"), ("day", "A squib day"), ("risk", "Risk assessment"), ("order", "The order of a take"), ("misfire", "Misfires"), ("rules", "Distances, permits, health"), ("licence", "Licences"), ("after", "After the shoot")])))
 
 # ================================================================ CHAPTER 6: QUESTIONS
-qa = [("Does it hurt?", "No, it shouldn't. You feel something move, like someone tapping your chest, and that's it. Stories online about squibs hurting a lot come from the old days. If it's built properly by someone who knows what they're doing, it doesn't hurt. That's exactly why you want someone with the know-how and experience."),
+qa = [      ("Does it hurt?", "No, it shouldn't. You feel something move, like someone tapping your chest, and that's it. Stories online about squibs hurting a lot come from the old days. If it's built properly by someone who knows what they're doing, it doesn't hurt. That's exactly why you want someone with the know-how and experience."),
       ("Is it dangerous?", "Done properly, with the smallest charge, a plate, padding and a set that follows the same safety order every take, the risk is very low. Done badly it isn't. See <a href=\"on-set.html\">On set and safety</a>."),
-      ("Can I do pyro squibs myself?", "Not legally without the right licence in most countries. Air squibs and digital blood are the DIY routes: see <a href=\"device.html#pneumatic\">pneumatic</a> and <a href=\"digital.html\">digital</a>. Interested in getting certified? See <a href=\"on-set.html#licence\">licences</a>."),
+      ("Can I do pyro squibs myself?", "Not legally without the right licence in most countries. Air squibs and digital blood are the routes that need no pyrotechnic licence: see <a href=\"device.html#pneumatic\">pneumatic</a> and <a href=\"digital.html\">digital</a>. Interested in getting certified? See <a href=\"on-set.html#licence\">licences</a>."),
       ("Can I use firecrackers?", "Not as a shortcut, no. Anything with a charge on a person is licensed work. If you have no licence, go air or digital."),
       ("How long does it take to rig?", "Roughly 10 to 20 minutes per hit, plus costume prep and testing. A ten-hit jacket is a good part of a day."),
       ("Can a costume be reused?", "A pyro hit destroys that spot. Reusable jackets can be cut and repaired; most productions buy duplicates instead. See <a href=\"costume.html#dupes\">how many you need</a>."),
-      ("Does fake blood stain?", "Yes: skin, base layers, sets and floors. Cover what you can and test on the real fabric. Recipes on the <a href=\"blood.html#recipes\">fake blood</a> page."),
+      ("Does fake blood stain?", "Yes: skin, base layers, sets and floors. Cover what you can and test on the real fabric. Methods on the <a href=\"blood.html#thin\">fake blood</a> page."),
       ("Why do movie hits look so big?", "Because real ones are hard to read on screen. Films make the hit bigger and bloodier so the audience gets it instantly."),
       ("Does the actor know when it goes?", "Yes. There's a countdown or a clear cue, and the actor rehearses the moment. Surprising an actor is never part of it."),
       ("What does a squib cost?", "Commercial squibs cost roughly $20 to $60 each, before costumes, crew and time. A take with ten hits easily costs thousands."),
       ("How many costumes do I need?", "Six to ten for a main character who gets shot; two or three for extras. See <a href=\"costume.html#dupes\">Costume prep and rigging</a>."),
       ("Why not just use CGI?", "Sometimes you should. <b>Jon's take:</b> practical on the close-ups, digital on the rest is usually the sweet spot."),
-      ("Do you sell anything?", "Not yet. I'm collecting interest for a ready-to-use air squib kit. <a href=\"kit.html\">Register interest</a>."),
+      ("Do you sell anything?", "Not yet. I'm collecting interest for the Pneumatic Squib Kit. <a href=\"pneumatic-squib-kit.html\">Register interest</a>."),
       ("Are you taking jobs?", "Not right now. See <a href=\"get-it-done.html\">Get it done</a> for other options.")]
 fq = (hero("Questions", "Guide", "Short answers. Follow the links for the long ones.", accent="#8e5cf0")
  + sec('<div class="faq narrow">' + ''.join(f'<details><summary>{q}</summary><p>{a}</p></details>' for q, a in qa) + '</div>')
@@ -548,53 +527,83 @@ page("portfolio.html", "Portfolio", pf, "Photos and videos of practical bullet h
 # ================================================================ GET IT DONE
 gd = (hero("Get it done", "Blood hits in your film", "A few options, depending on your shoot and budget.", img="hit-river.jpg", accent="#FF8A3D", pos="30% 40%")
  + sec('<div class="three">'
-   f'<div class="way" style="--a:#418FDE"><span class="q">{icon("pin")}</span><h3>Someone near you</h3><p>For pyro you need a licensed technician where you shoot. I know, or have worked with, a few people I can recommend:</p><ul class="t recs"><li>[Name], [country] · pyro and air</li><li>[Name], [country] · pyro</li><li>[Name], [country] · effects company</li></ul><p class="small mut">Not listed? Ask your national film commission or a local special effects company, and check their licence and insurance.</p></div>'
-   f'<div class="way" style="--a:#2bc0ad"><span class="q">{icon("wrench")}</span><h3>Make your own: air or digital</h3><p>No licence needed.</p><ul class="t"><li><a href="device.html#build">Build a pneumatic rig</a></li><li><a href="kit.html">The ready-to-use kit</a> (register interest)</li><li><a href="digital.html">Add blood in post</a></li></ul></div>'
+   f'<div class="way" style="--a:#418FDE"><span class="q">{icon("pin")}</span><h3>Someone near you</h3><p>For pyro you need a licensed technician where you shoot. Ask your national film commission or a local special effects company, and check their licence and insurance.</p></div>'
+   f'<div class="way" style="--a:#2bc0ad"><span class="q">{icon("wrench")}</span><h3>Air or digital</h3><p>These routes need no pyrotechnic licence.</p><ul class="t"><li><a href="bullet.html#device-pneumatic">How air squibs work</a></li><li><a href="pneumatic-squib-kit.html">The Pneumatic Squib Kit</a> (register interest)</li><li><a href="bullet.html#digital">Add blood in post</a></li></ul></div>'
    f'<div class="way" style="--a:#ff6fae"><span class="q">{icon("chat")}</span><h3>Ask a question</h3><p>Stuck on a scene or not sure which route fits? Send me a question. I\'m not taking jobs at the moment, but I\'m happy to point you in the right direction.</p><a class="btn sm" href="#ask">Ask</a></div></div>')
- + sec('<div class="kitband"><div><span class="badge warm">Future build · collecting interest</span><h2>A ready-to-use air squib kit</h2>'
-   '<p>I\'m currently seeing if there\'s enough interest to sell an off-the-shelf, ready-to-use device. If you\'d use one, let me know.</p>'
-   '<a class="btn" href="kit.html">See the kit and register interest</a></div>' + KIT_SVG + '</div>', "tint")
+ + sec('<div class="kitband"><div><span class="badge warm">Coming soon</span><h2>Pneumatic Squib Kit</h2>'
+   '<p>I\'m seeing if there\'s enough interest in an off-the-shelf, ready-to-use kit. If you\'d use one, let me know.</p>'
+   '<a class="btn" href="pneumatic-squib-kit.html">See the kit and register interest</a></div>' + KIT_SVG + '</div>', "tint")
  + sec('<div class="split"><div><h2 id="ask">Ask a question</h2><p>What\'s the scene, what are they wearing, and what have you tried? I\'ll answer when I can.</p></div>'
    '<form class="interest" data-subject="Question"><label>Name<input name="name" required></label><label>Email<input name="email" type="email" required></label>'
    '<label>Your question<textarea name="question"></textarea></label><button class="btn">Send</button>'
    '<p class="small mut">Preview: this shows a ready-made email. Nothing is stored.</p><div class="sent"><p>Copy this into an email:</p><pre></pre></div></form></div>'))
 page("get-it-done.html", "Get it done", gd, "Options for getting blood hits in your film.")
 
-kits = [("Pneumatic Squib Kit", "#2bc0ad", "ph-tools.jpg", "Air-driven blood hits for thin and medium fabric, with the hole prepared in advance."),
-        ("Retractable Blade Effects Kit", "#ff6fae", "ph-knife.jpg", "A safe blade prop that slides into its handle for stabbing scenes."),
-        ("Arrow Base Plate Kit", "#8e5cf0", "ph-arrows.jpg", "A base plate that helps hold a prop arrow on the costume.")]
-kits_html = ''.join(f'<div class="ocard plain" style="--a:{a}"><span class="oimg"><img src="img/{im}" alt="Placeholder image" loading="lazy"></span>'
-                    f'<span class="otx"><b>{t}</b><em>{d}</em></span></div>' for t, a, im, d in kits)
+KITDATA = [
+ ("pneumatic-squib-kit.html", "Pneumatic Squib Kit", "#2bc0ad", "ph-tools.jpg",
+  "A proposed kit for air-driven blood hits on film costumes.",
+  ["The kit is intended for thin and medium fabric, with the hole prepared in the costume in advance. It uses air rather than a pyrotechnic charge.",
+   "It is still a proposal. There is no price and no date yet."],
+  ["Student and indie films.", "Small crews that want a practical hit on camera.", "Productions that cannot use a pyrotechnic charge."]),
+ ("retractable-blade-effects-kit.html", "Retractable Blade Effects Kit", "#ff6fae", "ph-knife.jpg",
+  "A proposed kit for stabbing scenes.",
+  ["The kit is built around a safe blade prop that slides into its handle as the actor moves.",
+   "It is a prop for camera, not a weapon. It is still a proposal. There is no price and no date yet."],
+  ["Student and indie films.", "Theatre and live scenes.", "Shots that need a blade to look real on camera."]),
+ ("arrow-base-plate-kit.html", "Arrow Base Plate Kit", "#8e5cf0", "ph-arrows.jpg",
+  "A proposed kit for arrow hits on costumes.",
+  ["The kit is built around a base plate that helps hold a prop arrow on a costume.",
+   "It is still a proposal. There is no price and no date yet."],
+  ["Student and indie films.", "Productions that want a repeatable arrow hit.", "Costume and effects crews."]),
+]
 
-# ================================================================ KIT (product page)
-kit = ('<section class="phero"><div class="w"><p class="kicker">Future build · collecting interest</p><h1 class="glow-text">Air Squib Kit</h1>'
-   '<p class="lead">Blood hits without explosives. Ready to use, out of the box.</p>' + KIT_SVG +
-   '<p><a class="btn" href="#register">Register interest</a></p></div></section>'
- + sec('<div class="stats three-s"><div><b>0</b><span>pyro licences needed</span></div><div><b>1</b><span>small unit, hooks onto any costume</span></div><div><b>1</b><span>phone to fire it</span></div></div>')
- + sec('<div class="feat"><div><h2>Hooks onto any costume.</h2><p>One small unit with the air, valves and battery. Clip it on, run the tubes to the hits, done.</p></div>'
-   '<div><h2>Fire from your phone.</h2><p>Arm, test, countdown and fire from a phone-controlled firing box, one hit at a time or in sequence. Cancel at any point.</p></div>'
-   '<div><h2>Made for real fabric.</h2><p>Thin and medium fabrics, with the hole prepared in advance. Real blood, real spray, in camera.</p></div>'
-   '<div><h2>Made for small crews.</h2><p>Student films, indies, theatre and content creators who want the real thing on camera without the licence and the cost per hit.</p></div></div>', "tint")
+def klink(fname, name, accent, im):
+    return (f'<a class="ocard" href="{fname}" style="--a:{accent}">'
+            f'<span class="oimg"><img src="img/{im}" alt="" loading="lazy"><span class="tag">Coming soon</span></span>'
+            f'<span class="otx"><b>{name}</b><em>Register interest</em></span></a>')
+
+def kitcards(except_fname=""):
+    return ''.join(klink(f, n, a, im) for f, n, a, im, *_ in KITDATA if f != except_fname)
+
+# ================================================================ KITS (overview and three pages)
+kit = (hero("Kits", "Coming soon", "Three kits in the plan. None is for sale yet.", accent="#8e5cf0")
  + sec('<p class="eyebrow">Proposed kits</p><h2>Three kits in the plan</h2>'
-   '<p class="lead2">These are proposals, not products for sale. There is no price or date yet.</p>'
-   f'<div class="topics">{kits_html}</div>')
- + sec('<div class="split"><div><h2 id="register">Is there enough interest?</h2><p>I\'m currently seeing if enough people would use an off-the-shelf, ready-to-use air squib device to make it worth producing. No price or date yet. Register interest and I\'ll let you know if it happens.</p>'
-   '<p class="small mut">Everything on this page is a plan, not a promise.</p></div>'
-   '<form class="interest" data-subject="Air squib kit: register interest"><label>Name<input name="name" required></label><label>Email<input name="email" type="email" required></label>'
-   '<label>What would you use it for?<select name="use"><option>Student film</option><option>Indie film</option><option>Theatre or live</option><option>YouTube / content</option><option>Other</option></select></label>'
-   '<label>Country<input name="country"></label><button class="btn">Register interest</button>'
-   '<p class="small mut">Preview: this shows a ready-made email. Nothing is stored.</p><div class="sent"><p>Copy this into an email:</p><pre></pre></div></form></div>'))
-page("kit.html", "Air Squib Kit (coming soon)", kit, "A ready-to-use air squib kit. Coming soon: register interest.")
+   '<p class="lead2">These are proposals. There is no price and no date yet.</p>'
+   f'<div class="kgrid">{kitcards()}</div>'
+   '<p class="safetynote"><b>Safety.</b> Live charges and pneumatic devices are work for trained, licensed crews.</p>'))
+page("kit.html", "Kits", kit, "Three proposed kits: Pneumatic Squib Kit, Retractable Blade Effects Kit and Arrow Base Plate Kit.")
+
+KITFORM = ('<form class="interest" data-subject="{subject}"><label>Name<input name="name" required></label>'
+           '<label>Email<input name="email" type="email" required></label>'
+           '<label>What would you use it for?<select name="use"><option>Student film</option><option>Indie film</option>'
+           '<option>Theatre or live</option><option>YouTube / content</option><option>Other</option></select></label>'
+           '<label>Country<input name="country"></label><button class="btn">Register interest</button>'
+           '<p class="small mut">Preview: this shows a ready-made email. Nothing is stored.</p>'
+           '<div class="sent"><p>Copy this into an email:</p><pre></pre></div></form>')
+
+for kf, kn, ka, kim, klead, kparas, kuses in KITDATA:
+    kbody = (hero(kn, "Coming soon", klead, accent=ka, img=kim, pos="center 40%")
+      + '<section><div class="w"><article class="prose guide">'
+      + '<p class="safetynote"><b>Status.</b> This kit is a proposal. There is no price and no date yet. Nothing is for sale.</p>'
+      + ''.join(f'<p>{p}</p>' for p in kparas)
+      + '<h2>Who it is for</h2><ul class="t">' + ''.join(f'<li>{u}</li>' for u in kuses) + '</ul>'
+      + '<h2 id="register">Register interest</h2><p>Register interest and I will let you know if the kit happens.</p>'
+      + KITFORM.format(subject=kn + ": register interest")
+      + '<h2>Other kits</h2><div class="kgrid">' + kitcards(kf) + '</div>'
+      + '<p class="safetynote"><b>Safety.</b> Live charges and pneumatic devices are work for trained, licensed crews.</p>'
+      + '</article></div></section>')
+    page(kf, kn, kbody, f"{kn}: a proposed kit, coming soon. Register interest.")
 
 # ================================================================ ABOUT
 abt = (hero("Hey, I'm Jon", "About", "I do engineering for special effects.", img="jon.jpg", accent="#8e5cf0", pos="center 25%")
- + prose('<p class="big">I model, build and rapid-prototype things. I do other custom and bespoke work too, but the thing I focus on is blood squibs and arrow hits.</p>'
+ + prose('<p class="big">I have been interested in these effects since I was a child. I model, build and rapid-prototype things, and I want to do this work properly.</p>'
+   '<p>I do other custom and bespoke work too, but the thing I focus on is blood squibs and arrow hits.</p>'
    '<p>Focusing on one effect means I can keep refining it: flatter hits, faster prep, better tears, safer firing. Most of what I\'ve learned is on this site.</p>'
-   '<p>I\'m a licensed pyrotechnician, and lately I\'ve been spending a lot of time on air squibs, because they make the effect possible for many more filmmakers.</p>'
+   '<p>I am trained and certified in stage pyrotechnics. Lately I\'ve been spending a lot of time on air squibs, because they make the effect possible for many more filmmakers.</p>'
    + take('<p>This effect is where engineering and art meet. A few grams of hardware, a bit of chemistry, a sabotaged jacket and an actor who sells it. I find that endlessly fun.</p>', "Why I do this")
    + '<h2>How I work</h2><ol class="steps"><li><b>Talk.</b> What the scene needs.</li><li><b>Test.</b> A filmed test hit on a matching costume.</li>'
    '<li><b>Plan.</b> Hit map, costume list, risk assessment, permits.</li><li><b>Shoot.</b> The same safety order every take.</li><li><b>Wrap.</b> Everything counted and photographed.</li></ol>'
-   '<p>I keep a small quality system: written procedures for building, testing, the shoot day and publishing, with checklists and logs.</p>'))
+   '<p>I keep written procedures for building, testing, the shoot day and publishing, with checklists and logs.</p>'))
 page("about.html", "About", abt, "About Jon: engineering for special effects.")
 
 lg = (hero("Privacy and terms", "Legal", "Short and readable.", accent="#418FDE")
@@ -641,20 +650,46 @@ def guide(fname, title, lead, accent, intro, parts, deep_from=2, title_tag=None,
         body += gsec(pre, heading, raw)
     toc = ('<nav class="gtoc"><b>On this page</b>'
            + ''.join(f'<a href="#{p}">{h}</a>' for p, h, _ in parts) + '</nav>')
-    page(fname, title_tag or title, hero(title, "Guide", lead, accent=accent, img=img, pos="center 40%")
+    page(fname, title_tag or title, hero(title, "Effects", lead, accent=accent, img=img, pos="center 40%")
          + '<section><div class="w"><article class="prose guide">' + toc + intro + SAFETY + body + '</article></div></section>',
          f"{title}: the short version first, then the detail.")
 
 # ---------------------------------------------------------------- bullet hits
+hist_raw = body_of(hist)
+hist_only = hist_raw.split('<h2 id="sources">')[0] if '<h2 id="sources">' in hist_raw else hist_raw
+
+PATENTS = [
+ ("US4917372A", "Liquid-containing illusory device", ["Eric S. Zeitlin"], "Granted 17 April 1990"),
+ ("US6093475A", "Bleeding costume element", ["Alan Geller"], "Granted 25 July 2000"),
+ ("US20080070476A1", "Pneumatic blood-hit effect", ["Waldo Ottoman Warshaw"], "Published 20 March 2008"),
+ ("US20160169637A1", "Impact activated explosion simulator", ["Raymond Lee Eng"], "Published 16 June 2016"),
+ ("US9533237B2", "Device for a special effect explosion or burst", ["Martin Timothy Testa"], "Granted 3 January 2017"),
+ ("US11359894B2", "Bullet hit squib and method for manufacturing",
+  ["Gerd Nefzer", "Ulrich Nefzer", "Marcus Preu\u00dffing"], "Granted 14 June 2022"),
+]
+pat_items = ''
+for num, t, inv, when in PATENTS:
+    who = ("Inventor" if len(inv) == 1 else "Inventors") + ": " + ", ".join(inv)
+    pat_items += (f'<li><a href="https://patents.google.com/patent/{num}/en"><b>{t}</b></a>'
+                  f'<span>{who} &middot; {when} &middot; {num}</span></li>')
+patents_body = ('<p>These are public patent records, listed separately with their title, inventor or inventors, '
+                'date and number. Each entry links to the full record.</p>'
+                f'<ul class="refs pats">{pat_items}</ul>'
+                '<h3>Further reading</h3><p><a href="https://en.wikipedia.org/wiki/Bullet_hit_squib">Bullet hit squib</a> '
+                'and <a href="https://en.wikipedia.org/wiki/Dead-character_costume">Dead-character costume</a> on Wikipedia.</p>')
+
+TERM = ('<div class="note"><b>Terminology.</b> <i>Bullet hit</i> is a long-used name for the screen effect. '
+        '<i>Blood squib</i> is also common. Usage varies between crews, productions and countries.</div>')
+
 bullet_intro = ('<p class="lead2">A bullet hit is the core effect of this site. Here is the short version, '
-                'then the detail for anyone who wants it.</p><ul class="tick">'
-                '<li>A squib is a small blood effect that fires on cue under the costume.</li>'
-                '<li>A pneumatic rig pushes the blood out with air instead of a charge.</li>'
-                '<li>Digital hits add the blood after the shoot.</li>'
-                '<li>The costume is prepared and tested before the day.</li></ul>')
+                'then the detail for anyone who wants it.</p>'
+                + tldr(["A squib is a small blood effect that fires on cue under the costume.",
+                        "A pneumatic rig pushes the blood out with air instead of a charge.",
+                        "Digital hits add the blood after the shoot.",
+                        "The costume is prepared and tested before the day."]))
 BULLET_PARTS = [
- ("history", "Background and history", body_of(hist)),
- ("squib", "What is a squib?", '<p>A squib is a small effect that makes a bullet hit appear on a costume. '
+ ("history", "Background and history", hist_only),
+ ("squib", "What is a squib?", TERM + '<p>A squib is a small effect that makes a bullet hit appear on a costume. '
    'It is a flat assembly that sits under the fabric, with a small blood pack and a way to release it.</p>'
    '<p>A technician fires it at the moment of the shot. The force tears the fabric and pushes the blood out, '
    'so the hit happens in camera, on the actor, at the right time.</p>'),
@@ -662,8 +697,9 @@ BULLET_PARTS = [
  ("digital", "Digital hits", body_of(dg)),
  ("costume", "Costume prep and rigging", body_of(co)),
  ("safety", "On-set safety", fig("ph-crew.jpg", "Placeholder image: a film crew on set. Photo: Cecimercy Wanza, CC0.", "wideimg") + body_of(os_)),
+ ("patents", "Patents and further reading", patents_body),
 ]
-guide("bullet.html", "Bullet hits",
+guide("bullet.html", "Everything about bullet hits",
       "How a bullet hit is made: squibs, air rigs, digital blood, and the day it is shot.",
       "#ff6f8f", bullet_intro, BULLET_PARTS)
 
@@ -731,9 +767,9 @@ nav.main>a::after,.dd>a::after{content:"";position:absolute;left:0;right:0;botto
 nav.main>a:hover::after,nav.main>a[aria-current]::after,.dd:hover>a::after,.dd>a[aria-current]::after{transform:none}
 .car{font-size:11px;opacity:.7}
 .dd{position:relative}
-.ddm{position:absolute;top:100%;left:50%;transform:translate(-50%,8px);opacity:0;visibility:hidden;transition:opacity .18s,transform .18s,visibility 0s .18s;z-index:110;padding-top:0}
-.dd:hover .ddm,.dd:focus-within .ddm{opacity:1;visibility:visible;transform:translate(-50%,0);transition:opacity .18s,transform .18s}
-.ddin{display:grid;gap:2px;width:min(400px,90vw);background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px;box-shadow:0 24px 50px rgb(14 29 51/.18)}
+.ddm{position:absolute;top:100%;left:0;transform:translate(0,8px);opacity:0;visibility:hidden;transition:opacity .18s,transform .18s,visibility 0s .18s;z-index:110;padding-top:0}
+.dd:hover .ddm,.dd:focus-within .ddm{opacity:1;visibility:visible;transform:translate(0,0);transition:opacity .18s,transform .18s}
+.ddin{display:grid;gap:2px;width:min(400px,calc(100vw - 32px));background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px;box-shadow:0 24px 50px rgb(14 29 51/.18)}
 .ddin a{display:flex;gap:12px;align-items:flex-start;padding:9px 10px;border-radius:10px;color:var(--ink);text-decoration:none}.ddin a:hover{background:var(--bg2)}.ddin a.subl{padding:5px 10px 5px 32px;font-size:14px;color:var(--mut)}
 .ddin i{width:10px;height:10px;border-radius:50%;background:var(--a);flex:none;margin-top:6px;box-shadow:0 0 10px var(--a)}
 .ddin span{display:grid;font-weight:600}.ddin small{font-weight:400;color:var(--mut);font-size:13px;line-height:1.35}
@@ -790,6 +826,25 @@ section{padding:80px 0}.startsec{padding:112px 0 104px}section.tint{background:l
 .ocard.plain:hover{transform:none;box-shadow:none;background:linear-gradient(var(--card),var(--card)) padding-box,var(--line) border-box}
 .topics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin:30px 0 0}
 .topics .ocard .oimg{aspect-ratio:16/10}
+/* home: four handbook tiles, then three kit cards */
+.tgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:30px}
+.tile{display:flex;flex-direction:column;align-items:flex-start;padding:24px 22px;border-radius:18px;text-decoration:none;color:inherit;border:2px solid transparent;background:linear-gradient(var(--card),var(--card)) padding-box,var(--line) border-box;transition:transform .2s,box-shadow .2s,background .2s}
+.tile:hover,.tile:focus-visible{transform:translateY(-3px);box-shadow:0 18px 40px rgb(14 29 51/.14);background:linear-gradient(var(--card),var(--card)) padding-box,var(--glow) border-box}
+.tile .q{display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:color-mix(in srgb,var(--a) 14%,#fff);color:var(--a);margin-bottom:14px}
+.tile b{font-size:19px;line-height:1.25;margin-bottom:5px}
+.tile .td{color:var(--mut);font-size:14.5px}
+.kgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin:30px 0 0}
+.kgrid .ocard .oimg{aspect-ratio:16/10}
+.oimg .tag{position:absolute;top:12px;left:12px;z-index:2}
+.kgo{display:inline-block;margin-top:10px;font-weight:700;font-size:14px;color:#2463ad}
+.selwork{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:26px}
+.selwork .fig{margin:0}
+.recipes.one{grid-template-columns:minmax(0,520px)}
+@media (max-width:1000px){.tgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:900px){.selwork{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}}
+@media (min-width:901px){.selwork .widehide{display:none}}
+@media (max-width:700px){.kgrid{grid-template-columns:1fr}}
+@media (max-width:560px){.tgrid{grid-template-columns:1fr}}
 .ctarow{margin-top:56px}
 .grp{margin-top:38px}.grp:first-child{margin-top:22px}
 .grp>h3{font-size:19px;margin:0 0 12px;display:flex;align-items:center;gap:9px}
@@ -959,12 +1014,19 @@ nav.main>a::after,.dd>a::after{bottom:4px}.ddm{position:static;opacity:1;visibil
 @media (min-width:701px){.phoneonly{display:none}}
 @media (max-width:900px){.homegal{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (max-width:700px){.homegal{grid-template-columns:repeat(2,minmax(0,1fr))}}
-/* brand: full name at the top, short name once the header is docked */
-.brand{white-space:nowrap}
-.brand .bshort{display:none}
-header.site.shrink .brand .bfull{display:none}
-header.site.shrink .brand .bshort{display:inline}
+/* brand: the full name fades and shrinks into the short name once the header is docked */
+.brand{display:inline-block;position:relative;white-space:nowrap;transition:width .4s ease}
+.brand .bfull{transition:opacity .3s ease}
+.brand .bshort{position:absolute;left:0;top:0;font-weight:400;opacity:0;transition:opacity .3s ease}
+.brand .bshort b{font-weight:800}
+header.site.shrink .brand .bfull{opacity:0}
+header.site.shrink .brand .bshort{opacity:1}
 .logo{font-size:15px;letter-spacing:.05em}
+.fgrid .logo{gap:18px}
+footer .bills{margin:0 0 46px}
+@media (max-width:900px){.logo{font-size:12.5px;gap:8px}.logo svg{width:28px;height:28px}header.site .w{gap:12px}}
+@media (max-width:700px){.logo{font-size:10.5px;letter-spacing:.02em;gap:7px}.logo svg{width:26px;height:26px}header.site .w{gap:10px}}
+@media (max-width:380px){.logo{font-size:9.5px}}
 .navbtn{padding:9px 20px!important;border-radius:999px;color:#fff!important;font-weight:700;background:var(--glow)}
 .navbtn::after{display:none!important}
 /* home: hero caption and links */
@@ -1003,7 +1065,7 @@ header.site.shrink .brand .bshort{display:inline}
 .tick{list-style:none;padding:0;margin:16px 0 0;display:grid;gap:8px}
 .tick li{position:relative;padding-left:26px}
 .tick li::before{content:"";position:absolute;left:0;top:8px;width:10px;height:10px;border-radius:50%;background:var(--glow)}
-@media (max-width:900px){.rrow{grid-template-columns:1fr;gap:16px}.rrow .rimg{order:-1}.guideduo{grid-template-columns:1fr}.brand .bfull{display:none}.brand .bshort{display:inline}.worksec{padding:84px 0}.herocap .laurel{width:40px;height:40px}}
+@media (max-width:900px){.rrow{grid-template-columns:1fr;gap:16px}.rrow .rimg{order:-1}.guideduo{grid-template-columns:1fr}.worksec{padding:84px 0}.herocap .laurel{width:40px;height:40px}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.layer{transform:none!important;animation:none!important}.rv{opacity:1;transform:none;transition:none}*{transition:none!important;animation:none!important}}
 """
 JS = r"""
@@ -1014,8 +1076,12 @@ if(!rm){addEventListener('scroll',function(){requestAnimationFrame(px)},{passive
 var t=document.querySelector('.mtog'),n=document.querySelector('nav.main');if(t)t.onclick=function(){var o=n.classList.toggle('open');t.setAttribute('aria-expanded',o)};
 /* docked header shows the short company name */
 var hd=document.querySelector('header.site');
-function brand(){if(hd)hd.classList.toggle('shrink',scrollY>40)}
-if(hd){addEventListener('scroll',brand,{passive:true});brand()}
+function brand(){
+if(!hd)return;var b=hd.querySelector('.brand'),f=b&&b.querySelector('.bfull'),s=b&&b.querySelector('.bshort');
+if(f&&s){b.style.width=(scrollY>40?s.offsetWidth:f.offsetWidth)+'px'}
+hd.classList.toggle('shrink',scrollY>40)}
+if(hd){addEventListener('scroll',brand,{passive:true});brand();addEventListener('resize',brand);addEventListener('load',brand);
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(brand)}
 /* on a phone the menu is a panel: close it once a link is tapped, so it cannot hang over the next page or jump while the page scrolls */
 if(n)n.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('a')){n.classList.remove('open');if(t)t.setAttribute('aria-expanded','false')}});
 /* one panel open at a time. The closed panel collapses while the new one expands, so the move reverses smoothly. */

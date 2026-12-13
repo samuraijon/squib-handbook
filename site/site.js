@@ -6,8 +6,12 @@ if(!rm){addEventListener('scroll',function(){requestAnimationFrame(px)},{passive
 var t=document.querySelector('.mtog'),n=document.querySelector('nav.main');if(t)t.onclick=function(){var o=n.classList.toggle('open');t.setAttribute('aria-expanded',o)};
 /* docked header shows the short company name */
 var hd=document.querySelector('header.site');
-function brand(){if(hd)hd.classList.toggle('shrink',scrollY>40)}
-if(hd){addEventListener('scroll',brand,{passive:true});brand()}
+function brand(){
+if(!hd)return;var b=hd.querySelector('.brand'),f=b&&b.querySelector('.bfull'),s=b&&b.querySelector('.bshort');
+if(f&&s){b.style.width=(scrollY>40?s.offsetWidth:f.offsetWidth)+'px'}
+hd.classList.toggle('shrink',scrollY>40)}
+if(hd){addEventListener('scroll',brand,{passive:true});brand();addEventListener('resize',brand);addEventListener('load',brand);
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(brand)}
 /* on a phone the menu is a panel: close it once a link is tapped, so it cannot hang over the next page or jump while the page scrolls */
 if(n)n.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('a')){n.classList.remove('open');if(t)t.setAttribute('aria-expanded','false')}});
 /* one panel open at a time. The closed panel collapses while the new one expands, so the move reverses smoothly. */
