@@ -280,8 +280,7 @@ hist = (hero("Background and history", "Guide", "From war films in the 1940s to 
    '<p>The word squib is old: it means a small firework. In film, small charges were used for bullet hits in war films of the 1940s; the 1943 film <i>Bataan</i> is often named as an early example. In the 1955 Polish film <i>Pokolenie</i>, a condom filled with fake blood was reportedly used to make the hit bleed, a trick that stayed standard for decades.</p>'
    + fig("G11_history_timeline.png", "A short history of the effect.")
    + f'<h2 id="classic">The classic era</h2>{facts()}'
-   '<p>The late 1960s made the bloody, slow-motion bullet hit famous. <i>Bonnie and Clyde</i> (1967) ends with a shootout that changed what audiences expected; <i>The Wild Bunch</i> reportedly used more than 3,000 squibs. From the 1970s to the 1990s squibs were everywhere: <i>The Terminator</i>, <i>Goodfellas</i>, <i>The Matrix</i>, even music videos.</p>'
-   '<p>Industry estimates suggest something like 130,000 squibs are used a year. A record often quoted is a stunt performer taking 157 of 160 squibs that fired in one take, in 2005.</p>'
+   '<p>The late 1960s made the bloody, slow-motion bullet hit famous. <i>Bonnie and Clyde</i> (1967) ends with a shootout that changed what audiences expected, and <i>The Wild Bunch</i> pushed the scale further. From the 1970s to the 1990s squibs were everywhere: <i>The Terminator</i>, <i>Goodfellas</i>, <i>The Matrix</i>, even music videos.</p>'
    + f'<h2 id="modern">Patents, packs and air</h2>{facts()}'
    '<p>From the early 1990s people patented improvements: pre-assembled hits that rig faster, safer initiators, and pneumatic designs. Classic squibs contain lead compounds, and lead-free alternatives exist.</p>'
    '<p>Around the 2000s, two things arrived: CGI blood, cheap on the day and with no licence needed, and pneumatic rigs that push blood with compressed air. In the mid-2020s, AI tools started generating hits and blood too. Many productions now mix practical close-ups with digital background hits.</p>'
@@ -410,9 +409,8 @@ bl = (hero("Fake blood", "Effects", "Thin and bright for a mist, thick and dark 
    + f'<h2 id="wet">Wet-look effects</h2>'
    '<p>For a wet look I have tried acrylic paint and silicone-based products. This is my own experience, not a universal result or a recipe.</p>'
    '<p>Results depend on the material. Test any product on a sample of the real costume first. A product may smudge or transfer, so do not assume it will stay put.</p>'
-   f'<h2 id="packs">The pack</h2>{facts()}<p>Packs are heat-sealed plastic pouches; condoms are the old Hollywood way, pouches lie flatter. Spraying the pack and the front red makes the open hole read as a wound. Make them a few days to a few weeks ahead: the plastic slowly lets water through.</p>'
+   f'<h2 id="packs">The pack</h2>{facts()}<p>The blood travels in a sealed pouch under the costume. The pouch is prepared ahead of the shoot, and its front can be coloured so the open hole reads as a wound.</p>'
    f'<h2 id="colour">Does it show?</h2>{facts()}<p>Light colours show every drop. Dark fabrics need backlight or more opaque blood. Avoid red costumes. On waterproof shells, use it thicker. And plan the clean-up: it stains skin, base layers and floors.</p>'
-   + take('<p>My standard is a long rectangular pack of about 40 ml with the sealed end over the charge. A pouch shrinks in width and length as you fill it, so I cut it bigger than you\'d think.</p>')
    + video("V02", "What makes a hit look real", "Six variables, side by side")
    + src("My craft notes and tests; Wikipedia \"Bullet hit squib\" for typical amounts."),
    otp([("recipe", "What it's made of"), ("thin", "Thin squib blood"), ("thick", "Thick running blood"), ("wet", "Wet-look effects"), ("packs", "The pack"), ("colour", "Does it show?")])))
@@ -434,22 +432,19 @@ co = (hero("Costume prep and rigging", "Guide", "One jacket on screen is four or
    + f'<h2 id="rehearse">Rehearsing without a hit</h2>{facts()}'
    '<p>Rehearsals happen in a clean duplicate with no live hits, sometimes with a dry stand-in such as powder so the actor and camera can time the moment. For quick, cheap wounds there is also the old trick of a painted tulle or mesh patch, glued on as a pre-made hole.</p>'
    + f'<h2 id="weaken">Weakening the fabric</h2>{facts()}'
-   '<p>Thin fabric can be used as it is. Thick fabric is scored from the inside so the outside looks untouched. A plain cut opens like a neat plus sign, which reads as fake. Holes are typically about 50 mm across. Reusable jackets can be cut fully, held closed from behind and repaired later. Test the tear somewhere hidden first.</p>'
+   '<p>Thick fabric is weakened from the inside so the outside still looks untouched. A plain cut opens like a neat plus sign, which reads as fake, so the tear is prepared to open into a ragged hole. Test any preparation somewhere hidden first.</p>'
    + fig("G04_cross_vs_burst.png", "A hand cut opens in a plus sign; a perforated burst tears into a ragged hole.")
-   + fig("burst-patterns.png", "Laser-perforated burst patterns I'm testing, 35 to 65 mm.")
    + f'<h2 id="place">Placing the hits</h2>{facts()}'
    '<p>The chest reads best. Then abdomen, torso and arms; keep away from the face. Avoid seams, stitching and where the hood hangs. Space hits so they look random and leave room for the blood to run.</p>'
    '<div class="g3">' + fig("G14a_hit_map_4.png", "Four hits.") + fig("G14b_hit_map_8_jersey.png", "Eight on a jersey.") + fig("G14c_hit_map_20.png", "Twenty.") + '</div>'
    + take('<p>My favourite: one each side of the chest first, then build out from there.</p>')
    + f'<h2 id="mount">Mounting and wiring</h2>{facts()}'
-   '<p>Hits go upright on the inside of the outer shell, reached through the lining, a back zip or pockets; on down jackets clear the down from that baffle first. Fix them with hook-and-loop pads or glue and tape around the edges, never over the spot that has to burst. All lines run to one exit with a taped loop for strain relief. Label every wire and log it. Keep closures fastened so the costume hangs as it will on camera.</p>'
-   + f'<h2 id="fire">Firing systems</h2>{facts()}'
-   '<p>Live firing is controlled by the qualified technician. A good system keeps arming separate from firing, tests every circuit, and lets the countdown stop at any point.</p>'
+   '<p>Hits sit inside the outer shell, reached through the lining, a back zip or a pocket. All lines run to one exit, and every connection is labelled and logged so the crew can check it. Keep the closures fastened, so the costume hangs as it will on camera.</p>'
    + f'<h2 id="camera">Light and camera</h2>{facts()}'
    '<p>Backlight catches the spray; a soft angled key makes tears look 3D. Cover it wide, mid, tight on the hit, and on the face. Several cameras on one take, plus slow motion, stretch a two-second moment. The bang is replaced in post with gunshot, body-hit and fabric-rip sounds.</p>'
    + video("V03", "Costume prep and selection", "Why a two-second shot needs ten jackets", "scrubs-before.jpg")
    + src("Wikipedia, \"Dead-character costume\" (paraphrased, CC BY-SA 4.0); my craft notes."),
-   otp([("choose", "Choosing garments"), ("dupes", "How many"), ("rehearse", "Rehearsing"), ("weaken", "Weakening"), ("place", "Placing hits"), ("mount", "Mounting and wiring"), ("fire", "Firing systems"), ("camera", "Light and camera")])))
+   otp([("choose", "Choosing garments"), ("dupes", "How many"), ("rehearse", "Rehearsing"), ("weaken", "Weakening"), ("place", "Placing hits"), ("mount", "Mounting and wiring"), ("camera", "Light and camera")])))
 
 # ================================================================ CHAPTER 5: ON SET
 os_ = (hero("On set and safety", "Guide", "Calm, boring, and the same every time. That's what a good squib day looks like.", img="four-hits-after.jpg", accent="#e0a21b", pos="center 30%")
@@ -488,7 +483,7 @@ os_ = (hero("On set and safety", "Guide", "Calm, boring, and the same every time
 # ================================================================ CHAPTER 6: QUESTIONS
 qa = [      ("Does it hurt?", "No, it shouldn't. You feel something move, like someone tapping your chest, and that's it. Stories online about squibs hurting a lot come from the old days. If it's built properly by someone who knows what they're doing, it doesn't hurt. That's exactly why you want someone with the know-how and experience."),
       ("Is it dangerous?", "Done properly, with the smallest charge, a plate, padding and a set that follows the same safety order every take, the risk is very low. Done badly it isn't. See <a href=\"on-set.html\">On set and safety</a>."),
-      ("Can I do pyro squibs myself?", "Not legally without the right licence in most countries. Air squibs and digital blood are the routes that need no pyrotechnic licence: see <a href=\"device.html#pneumatic\">pneumatic</a> and <a href=\"digital.html\">digital</a>. Interested in getting certified? See <a href=\"on-set.html#licence\">licences</a>."),
+      ("Can I do pyro squibs myself?", "Not legally without the right licence in most countries. Air squibs and digital blood are the routes that need no pyrotechnic licence: see <a href=\"bullet.html#approaches\">pneumatic</a> and <a href=\"bullet.html#approaches\">digital</a>. Interested in getting certified? See <a href=\"on-set.html#licence\">licences</a>."),
       ("Can I use firecrackers?", "Not as a shortcut, no. Anything with a charge on a person is licensed work. If you have no licence, go air or digital."),
       ("How long does it take to rig?", "Roughly 10 to 20 minutes per hit, plus costume prep and testing. A ten-hit jacket is a good part of a day."),
       ("Can a costume be reused?", "A pyro hit destroys that spot. Reusable jackets can be cut and repaired; most productions buy duplicates instead. See <a href=\"costume.html#dupes\">how many you need</a>."),
@@ -517,6 +512,12 @@ vids = [("V01", "Blood squibs 101", "Overview", "thumb-how-made.jpg"), ("V17", "
 shorts = [("V30", "What is a bullet hit squib"), ("V50", "One jacket on screen is four"), ("V41", "Cross tear vs laser burst"),
           ("V49", "What getting squibbed feels like"), ("V42", "Safety check in 15 seconds"), ("V44", "€100 a squib")]
 pf = (hero("Portfolio", "Photos and videos", "Everything shot so far, and what's coming. Videos also sit inside each chapter.", img="four-hits-after.jpg", accent="#ff6fae", pos="center 35%")
+ + sec('<p class="eyebrow">Project story</p><h2>Getting "shot" for the first time</h2>'
+   '<p class="lead2">I started with a clean set of scrubs and used a six-hit test to see how the costume and effect would read on camera. The before-and-after photos show the change. We filmed several takes to capture different angles and refine the timing. The test reminded me how much the costume, performance and camera shape the impact.</p>'
+   '<div class="duo">'
+   + fig("scrubs-before.jpg", "Before: a clean set of scrubs, with six bullet hit squibs rigged underneath.", "tallimg")
+   + fig("scrubs-after.jpg", "After: the pre-scored holes torn open, with blood still running down from each hit.", "tallimg") + '</div>'
+   '<p class="ctarow"><a class="btn" href="https://samuraijon.com/project#six-hits">Read the full story</a></p>', "tint")
  + sec('<h2>Photos</h2><div class="masonry">' + fig("hit-river.jpg", "Rain jacket hit by a river, golden hour.")
        + fig("four-hits-after.jpg", "Four hits, navy jacket, just after the take.") + fig("scrubs-after.jpg", "Six hits on scrubs.")
        + fig("scrubs-before.jpg", "Same scrubs, before.") + fig("thumb-how-made.jpg", "Thumbnail for the how-it's-made video.")
@@ -529,7 +530,7 @@ page("portfolio.html", "Portfolio", pf, "Photos and videos of practical bullet h
 gd = (hero("Get it done", "Blood hits in your film", "A few options, depending on your shoot and budget.", img="hit-river.jpg", accent="#FF8A3D", pos="30% 40%")
  + sec('<div class="three">'
    f'<div class="way" style="--a:#418FDE"><span class="q">{icon("pin")}</span><h3>Someone near you</h3><p>For pyro you need a licensed technician where you shoot. Ask your national film commission or a local special effects company, and check their licence and insurance.</p></div>'
-   f'<div class="way" style="--a:#2bc0ad"><span class="q">{icon("wrench")}</span><h3>Air or digital</h3><p>These routes need no pyrotechnic licence.</p><ul class="t"><li><a href="bullet.html#device-pneumatic">How air squibs work</a></li><li><a href="pneumatic-squib-kit.html">The Pneumatic Squib Kit</a> (register interest)</li><li><a href="bullet.html#digital">Add blood in post</a></li></ul></div>'
+   f'<div class="way" style="--a:#2bc0ad"><span class="q">{icon("wrench")}</span><h3>Air or digital</h3><p>These routes need no pyrotechnic licence.</p><ul class="t"><li><a href="bullet.html#approaches">How air squibs work</a></li><li><a href="pneumatic-squib-kit.html">The Pneumatic Squib Kit</a> (register interest)</li><li><a href="bullet.html#approaches">Add blood in post</a></li></ul></div>'
    f'<div class="way" style="--a:#ff6fae"><span class="q">{icon("chat")}</span><h3>Ask a question</h3><p>Stuck on a scene or not sure which route fits? Send me a question. I\'m not taking jobs at the moment, but I\'m happy to point you in the right direction.</p><a class="btn sm" href="#ask">Ask</a></div></div>')
  + sec('<div class="kitband"><div><span class="badge warm">Coming soon</span><h2>Pneumatic Squib Kit</h2>'
    '<p>I\'m seeing if there\'s enough interest in an off-the-shelf, ready-to-use kit. If you\'d use one, let me know.</p>'
@@ -597,10 +598,8 @@ for kf, kn, ka, kim, klead, kparas, kuses in KITDATA:
 
 # ================================================================ ABOUT
 abt = (hero("Hey, I'm Jon", "About", "I do engineering for special effects.", img="jon.jpg", accent="#8e5cf0", pos="center 25%")
- + prose('<p class="big">I have been interested in these effects since I was a child. I model, build and rapid-prototype things, and I want to do this work properly.</p>'
-   '<p>I do other custom and bespoke work too, but the thing I focus on is blood squibs and arrow hits.</p>'
-   '<p>Focusing on one effect means I can keep refining it: flatter hits, faster prep, better tears, safer firing. Most of what I\'ve learned is on this site.</p>'
-   '<p>I am trained and certified in stage pyrotechnics. Lately I\'ve been spending a lot of time on air squibs, because they make the effect possible for many more filmmakers.</p>'
+ + prose('<p class="big">I\'ve been fascinated by practical film effects since I was a child. My engineering background led me to explore how the effect, costume and camera work together to create a convincing moment on screen. I\'m trained and certified in stage pyrotechnics.</p>'
+   '<p>This handbook shares what I\'ve learnt about the craft; <a href="portfolio.html">my portfolio</a> shows some of the tests and projects behind it.</p>'
    + take('<p>This effect is where engineering and art meet. A few grams of hardware, a bit of chemistry, a sabotaged jacket and an actor who sells it. I find that endlessly fun.</p>', "Why I do this")
    + '<h2>How I work</h2><ol class="steps"><li><b>Talk.</b> What the scene needs.</li><li><b>Test.</b> A filmed test hit on a matching costume.</li>'
    '<li><b>Plan.</b> Hit map, costume list, risk assessment, permits.</li><li><b>Shoot.</b> The same safety order every take.</li><li><b>Wrap.</b> Everything counted and photographed.</li></ol>'
@@ -684,25 +683,64 @@ TERM = ('<div class="note"><b>Terminology.</b> <i>Bullet hit</i> is a long-used 
 
 bullet_intro = ('<p class="lead2">A bullet hit is the core effect of this site. Here is the short version, '
                 'then the detail for anyone who wants it.</p>'
-                + tldr(["A squib is a small blood effect that fires on cue under the costume.",
-                        "A pneumatic rig pushes the blood out with air instead of a charge.",
+                + tldr(["A bullet hit is a screen effect: a hidden device bursts a blood pack under the costume.",
+                        "A practical squib uses a small charge; a pneumatic rig uses air.",
                         "Digital hits add the blood after the shoot.",
-                        "The costume is prepared and tested before the day."]))
+                        "Costume, performance and camera decide how the hit reads."]))
+
+reads_raw = ('<p>A real bullet makes a small, messy hole and often very little visible blood. Films show '
+             'something bigger: the fabric bursts, blood catches the light, and a run spreads down the costume. '
+             'It is not realistic. It is readable, so the audience understands the moment at once.</p>'
+             '<p>The camera sees one side, for a few seconds. That is what makes the effect possible: the costume, '
+             'the performance and the angle all work together.</p>'
+             + take('<p>I think practical hits still win on the close-up. The actor reacts to something real, the fabric '
+                    'genuinely tears, and the spray catches a backlight. Digital blood is cheaper per take, but it can '
+                    'look too clean. Practical for the close-up, digital for the rest, is usually the right mix.</p>',
+                   "Jon's take: why practical"))
+
+device_raw = ('<p>A bullet hit is a layered effect hidden under the costume. A push, either a small charge or a '
+              'pulse of air, sends the blood out. A plate and padding sit between the push and the body. A sealed '
+              'blood pack holds the blood, and the costume is prepared where the hit lands.</p>'
+              + fig("G01_squib_layers.png", "What is under the costume: the push, the plate, the padding and the blood pack. Illustration, not to scale.")
+              + '<ul class="t"><li><b>The push.</b> A small electrically fired charge, or a pulse of air.</li>'
+              '<li><b>A plate.</b> Between the push and the body. It protects the wearer and sends the energy outwards.</li>'
+              '<li><b>Padding.</b> Foam behind the plate.</li><li><b>The blood pack.</b> A sealed pouch.</li>'
+              '<li><b>A connection</b> to the firing system.</li><li><b>The costume,</b> prepared where the hit lands.</li></ul>'
+              '<p>The craft is in the thickness. The costume presses against the body and against everything inside it. '
+              'A lump or a hard edge shows through thin fabric, and the audience sees it before the hit fires. So the '
+              'layers stay as thin and flat as possible, with soft edges, while still protecting the wearer.</p>'
+              + take('<p>This is the part I enjoy most. It is where engineering and art meet: every millimetre counts, '
+                     'and the best hit is the one nobody sees until it goes.</p>'))
+
+approaches_raw = ('<p><b>Practical (pyrotechnic).</b> A small charge bursts the pack and tears the costume from '
+                  'the inside. The costume is used once. Live charges are work for trained, licensed crews.</p>'
+                  '<p><b>Pneumatic.</b> A pulse of air pushes the blood through a hole prepared in the costume. There '
+                  'is no explosive and no pyrotechnic licence. The hit is softer than a charge, and a costume can be reused.</p>'
+                  + fig("G20_air_squib_principle.png", "How an air squib works: air pushes the blood through a prepared hole. Diagram, not to scale.")
+                  + '<table><tr><th></th><th>Pyro</th><th>Air</th></tr><tr><td>Makes its own hole</td><td>Yes</td><td>No, needs a prepared hole</td></tr>'
+                  '<tr><td>Licence</td><td>Yes</td><td>No</td></tr><tr><td>Costume afterwards</td><td>Torn, used once</td><td>Pre-cut hole</td></tr>'
+                  '<tr><td>Actor feels</td><td>A real jolt</td><td>Softer</td></tr></table>'
+                  + take('<p>For most small productions air is the way to go: safer, anyone can use it, and you can do '
+                         'ten takes in an afternoon. I still love pyro for the tear.</p>')
+                  + body_of(dg))
+
 BULLET_PARTS = [
- ("history", "Background and history", hist_only),
- ("squib", "What is a squib?", TERM + '<p>A squib is a small effect that makes a bullet hit appear on a costume. '
-   'It is a flat assembly that sits under the fabric, with a small blood pack and a way to release it.</p>'
+ ("history", "Background and history", hist_only + src("Wikipedia, \"Bullet hit squib\" (paraphrased, CC BY-SA 4.0).")),
+ ("squib", "What is a bullet hit or blood squib?", TERM + '<p>A bullet hit is the moment a character is shot, '
+   'made for the camera. A blood squib is the effect that creates it: a small device that bursts a blood pack '
+   'under the costume when it fires.</p>'
    '<p>A technician fires it at the moment of the shot. The force tears the fabric and pushes the blood out, '
    'so the hit happens in camera, on the actor, at the right time.</p>'),
- ("device", "The device", body_of(dv)),
- ("digital", "Digital hits", body_of(dg)),
- ("costume", "Costume prep and rigging", body_of(co)),
+ ("reads", "How the effect reads on camera", reads_raw),
+ ("device", "High-level device overview", device_raw),
+ ("approaches", "Practical, pneumatic and digital approaches", approaches_raw),
+ ("costume", "Costume and camera considerations", body_of(co)),
  ("safety", "On-set safety", fig("ph-crew.jpg", "Placeholder image: a film crew on set. Photo: Cecimercy Wanza, CC0.", "wideimg") + body_of(os_)),
  ("patents", "Patents and further reading", patents_body),
 ]
 guide("bullet.html", "Everything about bullet hits",
       "How a bullet hit is made: squibs, air rigs, digital blood, and the day it is shot.",
-      "#ff6f8f", bullet_intro, BULLET_PARTS)
+      "#ff6f8f", bullet_intro, BULLET_PARTS, deep_from=3)
 
 # ---------------------------------------------------------------- arrows and blades
 ab_body = tidy(body_of(ab))
@@ -840,12 +878,14 @@ section{padding:80px 0}.startsec{padding:112px 0 104px}section.tint{background:l
 .kgo{display:inline-block;margin-top:10px;font-weight:700;font-size:14px;color:#2463ad}
 .selwork{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:26px}
 .selwork .fig{margin:0}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:26px}
+.duo .fig{margin:0}
 .recipes.one{grid-template-columns:minmax(0,520px)}
 @media (max-width:1000px){.tgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:900px){.selwork{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}}
 @media (min-width:901px){.selwork .widehide{display:none}}
 @media (max-width:700px){.kgrid{grid-template-columns:1fr}}
-@media (max-width:560px){.tgrid{grid-template-columns:1fr}}
+@media (max-width:560px){.tgrid{grid-template-columns:1fr}.duo{grid-template-columns:1fr}}
 .ctarow{margin-top:56px}
 .grp{margin-top:38px}.grp:first-child{margin-top:22px}
 .grp>h3{font-size:19px;margin:0 0 12px;display:flex;align-items:center;gap:9px}
