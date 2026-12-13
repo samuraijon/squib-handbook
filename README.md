@@ -12,3 +12,5 @@ House rules:
 - Commit every change to `main` and push it, so the repo and the live site always match. Do not leave edits only on a local branch.
 
 Content rules: no charge-making steps; nothing about unfiled patent work.
+
+Quality: the QMS is in `qms/`. Start with `qms/README.md`. Run `python3 scripts/check_site.py site` before every push. The Pages workflow runs the same check before it deploys.

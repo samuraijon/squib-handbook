@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://samuraijon.github.io/squib-handbook/sitemap.xml

@@ -5,6 +5,11 @@ import os, sys, math, random, re, time
 OUT = sys.argv[1]
 VER = time.strftime("%Y%m%d%H%M%S", time.gmtime())   # cache-buster: each build gets a new style.css and site.js address
 NAME = "Samurai ESFX"      # working title: Samurai Engineering Special Effects
+_uid = 0
+def next_id(prefix):
+    global _uid
+    _uid += 1
+    return f"{prefix}{_uid}"
 LINK_MAP = {"history.html": ("bullet.html", "history"), "device.html": ("bullet.html", "device"),
             "digital.html": ("bullet.html", "digital"), "costume.html": ("bullet.html", "costume"),
             "on-set.html": ("bullet.html", "safety")}
@@ -86,9 +91,12 @@ LAUREL_DEFS = ('<defs><linearGradient id="gold" x1="0" y1="0" x2="0" y2="1"><sto
                '<stop offset=".55" stop-color="#d9a93f"/><stop offset="1" stop-color="#a8752a"/></linearGradient></defs>')
 
 def laurel(side):
+    gid = next_id("gold")
     tr = '' if side == 1 else ' transform="translate(120 0) scale(-1 1)"'
-    return (f'<svg class="laurel" viewBox="0 0 120 120" aria-hidden="true">{LAUREL_DEFS}'
-            f'<g fill="url(#gold)"{tr}>{laurel_branch()}</g></svg>')
+    defs = LAUREL_DEFS.replace('id="gold"', f'id="{gid}"')
+    branch = laurel_branch().replace('url(#gold)', f'url(#{gid})')
+    return (f'<svg class="laurel" viewBox="0 0 120 120" aria-hidden="true">{defs}'
+            f'<g fill="url(#{gid})"{tr}>{branch}</g></svg>')
 
 def billing(top, mid, bot=""):
     return (f'<div class="bill">{laurel(1)}<div class="bt"><small>{top}</small><b>{mid}</b>'
@@ -96,13 +104,14 @@ def billing(top, mid, bot=""):
 
 def logo_svg(size=34):
     """ECG electrode patch symbol: foam pad with tab, gel ring, snap stud."""
-    return (f'<svg viewBox="0 0 48 48" width="{size}" height="{size}" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1">'
+    gid = next_id("lg"); sid = next_id("stud")
+    return (f'<svg viewBox="0 0 48 48" width="{size}" height="{size}" aria-hidden="true"><defs><linearGradient id="{gid}" x1="0" y1="0" x2="1" y2="1">'
             '<stop offset="0" stop-color="#418FDE"/><stop offset=".33" stop-color="#8e5cf0"/><stop offset=".67" stop-color="#ff6fae"/>'
-            '<stop offset="1" stop-color="#FF8A3D"/></linearGradient><radialGradient id="stud" cx=".38" cy=".35" r=".7"><stop offset="0" stop-color="#ffffff"/>'
+            f'<stop offset="1" stop-color="#FF8A3D"/></linearGradient><radialGradient id="{sid}" cx=".38" cy=".35" r=".7"><stop offset="0" stop-color="#ffffff"/>'
             '<stop offset=".5" stop-color="#c3cbd9"/><stop offset="1" stop-color="#7d889d"/></radialGradient></defs>'
-            '<path d="M24 3 C36 3 44 10 44 22 C44 34 36 42 26 43 L22 47 L20 43 C10 41 4 33 4 22 C4 10 12 3 24 3Z" fill="#fff" stroke="url(#lg)" stroke-width="3"/>'
-            '<circle cx="24" cy="22" r="11.5" fill="none" stroke="url(#lg)" stroke-width="1.6" stroke-dasharray="2.2 2.2" opacity=".8"/>'
-            '<circle cx="24" cy="22" r="7.5" fill="#e3eaf6"/><circle cx="24" cy="22" r="4.6" fill="url(#stud)" stroke="#6f7a90" stroke-width=".8"/>'
+            f'<path d="M24 3 C36 3 44 10 44 22 C44 34 36 42 26 43 L22 47 L20 43 C10 41 4 33 4 22 C4 10 12 3 24 3Z" fill="#fff" stroke="url(#{gid})" stroke-width="3"/>'
+            f'<circle cx="24" cy="22" r="11.5" fill="none" stroke="url(#{gid})" stroke-width="1.6" stroke-dasharray="2.2 2.2" opacity=".8"/>'
+            f'<circle cx="24" cy="22" r="7.5" fill="#e3eaf6"/><circle cx="24" cy="22" r="4.6" fill="url(#{sid})" stroke="#6f7a90" stroke-width=".8"/>'
             '<circle cx="24" cy="22" r="1.6" fill="#e0345a"/></svg>')
 
 def burst_svg(seed=3, colour="#fff", n=11):
@@ -217,10 +226,14 @@ def hero(title, kicker, lead, img=None, accent="#418FDE", full=False, extra="", 
 def page(fname, title, body, desc, search=False):
     body = rewrite_links(body)
     meta = '<meta name="claude:search" content="Blood squibs behind the scenes: how movie bullet hits are made">' if search else ''
-    html = f'''<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{title} · {NAME}</title><meta name="description" content="{desc}">{meta}
+    is404 = fname == "404.html"
+    slug = "" if fname == "index.html" else fname
+    canon = "" if is404 else f'<link rel="canonical" href="https://samuraijon.github.io/squib-handbook/{slug}">'
+    robots = '<meta name="robots" content="noindex">' if is404 else ''
+    html = f'''<!DOCTYPE html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{title} · {NAME}</title><meta name="description" content="{desc}">{meta}{canon}{robots}
 <link rel="stylesheet" href="fonts/dinish/dinish.css"><link rel="stylesheet" href="style.css?v={VER}"></head>
-<body>{header(fname)}<main>{body}</main>{nextprev(fname)}{footer()}<script src="site.js?v={VER}"></script></body></html>'''
+<body><a class="skip" href="#main">Skip to content</a>{header(fname)}<main id="main">{body}</main>{nextprev(fname)}{footer()}<script src="site.js?v={VER}"></script></body></html>'''
     open(os.path.join(OUT, fname), "w").write(html)
 
 # ================================================================ HOME
@@ -687,6 +700,7 @@ patents_body = ('<p>These are public patent records, listed separately with thei
                 f'<ul class="refs pats">{pat_items}</ul>'
                 '<p class="note"><b>Status.</b> Legal status is from Google Patents, checked 13 December 2026. '
                 'It is a record, not legal advice. Patent terms and fee rules differ by country.</p>'
+                '<p class="sources"><b>Reviewed.</b> 13 December 2026.</p>'
                 '<h3>Further reading</h3><p><a href="https://en.wikipedia.org/wiki/Bullet_hit_squib">Bullet hit squib</a> '
                 'and <a href="https://en.wikipedia.org/wiki/Dead-character_costume">Dead-character costume</a> on Wikipedia.</p>')
 
@@ -799,6 +813,8 @@ CSS = r"""
 --font:"DINish","D-DIN","Barlow",system-ui,sans-serif;color-scheme:light}
 *{box-sizing:border-box;min-width:0}html{scroll-padding-top:80px;scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.65 var(--font);overflow-x:clip}
+.skip{position:absolute;left:-9999px;top:0;z-index:200;background:#fff;color:var(--ink);padding:12px 18px;border-radius:0 0 10px 0;font-weight:700;text-decoration:none}
+.skip:focus{left:0}
 a{color:#2463ad}img{max-width:100%;display:block}p{margin:0 0 1em}
 h1,h2,h3{font-weight:700;line-height:1.1;margin:0 0 .5em;text-wrap:balance}
 h1{font-size:clamp(40px,6.4vw,84px);font-weight:800;text-transform:uppercase;letter-spacing:.01em}
@@ -1159,6 +1175,18 @@ var lines=[].slice.call(f.elements).filter(function(e){return e.name}).map(funct
 var box=f.querySelector('.sent');box.querySelector('pre').textContent='Subject: '+f.dataset.subject+'\n\n'+lines.join('\n');box.classList.add('on')})});
 })();
 """
+page("404.html", "Page not found",
+ hero("Page not found", "404", "That page is not here. Try the home page or the handbook.", accent="#418FDE")
+ + '<section><div class="w"><p class="ctarow"><a class="btn" href="index.html">Home</a> <a class="btn" href="bullet.html">Bullet hits</a></p></div></section>',
+ "Page not found.")
+
+_pages = sorted(f for f in os.listdir(OUT) if f.endswith('.html') and f != '404.html')
+_base = 'https://samuraijon.github.io/squib-handbook/'
+_today = time.strftime('%Y-%m-%d', time.gmtime())
+_urls = ''.join(f'<url><loc>{_base}{"" if f == "index.html" else f}</loc><lastmod>{_today}</lastmod></url>' for f in _pages)
+open(os.path.join(OUT, 'sitemap.xml'), 'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + _urls + '</urlset>\n')
+open(os.path.join(OUT, 'robots.txt'), 'w').write('User-agent: *\nAllow: /\nSitemap: ' + _base + 'sitemap.xml\n')
+
 open(os.path.join(OUT, "style.css"), "w").write(CSS)
 open(os.path.join(OUT, "site.js"), "w").write(JS)
 print("built", sorted(f for f in os.listdir(OUT) if f.endswith('.html')))
