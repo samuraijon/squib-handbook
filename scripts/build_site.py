@@ -698,8 +698,6 @@ for num, t, inv, when, status in PATENTS:
 patents_body = ('<p>These are public patent records, listed separately with their title, inventor or inventors, '
                 'date, number and status. Each entry links to the full record.</p>'
                 f'<ul class="refs pats">{pat_items}</ul>'
-                '<p class="note"><b>Status.</b> Legal status is from Google Patents, checked 13 December 2026. '
-                'It is a record, not legal advice. Patent terms and fee rules differ by country.</p>'
                 '<p class="sources"><b>Reviewed.</b> 13 December 2026.</p>'
                 '<h3>Further reading</h3><p><a href="https://en.wikipedia.org/wiki/Bullet_hit_squib">Bullet hit squib</a> '
                 'and <a href="https://en.wikipedia.org/wiki/Dead-character_costume">Dead-character costume</a> on Wikipedia.</p>')
