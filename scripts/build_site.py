@@ -1027,7 +1027,7 @@ header.site.shrink .brand .bshort{opacity:1}
 .logo{font-size:15px;letter-spacing:.05em}
 .fgrid .logo{gap:18px}
 footer .bills{margin:0 0 46px}
-footer .w .logo{gap:18px}
+footer .fgrid .logo{display:flex;align-items:center;gap:18px}
 @media (max-width:900px){.logo{font-size:12.5px;gap:8px}.logo svg{width:28px;height:28px}header.site .w{gap:12px}}
 @media (max-width:700px){.logo{font-size:10.5px;letter-spacing:.02em;gap:7px}.logo svg{width:26px;height:26px}header.site .w{gap:10px}}
 @media (max-width:380px){.logo{font-size:9.5px}}
