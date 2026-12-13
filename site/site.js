@@ -11,7 +11,9 @@ function openFold(id,scroll){var nx=document.getElementById(id);if(!nx)return;
 document.querySelectorAll('.fold').forEach(function(f){if(f!==nx)f.classList.remove('open')});
 nx.classList.add('open');nx.querySelectorAll('.rv').forEach(function(e){e.classList.add('in')});
 /* scroll after the panels have resized, so the opened panel lands under the top nav line */
-if(scroll)setTimeout(function(){var y=nx.getBoundingClientRect().top+scrollY-64;window.scrollTo({top:y<0?0:y,behavior:rm?'auto':'smooth'})},rm?0:480)}
+if(scroll){var go=function(){var y=nx.getBoundingClientRect().top+scrollY-64;window.scrollTo({top:y<0?0:y,behavior:rm?'auto':'smooth'})};
+setTimeout(go,rm?0:480);
+if(!rm)setTimeout(function(){var d=nx.getBoundingClientRect().top-64;if(Math.abs(d)>4)window.scrollBy({top:d,behavior:'auto'})},900)}}
 function closeFold(f){if(!f)return;f.classList.remove('open');var s=document.getElementById('start');if(s)s.scrollIntoView({behavior:rm?'auto':'smooth',block:'start'});history.replaceState(null,'','#start')}
 document.querySelectorAll('[data-open]').forEach(function(b){b.addEventListener('click',function(ev){ev.preventDefault();var id=b.dataset.open,t=document.getElementById(id);if(t&&t.classList.contains('open')){closeFold(t);return}openFold(id,true);history.replaceState(null,'','#'+id)})});
 document.querySelectorAll('[data-close]').forEach(function(b){b.addEventListener('click',function(){closeFold(document.getElementById(b.dataset.close))})});
