@@ -603,6 +603,12 @@ for kf, kn, ka, kim, klead, kparas, kuses in KITDATA:
 abt = (hero("Hey, I'm Jon", "About", "I do engineering for special effects.", img="jon.jpg", accent="#8e5cf0", pos="center 25%")
  + prose('<p class="big">I\'ve been fascinated by practical film effects since I was a child. My engineering background led me to explore how the effect, costume and camera work together to create a convincing moment on screen. I\'m trained and certified in stage pyrotechnics.</p>'
    '<p>This handbook shares what I\'ve learnt about the craft; <a href="portfolio.html">my portfolio</a> shows some of the tests and projects behind it.</p>'
+   '<h2>How it started</h2>'
+   '<p>My first test was a clean set of scrubs and a six-hit rig. I wanted to see how the costume and the effect would read on camera. We filmed several takes to get different angles and refine the timing. That test showed me how much the costume, the performance and the camera shape the impact.</p>'
+   '<div class="duo">'
+   + fig("scrubs-before.jpg", "Before: a clean set of scrubs, with six hits rigged underneath.", "tallimg")
+   + fig("scrubs-after.jpg", "After: the pre-scored holes torn open, with blood still running down from each hit.", "tallimg") + '</div>'
+   + '<p class="ctarow"><a class="btn" href="https://samuraijon.com/project#six-hits">Read the full story</a></p>'
    + take('<p>This effect is where engineering and art meet. A few grams of hardware, a bit of chemistry, a sabotaged jacket and an actor who sells it. I find that endlessly fun.</p>', "Why I do this")
    + '<h2>How I work</h2><ol class="steps"><li><b>Talk.</b> What the scene needs.</li><li><b>Test.</b> A filmed test hit on a matching costume.</li>'
    '<li><b>Plan.</b> Hit map, costume list, risk assessment, permits.</li><li><b>Shoot.</b> The same safety order every take.</li><li><b>Wrap.</b> Everything counted and photographed.</li></ol>'
