@@ -521,12 +521,6 @@ vids = [("V01", "Blood squibs 101", "Overview", "thumb-how-made.jpg"), ("V17", "
 shorts = [("V30", "What is a bullet hit squib"), ("V50", "One jacket on screen is four"), ("V41", "Cross tear vs laser burst"),
           ("V49", "What getting squibbed feels like"), ("V42", "Safety check in 15 seconds"), ("V44", "€100 a squib")]
 pf = (hero("Portfolio", "Photos and videos", "Everything shot so far, and what's coming. Videos also sit inside each chapter.", img="four-hits-after.jpg", accent="#ff6fae", pos="center 35%")
- + sec('<p class="eyebrow">Project story</p><h2>Getting "shot" for the first time</h2>'
-   '<p class="lead2">I started with a clean set of scrubs and used a six-hit test to see how the costume and effect would read on camera. The before-and-after photos show the change. We filmed several takes to capture different angles and refine the timing. The test reminded me how much the costume, performance and camera shape the impact.</p>'
-   '<div class="duo">'
-   + fig("scrubs-before.jpg", "Before: a clean set of scrubs, with six bullet hit squibs rigged underneath.", "tallimg")
-   + fig("scrubs-after.jpg", "After: the pre-scored holes torn open, with blood still running down from each hit.", "tallimg") + '</div>'
-   '<p class="ctarow"><a class="btn" href="https://samuraijon.com/project#six-hits">Read the full story</a></p>', "tint")
  + sec('<h2>Photos</h2><div class="masonry">' + fig("hit-river.jpg", "Rain jacket hit by a river, golden hour.")
        + fig("four-hits-after.jpg", "Four hits, navy jacket, just after the take.") + fig("scrubs-after.jpg", "Six hits on scrubs.")
        + fig("scrubs-before.jpg", "Same scrubs, before.") + fig("thumb-how-made.jpg", "Thumbnail for the how-it's-made video.")
