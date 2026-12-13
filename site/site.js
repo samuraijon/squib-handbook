@@ -4,6 +4,10 @@ var L=[].slice.call(document.querySelectorAll('[data-px]'));var rm=matchMedia('(
 function px(){var y=scrollY;L.forEach(function(e){e.style.transform='translate3d(0,'+(y*parseFloat(e.dataset.px))+'px,0)'})}
 if(!rm){addEventListener('scroll',function(){requestAnimationFrame(px)},{passive:true});px()}
 var t=document.querySelector('.mtog'),n=document.querySelector('nav.main');if(t)t.onclick=function(){var o=n.classList.toggle('open');t.setAttribute('aria-expanded',o)};
+/* docked header shows the short company name */
+var hd=document.querySelector('header.site');
+function brand(){if(hd)hd.classList.toggle('shrink',scrollY>40)}
+if(hd){addEventListener('scroll',brand,{passive:true});brand()}
 /* on a phone the menu is a panel: close it once a link is tapped, so it cannot hang over the next page or jump while the page scrolls */
 if(n)n.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('a')){n.classList.remove('open');if(t)t.setAttribute('aria-expanded','false')}});
 /* one panel open at a time. The closed panel collapses while the new one expands, so the move reverses smoothly. */
