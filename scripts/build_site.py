@@ -260,7 +260,7 @@ home = (hero("Three ways to kill someone (in a movie)", "Behind the scenes",
    + fig("four-hits-after.jpg", "Four hits, one take.", "tallimg")
    + fig("scrubs-after.jpg", "Six hits on scrubs.", "tallimg")
    + fig("hit-river.jpg", "A rain jacket hit by the river.", "tallimg")
-   + fig("thumb-how-made.jpg", "A test hit on camera.", "tallimg widehide") + '</div>'
+   + fig("scrubs-before.jpg", "The same scrubs, before the hits.", "tallimg widehide") + '</div>'
    '<p class="center ctarow"><a class="btn" href="portfolio.html">See the portfolio</a></p>', "tint")
  + sec('<p class="eyebrow">Kits</p><h2>Three kits in the plan</h2>'
    '<p class="lead2">All three are coming soon. None is for sale yet.</p>'
