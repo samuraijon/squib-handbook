@@ -825,9 +825,9 @@ ul.checks li::before{content:"";position:absolute;left:0;top:6px;width:18px;heig
  .hero h1{font-size:clamp(27px,7.6vw,36px);max-width:100%;line-height:1.06}
  .hin .lead{font-size:16px;max-width:100%}
  .cue{display:none}
- .hero .bills{grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin-top:16px}
- .laurel{width:20px;height:20px;margin:0}
- .bt{width:auto;padding:0}.bt small{font-size:7.5px;letter-spacing:.1em}.bt b{font-size:10.5px;letter-spacing:.02em}
+ .hero .bills{grid-template-columns:1fr;gap:0;margin-top:12px}
+ .laurel{width:30px;height:30px;margin:0 4px}
+ .bt{width:auto;padding:0 2px;line-height:1.1}.bt small{font-size:8px;letter-spacing:.16em}.bt b{font-size:12px;letter-spacing:.05em}
 }
 
 @media (max-width:900px){.cols{grid-template-columns:1fr}.side{display:none}.three,.g3,.split,.ptabs,.kitband,.feat,.fgrid{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}
@@ -855,7 +855,7 @@ function openFold(id,scroll){var nx=document.getElementById(id);if(!nx)return;
 document.querySelectorAll('.fold').forEach(function(f){if(f!==nx)f.classList.remove('open')});
 nx.classList.add('open');nx.querySelectorAll('.rv').forEach(function(e){e.classList.add('in')});
 /* scroll after the panels have resized, so the opened panel lands under the top nav line */
-if(scroll)setTimeout(function(){var y=nx.getBoundingClientRect().top+scrollY-64;window.scrollTo({top:y<0?0:y,behavior:rm?'auto':'smooth'})},rm?0:430)}
+if(scroll)setTimeout(function(){var y=nx.getBoundingClientRect().top+scrollY-64;window.scrollTo({top:y<0?0:y,behavior:rm?'auto':'smooth'})},rm?0:480)}
 function closeFold(f){if(!f)return;f.classList.remove('open');var s=document.getElementById('start');if(s)s.scrollIntoView({behavior:rm?'auto':'smooth',block:'start'});history.replaceState(null,'','#start')}
 document.querySelectorAll('[data-open]').forEach(function(b){b.addEventListener('click',function(ev){ev.preventDefault();var id=b.dataset.open,t=document.getElementById(id);if(t&&t.classList.contains('open')){closeFold(t);return}openFold(id,true);history.replaceState(null,'','#'+id)})});
 document.querySelectorAll('[data-close]').forEach(function(b){b.addEventListener('click',function(){closeFold(document.getElementById(b.dataset.close))})});
