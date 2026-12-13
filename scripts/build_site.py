@@ -224,10 +224,10 @@ rows = [
  ("Bullet hits", "#ff6f8f", "img/hit-river.jpg", "drip",
   "Often a blood squib hidden under the costume: a small blood pack that fires on cue. Some hits use a pneumatic rig, some rely on wardrobe movement, and some shots use no practical blood at all and add it in post.",
   "bullet.html", "Read the bullet hits guide"),
- ("Arrow hits", "#8e5cf0", "", "arrow",
+ ("Arrow hits", "#8e5cf0", "img/ph-arrows.jpg", "arrow",
   "A prop arrow, often guided by a wire or another controlled rig. The arrow is dulled and built to give way. Setups vary, and the costume does not always have a hole.",
   "arrows.html#arrow", "Read the arrow guide"),
- ("Knife and sword stabs", "#2bc0ad", "", "knife",
+ ("Knife and sword stabs", "#2bc0ad", "img/ph-knife.jpg", "knife",
   "A retractable or breakaway prop, and a performance that sells it. The blade gives way as the actor moves, so the moment reads on camera and nobody is hurt.",
   "arrows.html#blade", "Read the stabbings guide"),
 ]
@@ -432,7 +432,7 @@ bl = (hero("Fake blood", "Guide", "Thin and bright for a mist, thick and dark fo
    + video("V02", "What makes a hit look real", "Six variables, side by side")
    + src("My craft notes and tests; Wikipedia \"Bullet hit squib\" for typical amounts."),
    otp([("recipe", "What it's made of"), ("recipes", "Recipes"), ("packs", "The pack"), ("colour", "Does it show?")])))
-page("blood.html", "Fake blood", bl.replace("</article>", '<p class="safetynote"><b>Safety.</b> Blood mixes and any effect device are set up by trained crews.</p></article>', 1), "Fake blood for squibs: what it is, how much, packs, colours.")
+page("blood.html", "Fake blood", bl.replace("</article>", fig("ph-blood.jpg", "Placeholder image: fake blood. Photo: U.S. Air Force, public domain.", "wideimg") + '<p class="safetynote"><b>Safety.</b> Blood mixes and any effect device are set up by trained crews.</p></article>', 1), "Fake blood for squibs: what it is, how much, packs, colours.")
 
 # ================================================================ CHAPTER 5: COSTUME AND RIGGING
 co = (hero("Costume prep and rigging", "Guide", "One jacket on screen is four or more in real life. Each one is quietly sabotaged from the inside, then wired up.", img="scrubs-before.jpg", accent="#FF8A3D", pos="center 30%")
@@ -560,11 +560,11 @@ gd = (hero("Get it done", "Blood hits in your film", "A few options, depending o
    '<p class="small mut">Preview: this shows a ready-made email. Nothing is stored.</p><div class="sent"><p>Copy this into an email:</p><pre></pre></div></form></div>'))
 page("get-it-done.html", "Get it done", gd, "Options for getting blood hits in your film.")
 
-kits = [("Pneumatic Squib Kit", "#2bc0ad", "wrench", "Air-driven blood hits for thin and medium fabric, with the hole prepared in advance."),
-        ("Retractable Blade Effects Kit", "#ff6fae", "knife", "A safe blade prop that slides into its handle for stabbing scenes."),
-        ("Arrow Base Plate Kit", "#8e5cf0", "arrow", "A base plate that helps hold a prop arrow on the costume.")]
-kits_html = ''.join(f'<div class="ocard plain" style="--a:{a}"><span class="oimg">{icon(ic, 40)}</span>'
-                    f'<span class="otx"><b>{t}</b><em>{d}</em></span></div>' for t, a, ic, d in kits)
+kits = [("Pneumatic Squib Kit", "#2bc0ad", "ph-tools.jpg", "Air-driven blood hits for thin and medium fabric, with the hole prepared in advance."),
+        ("Retractable Blade Effects Kit", "#ff6fae", "ph-knife.jpg", "A safe blade prop that slides into its handle for stabbing scenes."),
+        ("Arrow Base Plate Kit", "#8e5cf0", "ph-arrows.jpg", "A base plate that helps hold a prop arrow on the costume.")]
+kits_html = ''.join(f'<div class="ocard plain" style="--a:{a}"><span class="oimg"><img src="img/{im}" alt="Placeholder image" loading="lazy"></span>'
+                    f'<span class="otx"><b>{t}</b><em>{d}</em></span></div>' for t, a, im, d in kits)
 
 # ================================================================ KIT (product page)
 kit = ('<section class="phero"><div class="w"><p class="kicker">Future build · collecting interest</p><h1 class="glow-text">Air Squib Kit</h1>'
@@ -600,7 +600,12 @@ page("about.html", "About", abt, "About Jon: engineering for special effects.")
 lg = (hero("Privacy and terms", "Legal", "Short and readable.", accent="#418FDE")
  + prose('<h2>Privacy</h2><p>No cookies or tracking. Forms only prepare an email; nothing is stored here.</p>'
    '<h2>Terms</h2><p>This site explains how effects work. It isn\'t a build guide for pyrotechnics. Follow the law and your licence where you live.</p>'
-   '<h2>Credits</h2><p>Some text is paraphrased from the Wikipedia articles "Bullet hit squib" and "Dead-character costume" (CC BY-SA 4.0). Photos are my own unless stated. Font: DINish (SIL Open Font License).</p>'))
+   '<h2>Credits</h2><p>Some text is paraphrased from the Wikipedia articles "Bullet hit squib" and "Dead-character costume" (CC BY-SA 4.0). Photos are my own unless stated. Font: DINish (SIL Open Font License).</p>'
+   '<h3>Placeholder images</h3><p>These photos stand in for shots still to be made, all from Wikimedia Commons. '
+   'Archery arrows in a paper target: Jack Soley, CC BY-SA 4.0. Chef knife: user WLU, public domain. '
+   'Fake blood: U.S. Air Force photo by Staff Sgt. Kristin Ruleau, public domain. '
+   'Film crew on set: Cecimercy Wanza, CC0. Woodworking tools: &#1051;&#1072;&#1087;&#1086;&#1090;&#1100;, CC0. '
+   'Camera operator: Panelxf, CC0.</p>'))
 page("legal.html", "Privacy and terms", lg, "Privacy, terms and credits.")
 
 # ================================================================ GUIDES (merged pages)
@@ -628,7 +633,7 @@ def gsec(pre, heading, raw):
 SAFETY = ('<p class="safetynote"><b>Safety.</b> Live charges and pneumatic devices are work for trained, '
           'licensed crews. This guide explains how the effect reads on camera. It is not a build guide.</p>')
 
-def guide(fname, title, lead, accent, intro, parts, deep_from=2, title_tag=None):
+def guide(fname, title, lead, accent, intro, parts, deep_from=2, title_tag=None, img=None):
     body = ''
     for k, (pre, heading, raw) in enumerate(parts):
         if k == deep_from:
@@ -636,7 +641,7 @@ def guide(fname, title, lead, accent, intro, parts, deep_from=2, title_tag=None)
         body += gsec(pre, heading, raw)
     toc = ('<nav class="gtoc"><b>On this page</b>'
            + ''.join(f'<a href="#{p}">{h}</a>' for p, h, _ in parts) + '</nav>')
-    page(fname, title_tag or title, hero(title, "Guide", lead, accent=accent)
+    page(fname, title_tag or title, hero(title, "Guide", lead, accent=accent, img=img, pos="center 40%")
          + '<section><div class="w"><article class="prose guide">' + toc + intro + SAFETY + body + '</article></div></section>',
          f"{title}: the short version first, then the detail.")
 
@@ -656,7 +661,7 @@ BULLET_PARTS = [
  ("device", "The device", body_of(dv)),
  ("digital", "Digital hits", body_of(dg)),
  ("costume", "Costume prep and rigging", body_of(co)),
- ("safety", "On-set safety", body_of(os_)),
+ ("safety", "On-set safety", fig("ph-crew.jpg", "Placeholder image: a film crew on set. Photo: Cecimercy Wanza, CC0.", "wideimg") + body_of(os_)),
 ]
 guide("bullet.html", "Bullet hits",
       "How a bullet hit is made: squibs, air rigs, digital blood, and the day it is shot.",
@@ -693,11 +698,11 @@ ARROW_PARTS = [
    '<p>The costume does the rest: a hole or a plate where the prop lands, and backing that keeps the fabric '
    'from tearing further. The camera sees one side, for a moment.</p>'),
  ("costume", "Costume prep and rigging", costume_raw),
- ("safety", "On-set safety", safety_raw),
+ ("safety", "On-set safety", fig("ph-camera.jpg", "Placeholder image: a camera operator at work. Photo: Panelxf, CC0.", "wideimg") + safety_raw),
 ]
 guide("arrows.html", "Arrow hits and stabbings",
       "Prop arrows, retractable blades, prepared costumes, and the day they are shot.",
-      "#8e5cf0", ARROW_INTRO, ARROW_PARTS)
+      "#8e5cf0", ARROW_INTRO, ARROW_PARTS, img="ph-arrows.jpg")
 
 
 # ================================================================ CSS + JS
@@ -776,6 +781,7 @@ section{padding:80px 0}.startsec{padding:112px 0 104px}section.tint{background:l
 .ocard:hover,.ocard:focus-visible{transform:translateY(-3px);box-shadow:0 18px 40px rgb(14 29 51/.14);background:linear-gradient(var(--card),var(--card)) padding-box,var(--glow) border-box}
 .ocard .oimg{display:grid;place-items:center;aspect-ratio:16/9;color:#fff;background:radial-gradient(80% 100% at 30% 15%,color-mix(in srgb,var(--a) 70%,#fff),var(--a) 55%,color-mix(in srgb,var(--a) 65%,#0E1D33))}
 .ocard .oimg .ico{width:40px;height:40px;stroke-width:1.5;filter:drop-shadow(0 3px 8px rgb(0 0 0/.3))}
+.ocard .oimg img{width:100%;height:100%;object-fit:cover;display:block}
 .ocard .otx{display:block;padding:16px 18px 18px;background:var(--card)}
 .ocard .otx b{display:block;font-size:18px;line-height:1.2}
 .ocard .otx em{display:block;font-style:normal;color:var(--mut);font-size:14px;margin-top:4px}
