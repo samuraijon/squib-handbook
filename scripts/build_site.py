@@ -677,7 +677,7 @@ section{padding:80px 0}.startsec{padding:112px 0 104px}section.tint{background:l
 .ocard .otx b{display:block;font-size:18px;line-height:1.2}
 .ocard .otx em{display:block;font-style:normal;color:var(--mut);font-size:14px;margin-top:4px}
 .topics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin:30px 0 0}
-.topics .ocard .oimg{aspect-ratio:4/3}
+.topics .ocard .oimg{aspect-ratio:16/10}
 .ctarow{margin-top:56px}
 .grp{margin-top:38px}.grp:first-child{margin-top:22px}
 .grp>h3{font-size:19px;margin:0 0 12px;display:flex;align-items:center;gap:9px}
