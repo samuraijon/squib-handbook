@@ -433,7 +433,7 @@ bl = (hero("Fake blood", "Guide", "Thin and bright for a mist, thick and dark fo
    + video("V02", "What makes a hit look real", "Six variables, side by side")
    + src("My craft notes and tests; Wikipedia \"Bullet hit squib\" for typical amounts."),
    otp([("recipe", "What it's made of"), ("recipes", "Recipes"), ("packs", "The pack"), ("colour", "Does it show?")])))
-page("blood.html", "Fake blood", bl, "Fake blood for squibs: what it is, how much, packs, colours.")
+page("blood.html", "Fake blood", bl.replace("</article>", '<p class="safetynote"><b>Safety.</b> Blood mixes and any effect device are set up by trained crews.</p></article>', 1), "Fake blood for squibs: what it is, how much, packs, colours.")
 
 # ================================================================ CHAPTER 5: COSTUME AND RIGGING
 co = (hero("Costume prep and rigging", "Guide", "One jacket on screen is four or more in real life. Each one is quietly sabotaged from the inside, then wired up.", img="scrubs-before.jpg", accent="#FF8A3D", pos="center 30%")
@@ -635,10 +635,10 @@ def guide(fname, title, lead, accent, intro, parts, deep_from=2, title_tag=None)
         if k == deep_from:
             body += '<p class="deepnote">Deep dive: the sections below go further than the summary.</p>'
         body += gsec(pre, heading, raw)
-    toc = ('<nav class="otp"><b>On this page</b>'
+    toc = ('<nav class="gtoc"><b>On this page</b>'
            + ''.join(f'<a href="#{p}">{h}</a>' for p, h, _ in parts) + '</nav>')
     page(fname, title_tag or title, hero(title, "Guide", lead, accent=accent)
-         + prose(toc + intro + SAFETY + body),
+         + '<section><div class="w"><article class="prose guide">' + toc + intro + SAFETY + body + '</article></div></section>',
          f"{title}: the short version first, then the detail.")
 
 # ---------------------------------------------------------------- bullet hits
@@ -826,7 +826,11 @@ ol.flow span{color:var(--mut);font-size:14.5px}
 .btn.sm{min-height:38px;padding:8px 18px;font-size:14px;margin-top:4px}
 /* prose */
 .cols{display:grid;grid-template-columns:minmax(0,1fr) 240px;gap:60px}
-.prose{max-width:72ch}.prose h2{margin-top:56px}.prose h3{margin-top:30px}.prose p.big{font-size:21px;line-height:1.5}
+.prose{max-width:72ch}.prose.guide{max-width:760px}
+.gtoc{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;padding:18px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:0 0 28px;font-size:14.5px}
+.gtoc b{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);margin-right:6px}
+.gtoc a{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 12px;text-decoration:none;color:var(--ink);font-weight:600}
+.gtoc a:hover{border-color:#2463ad;color:#2463ad}.prose h2{margin-top:56px}.prose h3{margin-top:30px}.prose p.big{font-size:21px;line-height:1.5}
 .side{position:sticky;top:96px;align-self:start}
 .otp{display:grid;border-left:2px solid var(--line);font-size:14.5px}.otp b{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);padding:0 0 8px 14px}
 .otp a{color:var(--ink);text-decoration:none;padding:5px 14px;margin-left:-2px;border-left:2px solid transparent}.otp a:hover{border-color:var(--pink);color:var(--pink)}
@@ -959,7 +963,7 @@ header.site.shrink .brand .bshort{display:inline}
 .navbtn::after{display:none!important}
 /* home: hero caption and links */
 .herocap{display:flex;align-items:center;gap:2px;margin:16px 0 20px;color:#e7ecf6;font-size:13px;letter-spacing:.18em;text-transform:uppercase;font-weight:700}
-.herocap .laurel{width:36px;height:36px;margin:0 2px}
+.herocap .laurel{width:52px;height:52px;margin:0 2px}
 .hbtns{display:flex;flex-wrap:wrap;gap:12px}
 /* home: alternating injury rows */
 .rows{display:grid;gap:36px;margin-top:34px}
@@ -993,7 +997,7 @@ header.site.shrink .brand .bshort{display:inline}
 .tick{list-style:none;padding:0;margin:16px 0 0;display:grid;gap:8px}
 .tick li{position:relative;padding-left:26px}
 .tick li::before{content:"";position:absolute;left:0;top:8px;width:10px;height:10px;border-radius:50%;background:var(--glow)}
-@media (max-width:900px){.rrow{grid-template-columns:1fr;gap:16px}.rrow .rimg{order:-1}.guideduo{grid-template-columns:1fr}.brand .bfull{display:none}.brand .bshort{display:inline}.worksec{padding:84px 0}}
+@media (max-width:900px){.rrow{grid-template-columns:1fr;gap:16px}.rrow .rimg{order:-1}.guideduo{grid-template-columns:1fr}.brand .bfull{display:none}.brand .bshort{display:inline}.worksec{padding:84px 0}.herocap .laurel{width:40px;height:40px}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.layer{transform:none!important;animation:none!important}.rv{opacity:1;transform:none;transition:none}*{transition:none!important;animation:none!important}}
 """
 JS = r"""
