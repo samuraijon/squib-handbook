@@ -5,7 +5,7 @@
 | Record ID | REC-13 |
 | Page | `arrow-base-plate-kit.html` |
 | Title | Arrow Base Plate Kit |
-| Version reviewed | Working tree, 13 December 2026. The commit is recorded in REC-10. |
+| Version reviewed | Commit `7b68faa`, 13 December 2026. |
 | Date | 13 December 2026 |
 | Prepared by | Buffy (AI assistant) |
 | Technical and patent reviewer | Jon, by written instruction on 13 December 2026 |
