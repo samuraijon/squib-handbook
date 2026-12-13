@@ -39,6 +39,7 @@ This folder holds the quality management system (QMS) for the Samurai ESFX websi
 | REC-10 | `records/change-log.md` |
 | REC-11 | `records/feedback-log.md` |
 | REC-12 | `records/source-register.md` |
+| REC-13 | `records/content-review-record-2026-12-13-arrow-base-plate.md` |
 
 ## Commands
 

@@ -252,7 +252,7 @@ KITS = [
  ("retractable-blade-effects-kit.html", "Retractable Blade Effects Kit", "#ff6fae", "ph-knife.jpg",
   "A safe blade prop that slides into its handle for stabbing scenes."),
  ("arrow-base-plate-kit.html", "Arrow Base Plate Kit", "#8e5cf0", "ph-arrows.jpg",
-  "A base plate that helps hold a prop arrow on a costume."),
+  "A conventional base plate that holds a prop arrow on a costume."),
 ]
 
 def kcard(fname, t, a, im, d):
@@ -556,10 +556,10 @@ KITDATA = [
    "It is a prop for camera, not a weapon. It is still a proposal. There is no price and no date yet."],
   ["Student and indie films.", "Theatre and live scenes.", "Shots that need a blade to look real on camera."]),
  ("arrow-base-plate-kit.html", "Arrow Base Plate Kit", "#8e5cf0", "ph-arrows.jpg",
-  "A proposed kit for arrow hits on costumes.",
-  ["The kit is built around a base plate that helps hold a prop arrow on a costume.",
+  "A proposed kit with a conventional base plate for prop arrows on costumes.",
+  ["The kit uses a conventional base plate. The plate holds a prop arrow on a costume. Base plates are a standard prop technique, not a new invention.",
    "It is still a proposal. There is no price and no date yet."],
-  ["Student and indie films.", "Productions that want a repeatable arrow hit.", "Costume and effects crews."]),
+  ["Student and indie films.", "Productions that want a prop arrow to stay in place.", "Costume and effects crews."]),
 ]
 
 def klink(fname, name, accent, im):
@@ -595,9 +595,14 @@ for kf, kn, ka, kim, klead, kparas, kuses in KITDATA:
       + '<h2 id="register">Register interest</h2><p>Register interest and I will let you know if the kit happens.</p>'
       + KITFORM.format(subject=kn + ": register interest")
       + '<h2>Other kits</h2><div class="kgrid">' + kitcards(kf) + '</div>'
-      + '<p class="safetynote"><b>Safety.</b> Live charges and pneumatic devices are work for trained, licensed crews.</p>'
+      + ('<p class="safetynote"><b>Safety.</b> Prop arrows are for camera. Follow the rules where you film.</p>'
+         if kf == "arrow-base-plate-kit.html" else
+         '<p class="safetynote"><b>Safety.</b> Live charges and pneumatic devices are work for trained, licensed crews.</p>')
       + '</article></div></section>')
-    page(kf, kn, kbody, f"{kn}: a proposed kit, coming soon. Register interest.")
+    kdesc = ("Arrow Base Plate Kit: a proposed kit with a conventional base plate for prop arrows. Coming soon."
+             if kf == "arrow-base-plate-kit.html" else
+             f"{kn}: a proposed kit, coming soon. Register interest.")
+    page(kf, kn, kbody, kdesc)
 
 # ================================================================ ABOUT
 abt = (hero("Hey, I'm Jon", "About", "I do engineering for special effects.", img="jon.jpg", accent="#8e5cf0", pos="center 25%")

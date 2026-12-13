@@ -21,6 +21,7 @@
 | REC-10 | Change log | 1.0 | 2026-12-13 | Jon | Record | Monthly |
 | REC-11 | Feedback log | 1.0 | 2026-12-13 | Jon | Record | Monthly |
 | REC-12 | Source register | 1.0 | 2026-12-13 | Jon | Record | 2027-06-13 |
+| REC-13 | Content review record: Arrow Base Plate Kit | 1.0 | 2026-12-13 | Jon | Release with actions; Jon check pending | On change |
 
 ## Control rules
 

@@ -8,6 +8,7 @@
 | 2026-12-13 | Added RU2009443C1, RU2402740C1 and DE10164381B4; added status for all nine patents | `d63fea8` | 9 status rows; live checked | Publisher |
 | 2026-12-13 | Added QMS, site check, 404, sitemap, robots, `lang="en-GB"`, skip link and unique SVG ids | `67c376d` | `check_site.py`: 13 pages, 0 errors; live check | Publisher |
 | 2026-12-13 | Personal site: shortened the squib entry and linked it to the Handbook | `samuraijon.com` commit (external) | Live check | Publisher |
+| 2026-12-13 | Arrow Base Plate Kit: limited public copy to a conventional base plate that holds a prop arrow; no invention claim; proposal status kept | REC-13; this change | `check_site.py`: 13 pages, 0 errors; main-text scan clean | Publisher |
 
 ## Notes
 
