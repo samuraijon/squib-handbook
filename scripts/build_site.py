@@ -228,9 +228,9 @@ def ocard(href, title, note, ic, a):
     return (f'<a class="ocard" href="{href}" style="--a:{a}"><span class="oimg">{icon(ic, 40)}</span>'
             f'<span class="otx"><b>{title}</b><em>{note}</em></span></a>')
 
-overview = [("Bullet hits", "#ff6f8f", "drip", "device.html", "Blood squibs or blood added in post"),
-            ("Arrow hits", "#8e5cf0", "arrow", "arrows.html#arrow", "A prop arrow and a prepared costume"),
-            ("Knife and sword stabs", "#2bc0ad", "knife", "arrows.html#blade", "Retractable blades and breakaway props")]
+overview = [("Bullet hits", "#ff6f8f", "drip", "device.html", "Often a blood squib. Some hits are added or enhanced in post."),
+            ("Arrow hits", "#8e5cf0", "arrow", "arrows.html#arrow", "Often a prop arrow guided by a wire or other controlled rigging. Setups vary, and the costume does not always have a hole."),
+            ("Knife and sword stabs", "#2bc0ad", "knife", "arrows.html#blade", "A retractable blade can slide into its handle. Some setups use a concealed magnet or plate.")]
 overview_html = ''.join(ocard(u, t, n, ic, a) for t, a, ic, u, n in overview)
 
 groups = [
@@ -258,7 +258,8 @@ home = (hero("Three ways to kill someone (in a movie)", "Behind the scenes", "Ev
    f'<a class="door" href="#film" data-open="film" style="--a:#FF8A3D"><span class="q">{icon("play")}</span><h3>Help me get blood hits in my film</h3><p>A few options, depending on your shoot and budget.</p><em>See the options</em></a></div>', "startsec", "start")
  + '<div class="folds">'
  + sec('<div class="bigblock"><div class="narrow"><p class="eyebrow">Screen injuries</p><h2>How do movies show someone being shot or stabbed?</h2>'
-   '<p class="lead2">Screen injuries are built from props, practical effects and digital effects. Most shots use a few of them together, and the mix changes from one production to the next.</p></div>'
+   '<p class="sub">Built with practical effects and digital effects.</p>'
+   '<p class="lead2">There is often something hidden under the costume: a prop, a practical-effect device, or wardrobe preparation. Sometimes there is no blood effect on set at all, and the blood is added digitally afterward.</p></div>'
    f'<div class="topics">{overview_html}</div>'
    '<p class="center ctarow"><a class="btn" href="#behind" data-open="behind">Nerd out: how is it made? &#8594;</a></p></div>', "tint fold", "three")
  + sec('<div><p class="eyebrow">How is it made?</p><h2>Let me walk you through it</h2>'
@@ -275,7 +276,7 @@ home = (hero("Three ways to kill someone (in a movie)", "Behind the scenes", "Ev
    + fig("four-hits-after.jpg", "Four hits, one take. Navy rain jacket, just after.", "tallimg")
    + fig("scrubs-after.jpg", "Six hits on scrubs. Light colours show every drop.", "tallimg")
    + fig("hit-river.jpg", "The moment of the hit.", "tallimg")
-   + fig("scrubs-before.jpg", "Scrubs before the squibs fire: the hits sit flat under the fabric.", "tallimg phoneonly") + '</div><p class="center"><a class="btn ghost" href="portfolio.html">See the portfolio</a></p>'))
+   + fig("scrubs-before.jpg", "Scrubs before the squibs fire: the hits sit flat under the fabric.", "tallimg phoneonly") + '</div><p class="center"><a class="btn" href="portfolio.html">See the portfolio</a></p>'))
 page("index.html", "Blood squibs behind the scenes", home, "Three ways to kill someone in a movie: blood squibs, arrow hits and stabbings, and how the effects are made.", search=True)
 
 # ================================================================ CHAPTER 1: BACKGROUND
@@ -383,30 +384,32 @@ dg = (hero("Digital hits", "Chapter 03", "Blood added after the shoot. Sometimes
 page("digital.html", HB[2][2], dg, "Digital blood hits: composites, simulations, AI and hybrids.")
 
 # ================================================================ CHAPTER 4: ARROW AND BLADE HITS
-ab = (hero("Arrow and blade hits", "Chapter 04", "Prop arrows, retractable blades and fake blood. How an arrow hit or a stabbing is made safe to film.", accent=HB[3][3])
+ab = (hero("Arrow and blade hits", "Chapter 04", "Prop arrows, retractable blades and how an arrow hit or a stabbing is made safe to film.", accent=HB[3][3])
  + prose(tldr(["The arrow and the blade are props, with soft or breakaway parts.",
-               "The costume has a small hole prepared where the hit lands.",
-               "Fake blood comes from a hidden pack or tube, or is added in post.",
-               "Arrow rigging and blade props differ between productions.",
+               "Setups vary: wire-guided arrows, retractable blades, hidden plates.",
+               "A costume may carry a prepared hole, or none at all.",
+               "Blood is often added in post, or made as its own separate effect.",
                "Any charge or firing device is licensed work, supervised by qualified crews."])
    + '<h2 id="arrow">Arrow hits</h2>'
-   '<p>An arrow seems to pass into a body: the shaft stands proud, the fabric opens and blood starts to run. The camera sees one side and a few seconds, so the effect only has to read from that angle.</p>'
+   '<p>An arrow seems to pass into a body: the shaft stands proud and the fabric opens. The camera sees one side and a few seconds, so the effect only has to read from that angle.</p>'
    '<h3 id="arrow-prop">The arrow</h3>'
    '<p>The arrow is a prop, not a weapon. The tip is blunt or soft, and the shaft is often built to bend, break or slide back, so it cannot push into the actor. Feathers and paint make it read on camera.</p>'
+   '<p>A wire or other controlled rigging can guide the arrow. Setups vary from one production to the next.</p>'
    '<h3 id="arrow-hit">The hit</h3>'
-   '<p>A small hole is prepared in the costume before the take. Fake blood is pushed through a tube, released from a hidden pack, or added later, and how the arrow is held changes with the shot.</p>'
+   '<p>The arrow is fixed so it stands in the shot. Some costumes have a hole prepared where the arrow lands. Others have none, and the arrow is hidden or added in post instead.</p>'
    '<h3 id="arrow-digital">Digital arrow hits</h3>'
-   '<p>Sometimes the arrow is added in post. The shaft, the feathers and the blood are tracked to the actor\'s costume, and the practical part can be only a small blood hit, or nothing at all. Wide shots often stay practical; close shots often mix the two.</p>'
+   '<p>Sometimes the arrow is added in post. The shaft and the feathers are tracked to the actor\'s costume, and the practical part can be only the impact, or nothing at all. Wide shots often stay practical; close shots often mix the two.</p>'
    + fig("scrubs-after.jpg", "Fake blood on a costume. Arrow hits use the same idea.")
    + '<h2 id="blade">Knife and sword stabs</h2>'
-   '<p>A blade goes in, the body reacts, and blood appears. The camera sees a short moment from one side, which is what makes the trick possible.</p>'
+   '<p>A blade goes in and the body reacts. The camera sees a short moment from one side, which is what makes the trick possible.</p>'
    '<h3 id="blade-prop">The prop</h3>'
    '<p>Retractable knives are common: the blade slides back into the handle as the actor presses, and a spring or a hand brings it out again. Breakaway blades are made in pieces that give way on contact. Soft blades are used where contact is unavoidable.</p>'
    '<p>Swords are handled the same way: short or blunted, with the contact kept off camera, and the move fixed by a stunt coordinator.</p>'
+   '<p>Some setups use a concealed magnet or plate to help the prop sit against the costume.</p>'
    '<h3 id="blade-blood">The blood</h3>'
-   '<p>Blood is usually concealed under the costume, or added in post. The <a href="blood.html">fake blood chapter</a> covers what it is made of.</p>'
+   '<p>Blood for a stab is usually its own effect. It is added in post, or set up separately from the blade prop. The <a href="blood.html">fake blood chapter</a> covers what it is made of.</p>'
    + '<h2 id="costume">Costume prep and rigging</h2>'
-   '<p>Both effects start at the costume. A hole is prepared where the arrow or the blade lands, the fabric around it is backed so it does not tear further, and the blood pack or tube is fixed so it cannot move during the take. Costume, effects and stunt crews agree the placement before the day. The costume chapter covers the bullet side of the same work.</p>'
+   '<p>Both effects start at the costume. A hole may be prepared where the arrow or the blade lands, and the fabric around it is backed so it does not tear further. Where blood is a practical effect, it is planned as its own setup. Costume, effects and stunt crews agree the placement before the day. The costume chapter covers the bullet side of the same work.</p>'
    + '<h2 id="safety">On the day</h2>'
    '<p>Both effects are rehearsed and marked. The actor\'s movement, the camera line and the distances are fixed before the take, the prop is checked, and the crew agrees a stop signal. Where a firing device or a charge is used, qualified technicians plan and supervise it. This site does not give build instructions.</p>'
    + src("General craft practice for film effects. Methods vary by production; check any claim against your own crew and local rules."),
@@ -563,6 +566,12 @@ gd = (hero("Get it done", "Blood hits in your film", "A few options, depending o
    '<p class="small mut">Preview: this shows a ready-made email. Nothing is stored.</p><div class="sent"><p>Copy this into an email to ' + EMAIL + ':</p><pre></pre></div></form></div>'))
 page("get-it-done.html", "Get it done", gd, "Options for getting blood hits in your film.")
 
+kits = [("Pneumatic Squib Kit", "#2bc0ad", "wrench", "Air-driven blood hits for thin and medium fabric, with the hole prepared in advance."),
+        ("Retractable Blade Effects Kit", "#ff6fae", "knife", "A safe blade prop that slides into its handle for stabbing scenes."),
+        ("Arrow Base Plate Kit", "#8e5cf0", "arrow", "A base plate that helps hold a prop arrow on the costume.")]
+kits_html = ''.join(f'<div class="ocard plain" style="--a:{a}"><span class="oimg">{icon(ic, 40)}</span>'
+                    f'<span class="otx"><b>{t}</b><em>{d}</em></span></div>' for t, a, ic, d in kits)
+
 # ================================================================ KIT (product page)
 kit = ('<section class="phero"><div class="w"><p class="kicker">Future build · collecting interest</p><h1 class="glow-text">Air Squib Kit</h1>'
    '<p class="lead">Blood hits without explosives. Ready to use, out of the box.</p>' + KIT_SVG +
@@ -572,6 +581,9 @@ kit = ('<section class="phero"><div class="w"><p class="kicker">Future build · 
    '<div><h2>Fire from your phone.</h2><p>Arm, test, countdown and fire from a phone-controlled firing box, one hit at a time or in sequence. Cancel at any point.</p></div>'
    '<div><h2>Made for real fabric.</h2><p>Thin and medium fabrics, with the hole prepared in advance. Real blood, real spray, in camera.</p></div>'
    '<div><h2>Made for small crews.</h2><p>Student films, indies, theatre and content creators who want the real thing on camera without the licence and the cost per hit.</p></div></div>', "tint")
+ + sec('<p class="eyebrow">Proposed kits</p><h2>Three kits in the plan</h2>'
+   '<p class="lead2">These are proposals, not products for sale. There is no price or date yet.</p>'
+   f'<div class="topics">{kits_html}</div>')
  + sec('<div class="split"><div><h2 id="register">Is there enough interest?</h2><p>I\'m currently seeing if enough people would use an off-the-shelf, ready-to-use air squib device to make it worth producing. No price or date yet. Register interest and I\'ll let you know if it happens.</p>'
    '<p class="small mut">Everything on this page is a plan, not a promise.</p></div>'
    '<form class="interest" data-subject="Air squib kit: register interest"><label>Name<input name="name" required></label><label>Email<input name="email" type="email" required></label>'
@@ -676,6 +688,8 @@ section{padding:80px 0}.startsec{padding:112px 0 104px}section.tint{background:l
 .ocard .otx{display:block;padding:16px 18px 18px;background:var(--card)}
 .ocard .otx b{display:block;font-size:18px;line-height:1.2}
 .ocard .otx em{display:block;font-style:normal;color:var(--mut);font-size:14px;margin-top:4px}
+.ocard.plain{cursor:default}
+.ocard.plain:hover{transform:none;box-shadow:none;background:linear-gradient(var(--card),var(--card)) padding-box,var(--line) border-box}
 .topics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin:30px 0 0}
 .topics .ocard .oimg{aspect-ratio:16/10}
 .ctarow{margin-top:56px}
@@ -803,6 +817,7 @@ ul.checks li::before{content:"";position:absolute;left:0;top:6px;width:18px;heig
 @media (max-width:900px){.recipes{grid-template-columns:1fr}ul.two,ul.checks{columns:1}.stats.three-s{grid-template-columns:1fr}.fold.open{min-height:auto}}
 
 .bigblock .lead2{font-size:19px;line-height:1.6}
+.bigblock .sub{font-size:clamp(18px,1.8vw,22px);font-weight:700;margin:0 0 12px}
 .pcards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin:30px 0}
 .pcard{background:var(--card);border-radius:20px;overflow:hidden;border:1px solid var(--line);box-shadow:0 10px 30px rgb(14 29 51/.07)}
 .pcard .pimg{position:relative;aspect-ratio:4/3;background-size:cover;background-position:center}
