@@ -8,8 +8,8 @@
 | NC-004 | 2026-12-13 | Patent inventor name "Preußfing" was wrong | Minor | Corrected to Preußing in `463b3aa` | Transcription | Patent check in PR-03 | Closed |
 | NC-005 | 2026-12-13 | "Most countries require permits..." was too broad | Minor | Changed to "Many countries ... the rules differ" in `463b3aa` | Unsourced generalisation | Source gate; cautious wording | Closed |
 | NC-006 | 2026-12-13 | Old RU and DE patents were missing; no status shown | Minor | Added RU2009443C1, RU2402740C1, DE10164381B4 and status in `d63fea8` | List rewrite dropped the old line | Compare old and new lists; status field | Closed |
-| NC-007 | 2026-12-13 | No pre-deploy check; a broken page could go live | Minor | `check_site.py` added; Pages runs it before deploy | Deploy-only workflow | PR-02; check step | Closed after check |
-| NC-008 | 2026-12-13 | No 404 page, sitemap or robots file; `lang="en"`; no skip link | Minor | Added in the QMS site change | Template gap | Check script; PR-01 gate 5 | Closed after check |
+| NC-007 | 2026-12-13 | No pre-deploy check; a broken page could go live | Minor | `check_site.py` added; Pages runs it before deploy; passed on live deploy `67c376d` | Deploy-only workflow | PR-02; check step | Closed |
+| NC-008 | 2026-12-13 | No 404 page, sitemap or robots file; `lang="en"`; no skip link; duplicate SVG ids | Minor | Added in `67c376d`; the check found and fixed duplicate ids | Template gap | Check script; PR-01 gate 5 | Closed |
 | NC-009 | 2026-12-13 | No certificate or evidence for Jon's technical competence | Major | REC-04 opened | No record | Attach certificate; review | Open |
 | NC-010 | 2026-12-13 | Personal story says "I wrote most of the Wikipedia article"; unverified | Observation | Dominant editor is "Adenosine Triphosphate"; no Samuraijon account | No attribution check | Jon to confirm or soften the wording | Open: external |
 | NC-011 | 2026-12-13 | Personal site entries still show old revision labels and dates | Observation | Recorded; not changed | CMS fields not updated by the file sync | Jon to update in the CMS | Open: external |
