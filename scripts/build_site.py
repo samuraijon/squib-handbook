@@ -403,7 +403,6 @@ ab = (hero("Arrow and blade hits", "Guide", "Prop arrows, retractable blades and
    '<h3 id="blade-prop">The prop</h3>'
    '<p>Retractable knives are common: the blade slides back into the handle as the actor presses, and a spring or a hand brings it out again. Breakaway blades are made in pieces that give way on contact. Soft blades are used where contact is unavoidable.</p>'
    '<p>Swords are handled the same way: short or blunted, with the contact kept off camera, and the move fixed by a stunt coordinator.</p>'
-   '<p>Some setups use a concealed magnet or plate to help the prop sit against the costume.</p>'
    '<h3 id="blade-blood">The blood</h3>'
    '<p>Blood for a stab is usually its own effect. It is added in post, or set up separately from the blade prop. The <a href="blood.html">fake blood chapter</a> covers what it is made of.</p>'
    + '<h2 id="costume">Costume prep and rigging</h2>'
