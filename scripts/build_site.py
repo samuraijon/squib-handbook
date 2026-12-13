@@ -282,7 +282,7 @@ hist = (hero("Background and history", "Guide", "From war films in the 1940s to 
    + f'<h2 id="classic">The classic era</h2>{facts()}'
    '<p>The late 1960s made the bloody, slow-motion bullet hit famous. <i>Bonnie and Clyde</i> (1967) ends with a shootout that changed what audiences expected, and <i>The Wild Bunch</i> pushed the scale further. From the 1970s to the 1990s squibs were everywhere: <i>The Terminator</i>, <i>Goodfellas</i>, <i>The Matrix</i>, even music videos.</p>'
    + f'<h2 id="modern">Patents, packs and air</h2>{facts()}'
-   '<p>From the early 1990s people patented improvements: pre-assembled hits that rig faster, safer initiators, and pneumatic designs. Classic squibs contain lead compounds, and lead-free alternatives exist.</p>'
+   '<p>From the 1990s people patented improvements: pre-assembled hits that rig faster, safer initiators, and pneumatic designs. Classic squibs use lead-based igniters, and lead-free versions now exist.</p>'
    '<p>Around the 2000s, two things arrived: CGI blood, cheap on the day and with no licence needed, and pneumatic rigs that push blood with compressed air. In the mid-2020s, AI tools started generating hits and blood too. Many productions now mix practical close-ups with digital background hits.</p>'
    + take('<p>From what I hear, practical hits are becoming a selling point again, especially in indie films. Audiences can tell, and "we did it for real" is a story in itself.</p>', "Jon\'s take: practical is back")
    + f'<h2 id="sources">Patents and further reading</h2>{facts("Sources")}'
@@ -465,15 +465,15 @@ os_ = (hero("On set and safety", "Guide", "Calm, boring, and the same every time
    '<ul class="checks"><li>Licence, permit and insurance in place</li><li>Risk assessment shared with the 1st AD</li><li>Rig checked by the responsible person</li><li>Actor briefed and happy</li><li>Eye and ear protection on</li><li>Set cleared, cameras in position</li><li>Emergency plan agreed</li><li>Spare costume ready</li></ul>'
    + '<p>The actor stays out of the live costume until the last moment, and the crew keeps them briefed and comfortable. The details of the take follow the set procedure and the rules where you work.</p>'
    + f'<h2 id="misfire">Misfires</h2>{facts()}<p>If a hit doesn\'t fire, the actor stays still, and the crew follows the set procedure and the rules where you work. The area is made safe before anyone approaches, then the hit is removed.</p>'
-   + f'<h2 id="rules">Distances, permits, health</h2>{facts()}<p>Distances and charge sizes depend on the effect and the rules where you work. Most countries require permits and a certified person on set. Classic squibs contain lead compounds: wash hands and dispose of waste properly.</p>'
+   + f'<h2 id="rules">Distances, permits, health</h2>{facts()}<p>Distances and charge sizes depend on the effect and the rules where you work. Many countries require permits and a certified operator on set; the rules differ. Classic squibs use lead-based igniters (lead styphnate or lead azide): wash hands and dispose of waste properly.</p>'
    + f'<h2 id="licence">Licences and certification</h2>{facts("General picture, not legal advice")}'
-   '<p>The rules differ per country, so the first step is always to find out what\'s required where you work, and get certified for that. In the EU, theatrical pyrotechnics are classed T1 or T2 and other pyrotechnic articles P1 or P2. Check the rules for your own country.</p>'
+   '<p>The rules differ per country, so the first step is always to find out what\'s required where you work, and get certified for that. In the EU, theatrical pyrotechnics — including film and TV use — are classed T1 or T2, and other pyrotechnic articles P1 or P2. Check the rules for your own country.</p>'
    '<p>In practice, squib distributors usually want to see your licence and insurance before they sell to you, and studios and productions usually want to see your certification and insurance before you work. Getting certified can mean a course, a test, supervised work experience logged in a logbook, or a mix. I can\'t give qualified advice for your country, so do the research for your own jurisdiction.</p>'
    + take('<p>If you\'re looking into this, great. It\'s simpler than it sounds once you know what your country asks for.</p>')
    + f'<h2 id="after">After the shoot</h2>{facts()}<p>Continuity photos before anything comes off. Keep every costume until the edit is locked; reshoots happen. Remove unused hits. Damaged costumes are often binned, sold or given to the actor; clean ones can be repaired and donated.</p>'
    + take('<p>The best compliment on a squib day is that it was boring. Everyone knew what was happening, nothing surprised anyone, and we went home early. Afterwards I keep the best bloodied jackets; some get framed, the holed ones become practice jackets for air squibs.</p>')
    + video("V23", "A squib day on set", "From the night before to wrap", "hit-river.jpg")
-   + src("My craft notes; Wikipedia \"Bullet hit squib\" (paraphrased). Rules differ by country: follow your licence."),
+   + src("My craft notes; <a href='https://en.wikipedia.org/wiki/Bullet_hit_squib'><i>Bullet hit squib</i></a> (paraphrased); <a href='https://eur-lex.europa.eu/eli/dir/2013/29'>Directive 2013/29/EU</a>; <a href='https://www.latimes.com/entertainment/envelope/cotown/la-et-ct-gun-smoke-lead-safety-20160510-snap-story.html'>LA Times</a> on lead in squibs. Rules differ by country: follow your licence."),
    otp([("roles", "Who does what"), ("day", "A squib day"), ("risk", "Risk assessment"), ("misfire", "Misfires"), ("rules", "Distances, permits, health"), ("licence", "Licences"), ("after", "After the shoot")])))
 
 # ================================================================ CHAPTER 6: QUESTIONS
@@ -661,7 +661,7 @@ PATENTS = [
  ("US20160169637A1", "Impact activated explosion simulator", ["Raymond Lee Eng"], "Published 16 June 2016"),
  ("US9533237B2", "Device for a special effect explosion or burst", ["Martin Timothy Testa"], "Granted 3 January 2017"),
  ("US11359894B2", "Bullet hit squib and method for manufacturing",
-  ["Gerd Nefzer", "Ulrich Nefzer", "Marcus Preu\u00dffing"], "Granted 14 June 2022"),
+  ["Gerd Nefzer", "Ulrich Nefzer", "Marcus Preu\u00dfing"], "Granted 14 June 2022"),
 ]
 pat_items = ''
 for num, t, inv, when in PATENTS:
@@ -721,7 +721,7 @@ approaches_raw = ('<p><b>Practical (pyrotechnic).</b> A small charge bursts the 
                   + body_of(dg))
 
 BULLET_PARTS = [
- ("history", "Background and history", hist_only + src("Wikipedia, \"Bullet hit squib\" (paraphrased, CC BY-SA 4.0).")),
+ ("history", "Background and history", hist_only + src("Wikipedia, <a href='https://en.wikipedia.org/wiki/Bullet_hit_squib'><i>Bullet hit squib</i></a> (paraphrased, CC BY-SA 4.0); Bender, <a href='https://doi.org/10.3167/proj.2014.080202'><i>Blood Splats and Bodily Collapse</i></a> (2014); <a href='https://web.archive.org/web/20120603131345/http://wyborcza.pl/1,75475,3197176.html'>Gazeta Wyborcza</a> on <i>Pokolenie</i>; <a href='https://www.tcm.com/articles/467447/pop-culture-101-the-wild-bunch'>TCM</a> on <i>The Wild Bunch</i>.")),
  ("squib", "What is a bullet hit or blood squib?", TERM + '<p>A bullet hit is the moment a character is shot, '
    'made for the camera. A blood squib is the effect that creates it: a small device that bursts a blood pack '
    'under the costume when it fires.</p>'
