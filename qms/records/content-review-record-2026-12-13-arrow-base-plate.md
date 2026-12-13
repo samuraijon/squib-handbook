@@ -6,6 +6,7 @@
 | Page | `arrow-base-plate-kit.html` |
 | Title | Arrow Base Plate Kit |
 | Version reviewed | Commit `7b68faa`, 13 December 2026. |
+| Live URL | https://samuraijon.github.io/squib-handbook/arrow-base-plate-kit.html |
 | Date | 13 December 2026 |
 | Prepared by | Buffy (AI assistant) |
 | Technical and patent reviewer | Jon, by written instruction on 13 December 2026 |
@@ -71,10 +72,12 @@ The base plate is an existing, conventional prop technique. It is not the patent
 
 Jon approved the technical claim and the public boundary in writing. He has not read the final rendered page; the action below covers that. This record does not claim a line-by-line review by him.
 
+Live check on 13 December 2026: the live page shows the conventional wording, no held-back terms, and no horizontal overflow at 390 px.
+
 ## Actions
 
 | Action | Owner | Due | Status |
 |---|---|---|---|
 | Read the live page and confirm the wording | Jon | 2026-12-20 | Open |
 | If any wording implies the plate is ours or hints at the feature, hold and correct under PR-04 | Jon | 2026-12-20 | Open |
-| Record the commit and live URL in REC-10 | Publisher | 2026-12-13 | Open |
+| Record the commit and live URL in REC-10 | Publisher | 2026-12-13 | Done |
