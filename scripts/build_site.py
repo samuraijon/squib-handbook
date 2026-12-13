@@ -783,9 +783,9 @@ footer .logo{margin-bottom:12px}.fine{margin-top:30px;font-size:12.5px;color:#6f
 .q .ico{display:block}
 a.chap .q{width:40px;height:40px;margin-bottom:10px}
 .ddin i{width:30px;height:30px;border-radius:9px;background:color-mix(in srgb,var(--a) 14%,#fff);color:var(--a);display:flex;align-items:center;justify-content:center;margin-top:0;box-shadow:none}
-.fold{position:relative;display:grid;grid-template-rows:0fr;opacity:0;visibility:hidden;overflow:hidden;padding:0;scroll-margin-top:64px;transition:grid-template-rows .4s ease,opacity .3s ease,visibility 0s .4s}
+.fold{position:relative;display:grid;grid-template-rows:minmax(0,0fr);opacity:0;visibility:hidden;overflow:hidden;padding:0;transition:grid-template-rows .4s ease,opacity .3s ease,visibility 0s .4s}
 .fold>.w{min-height:0;overflow:hidden;padding:80px 0}
-.fold.open{grid-template-rows:1fr;opacity:1;visibility:visible;transition:grid-template-rows .4s ease,opacity .3s ease}
+.fold.open{grid-template-rows:minmax(0,1fr);opacity:1;visibility:visible;transition:grid-template-rows .4s ease,opacity .3s ease}
 .foldx{position:absolute;top:22px;right:22px;z-index:6;width:44px;height:44px;padding:0;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);display:grid;place-items:center;cursor:pointer;box-shadow:0 8px 22px rgb(14 29 51/.14)}
 .foldx svg{display:block}
 .foldx:hover,.foldx:focus-visible{color:var(--pink);border-color:var(--pink)}
@@ -854,7 +854,8 @@ if(n)n.addEventListener('click',function(e){if(e.target.closest&&e.target.closes
 function openFold(id,scroll){var nx=document.getElementById(id);if(!nx)return;
 document.querySelectorAll('.fold').forEach(function(f){if(f!==nx)f.classList.remove('open')});
 nx.classList.add('open');nx.querySelectorAll('.rv').forEach(function(e){e.classList.add('in')});
-if(scroll)requestAnimationFrame(function(){nx.scrollIntoView({behavior:rm?'auto':'smooth',block:'start'})})}
+/* scroll after the panels have resized, so the opened panel lands under the top nav line */
+if(scroll)setTimeout(function(){var y=nx.getBoundingClientRect().top+scrollY-64;window.scrollTo({top:y<0?0:y,behavior:rm?'auto':'smooth'})},rm?0:430)}
 function closeFold(f){if(!f)return;f.classList.remove('open');var s=document.getElementById('start');if(s)s.scrollIntoView({behavior:rm?'auto':'smooth',block:'start'});history.replaceState(null,'','#start')}
 document.querySelectorAll('[data-open]').forEach(function(b){b.addEventListener('click',function(ev){ev.preventDefault();var id=b.dataset.open,t=document.getElementById(id);if(t&&t.classList.contains('open')){closeFold(t);return}openFold(id,true);history.replaceState(null,'','#'+id)})});
 document.querySelectorAll('[data-close]').forEach(function(b){b.addEventListener('click',function(){closeFold(document.getElementById(b.dataset.close))})});
