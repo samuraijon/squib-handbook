@@ -518,8 +518,7 @@ chapter("bullet-history.html",
  '<p>A selection of published patents that show how people have approached the problem. All are public records; each entry links to the full record.</p>'
  f'<ul class="refs pats">{pat_items}</ul>'
  '<p class="sources"><b>Reviewed.</b> 13 December 2026.</p>',
- ["Wikipedia, <a href='https://en.wikipedia.org/wiki/Bullet_hit_squib'><i>Bullet hit squib</i></a> (paraphrased, CC BY-SA 4.0)",
-  "Bender, <a href='https://doi.org/10.3167/proj.2014.080202'><i>Blood Splats and Bodily Collapse</i></a>, Projections (2014)",
+ ["Bender, <a href='https://doi.org/10.3167/proj.2014.080202'><i>Blood Splats and Bodily Collapse</i></a>, Projections (2014)",
   "<a href='https://web.archive.org/web/20120603131345/http://wyborcza.pl/1,75475,3197176.html'>Gazeta Wyborcza</a> on <i>Pokolenie</i>",
   "<a href='https://www.tcm.com/articles/467447/pop-culture-101-the-wild-bunch'>TCM</a> on <i>The Wild Bunch</i>",
   "Patent records via Google Patents"],
@@ -586,8 +585,7 @@ chapter("bullet-device.html",
       'I still prefer pyro, because nothing beats fabric that tears open by itself with no edits.</p>')
  + '<a class="buyone" href="pneumatic-squib-kit.html"><span class="badge warm">Collecting interest</span><b>Rather buy one?</b><span>The Pneumatic Squib Kit, if enough people want one.</span></a>'
  + safetynote(),
- ["Wikipedia, <a href='https://en.wikipedia.org/wiki/Bullet_hit_squib'><i>Bullet hit squib</i></a> (paraphrased, CC BY-SA 4.0)",
-  "My craft notes and test logs. Costs and weights are my working figures, not a quote."],
+ ["My craft notes and test logs. Costs and weights are my working figures, not a quote."],
  "What a blood squib is: the parts of a bullet hit, why it has to be thin and flat, and how pyro and air hits differ.")
 
 # ================================================================ BULLET HITS 3: DIGITAL
@@ -710,8 +708,7 @@ chapter("bullet-costume.html",
  'Cover it wide, mid, tight on the hit and on the face. The bang is replaced in post with gunshot, body-hit and fabric-rip sounds.</p>'
  + video("V03", "Costume prep and selection", "Why a two-second shot needs several jackets", "scrubs-before.jpg")
  + safetynote(),
- ["Wikipedia, <a href='https://en.wikipedia.org/wiki/Dead-character_costume'><i>Dead-character costume</i></a> (paraphrased, CC BY-SA 4.0)",
-  "My craft notes and shoots. Costume counts and costs are my own working figures."],
+ ["My craft notes and shoots. Costume counts and costs are my own working figures."],
  "Costume prep for bullet hits: choosing jackets, how many duplicates, labelling, planning hits, preparing the tear and fixing the hit.")
 
 # ================================================================ ARROWS AND BLADES
@@ -861,8 +858,7 @@ chapter("on-set.html",
  + safetynote("This page describes how a shoot is run. It is not legal advice or a procedure to follow: use your own risk assessment, your certification and the rules where you film."),
  ["My craft notes and shoots",
   "<a href='https://eur-lex.europa.eu/eli/dir/2013/29'>Directive 2013/29/EU</a> on pyrotechnic articles (categories T1, T2, P1, P2)",
-  "<a href='https://www.latimes.com/entertainment/envelope/cotown/la-et-ct-gun-smoke-lead-safety-20160510-snap-story.html'>LA Times</a> on lead in squibs",
-  "Wikipedia, <a href='https://en.wikipedia.org/wiki/Bullet_hit_squib'><i>Bullet hit squib</i></a> (paraphrased)"],
+  "<a href='https://www.latimes.com/entertainment/envelope/cotown/la-et-ct-gun-smoke-lead-safety-20160510-snap-story.html'>LA Times</a> on lead in squibs"],
  "On set and safety for blood squibs, arrow hits and stabbings: planning, risk assessment, the day, misfires and licences.")
 
 # ================================================================ SHARED: FAKE BLOOD
@@ -889,7 +885,7 @@ chapter("blood.html",
  'I have tried acrylic paint and silicone-based products; results depend on the material, so test on a sample of the real costume first.</p>'
  + fig("ph-blood.jpg", "Placeholder image: fake blood. Photo: U.S. Air Force, public domain.", "wideimg")
  + video("V02", "What makes a hit look real", "Six variables, side by side"),
- ["My craft notes and tests; Wikipedia <a href='https://en.wikipedia.org/wiki/Bullet_hit_squib'><i>Bullet hit squib</i></a> for typical amounts"],
+ ["My craft notes and tests"],
  "Fake blood for squibs and stabbings: recipes, thin and thick blood, packs, and how it reads on camera.")
 
 # ================================================================ SHARED: QUESTIONS
@@ -1032,7 +1028,7 @@ page("about.html", "About", abt, "About Jon: engineering for special effects.")
 lg = (hero("Privacy and terms", "Legal", "Short and readable.", accent="#418FDE")
  + prose('<h2>Privacy</h2><p>No cookies or tracking. Forms only prepare an email; nothing is stored here.</p>'
    '<h2>Terms</h2><p>This site explains how effects work. It isn\'t a build guide for pyrotechnics. Follow the law and your licence where you live.</p>'
-   '<h2>Credits</h2><p>Some text is paraphrased from the Wikipedia articles "Bullet hit squib" and "Dead-character costume" (CC BY-SA 4.0). Photos are my own unless stated. Font: DINish (SIL Open Font License).</p>'
+   '<h2>Credits</h2><p>Text and photos are my own unless stated. Font: DINish (SIL Open Font License).</p>'
    '<h3>Placeholder images</h3><p>These photos stand in for shots still to be made, all from Wikimedia Commons. '
    'Archery arrows in a paper target: Jack Soley, CC BY-SA 4.0. Chef knife: user WLU, public domain. '
    'Fake blood: U.S. Air Force photo by Staff Sgt. Kristin Ruleau, public domain. '
