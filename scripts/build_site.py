@@ -264,9 +264,9 @@ kits_html = ''.join(kcard(*k) for k in KITS)
 
 home = (hero("Three ways to kill someone (in a movie)", "Behind the scenes",
    "Everything about blood squibs, arrow hits, stabbings, and how the effects are made.",
-   img="hit-river.jpg", pos="30% 40%", video_ok=True)
+   img="hit-river.jpg", pos="30% 40%", video_ok=True, full=True)
  + sec('<p class="eyebrow">Handbook</p><h2>Explore the handbook</h2>'
-   f'<div class="tgrid">{tiles}</div>')
+   f'<div class="tgrid">{tiles}</div>', id_="start")
  + sec('<p class="eyebrow">Portfolio</p><h2>Selected work</h2>'
    '<p class="lead2">A selected collection of pictures and videos from demos, tests, and films.</p>'
    '<div class="selwork">'
@@ -846,7 +846,7 @@ nav.main>a:hover::after,nav.main>a[aria-current]::after,.dd:hover>a::after,.dd>a
 .mtog{display:none;place-items:center;width:42px;height:38px;padding:0;line-height:1;background:none;border:1px solid var(--line);color:var(--ink);border-radius:8px;font-size:20px;cursor:pointer}
 /* hero */
 .hero{position:relative;overflow:hidden;color:#fff;background:#0E1D33;min-height:min(70vh,640px);display:flex;align-items:flex-end;isolation:isolate}
-.hero.full{min-height:calc(100vh - 64px);min-height:calc(100svh - 64px)}
+.hero.full{min-height:calc(100vh - var(--hdr,64px));min-height:calc(100svh - var(--hdr,64px))}
 .layer{position:absolute;inset:-14% 0;will-change:transform;z-index:-2}
 .layer.img{background-size:cover;overflow:hidden}.layer.img video{width:100%;height:100%;object-fit:cover}
 .layer.grad{background:radial-gradient(60% 80% at 80% 20%,color-mix(in srgb,var(--a) 65%,transparent),transparent 70%),radial-gradient(50% 70% at 10% 90%,rgb(142 92 240/.5),transparent 70%),linear-gradient(135deg,#0E1D33,#1a1747 60%,#2b1236)}
@@ -954,7 +954,7 @@ ol.flow span{color:var(--mut);font-size:14.5px}
 .g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
 .fig{margin:22px 0}.fig img{border-radius:14px;width:100%}.fig figcaption{font-size:13.5px;color:var(--mut);margin-top:8px}
 .tallimg img{aspect-ratio:3/4;object-fit:cover}
-.btn{display:inline-flex;align-items:center;min-height:46px;padding:10px 22px;border-radius:999px;background:linear-gradient(135deg,#ff6fae,#FF8A3D);color:#1a0d14;text-decoration:none;border:0;cursor:pointer;font:700 15px var(--font);white-space:nowrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:10px 22px;border-radius:999px;background:linear-gradient(135deg,#ff6fae,#FF8A3D);color:#1a0d14;text-decoration:none;border:0;cursor:pointer;font:700 15px var(--font);white-space:nowrap}
 .btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px rgb(14 29 51/.35)}
 .btn.sm{min-height:38px;padding:8px 18px;font-size:14px;margin-top:4px}
 /* prose */
@@ -1102,7 +1102,7 @@ footer .fgrid .logo{display:flex;align-items:center;gap:18px}
 @media (max-width:900px){.logo{font-size:12.5px;gap:8px}.logo svg{width:28px;height:28px}header.site .w{gap:12px}}
 @media (max-width:700px){.logo{font-size:10.5px;letter-spacing:.02em;gap:7px}.logo svg{width:26px;height:26px}header.site .w{gap:10px}}
 @media (max-width:380px){.logo{font-size:9.5px}}
-.navbtn{padding:9px 20px!important;border-radius:999px;color:#fff!important;font-weight:700;background:var(--glow)}
+.navbtn{display:inline-flex!important;align-items:center;justify-content:center;min-height:40px!important;line-height:1;padding:0 20px!important;border-radius:999px;color:#fff!important;font-weight:700;background:var(--glow)}
 .navbtn::after{display:none!important}
 /* home: hero caption and links */
 .herocap{display:flex;align-items:center;gap:2px;margin:16px 0 20px;color:#e7ecf6;font-size:13px;letter-spacing:.18em;text-transform:uppercase;font-weight:700}
@@ -1145,6 +1145,8 @@ footer .fgrid .logo{display:flex;align-items:center;gap:18px}
 """
 JS = r"""
 (function(){
+function hdr(){var h=document.querySelector('header.site');if(h)document.documentElement.style.setProperty('--hdr',h.offsetHeight+'px')}hdr();addEventListener('resize',hdr);addEventListener('load',hdr);
+
 var L=[].slice.call(document.querySelectorAll('[data-px]'));var rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 function px(){var y=scrollY;L.forEach(function(e){e.style.transform='translate3d(0,'+(y*parseFloat(e.dataset.px))+'px,0)'})}
 if(!rm){addEventListener('scroll',function(){requestAnimationFrame(px)},{passive:true});px()}
