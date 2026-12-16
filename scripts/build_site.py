@@ -149,7 +149,7 @@ def fig(srcf, cap, cls=""):
 def slot(title, note):
     return f'<figure class="fig"><div class="slot"><b>{title}</b>{note}</div></figure>'
 def take(text, title="Jon's take"):
-    return f'<aside class="take"><img src="img/jon.jpg" alt=""><div><span class="tlabel">{title} <em>opinion</em></span>{text}</div></aside>'
+    return f'<aside class="take"><img src="img/jon.jpg" alt=""><div><span class="tlabel">{title}</span>{text}</div></aside>'
 def tldr(items):
     return '<div class="tldr"><span class="badge">TL;DR</span><ul>' + ''.join(f'<li>{i}</li>' for i in items) + '</ul></div>'
 def video(vid, title, sub, thumb=None):
