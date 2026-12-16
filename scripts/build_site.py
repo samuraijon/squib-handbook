@@ -570,8 +570,8 @@ chapter("bullet-device.html",
  'only the part near the squib bursts, and the rest streams out. With the squib between the pack and the fabric, the blood shoots out in a concentrated jet instead. '
  'Once you know this, you can often tell from a film how its hits were built.</p>'
  + op('<p>The squib-in-front look is great, but I prefer the squib sitting in its plate, where it can only push one way. If I want more run, I make the pack longer.</p>'
-      '<p>For my own research I test cheaper, off-label charges in a purpose-designed plate, on myself, as a trained technician. For productions it is always real film squibs: '
-      'they are more reliable and have more punch, and insurers and productions require them. When a set costs money by the minute, you use the real thing.</p>',
+      '<p>Online you will find plenty of videos of people using firecrackers off-label: some just light the fuse, others use an electric match. That is makeshift, it cannot be recommended, and whatever they do is their own business. '
+      'A proper film production, or any client, will never allow it, and you would never do it to a client anyway. Productions use real film squibs: more reliable, more punch, and what insurers require.</p>',
       "Opinion: how I build them")
  + video("V17", "Test day 1: a four-hit jacket", "Mannequin first, then me", "four-hits-after.jpg")
  + '<h2 id="air">The pneumatic hit</h2>'
