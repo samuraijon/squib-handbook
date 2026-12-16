@@ -426,15 +426,15 @@ chapter("preface.html",
   "This is a reference: insider and public knowledge in one place, plus my take, marked as opinion.",
   "It explains how the effect is made. It is not a build guide, and it shows the proper route: training and certification."],
  '<p class="big">As a kid I watched films from the 80s, 90s and early 2000s and kept asking the same question: how did they do that? '
- 'A character gets shot, the jacket bursts open and blood runs down. No visual effects, just something real happening in front of the camera. '
+ 'A character gets shot, the clothing bursts open and blood runs down. No visual effects, just something real happening in front of the camera. '
  'I wanted to know how it worked, and I wanted to do it myself.</p>',
  '<p>Eventually I learnt how it is made, and that there is a proper way to do it. I trained as an engineer, got trained and certified in stage pyrotechnics, '
  'and have been building and wearing these effects for more than ten years. I have been both behind the camera and in front of it, '
- 'wearing the jacket when it goes off. This handbook is what I have learnt along the way.</p>'
+ 'wearing the costume when it goes off. This handbook is what I have learnt along the way.</p>'
  '<h2 id="canvas">The canvas, the paint and the brush</h2>'
  '<p>Costumes are often an afterthought in the planning of a death scene, yet the costume is the canvas that paints the demise of the character. '
  'The fake blood is the paint. The brush is the artist: the actor who performs the moment, and the crew who set everything up behind it. '
- 'The three only work together. A perfect squib in the wrong garment reads badly; a beautiful jacket with a hit that bulges gives the game away before it fires.</p>'
+ 'The three only work together. A perfect squib in the wrong garment reads badly; a beautiful costume with a hit that bulges gives the game away before it fires.</p>'
  '<p>That is why I care about the aesthetics as much as the engineering. The best hit is one nobody notices until it goes, and then nobody forgets.</p>'
  '<h2 id="why-now">Why now</h2>'
  '<p>Audiences can tell the difference between real fabric tearing and blood painted on afterwards. With so much AI-generated imagery around, '
@@ -551,7 +551,7 @@ chapter("bullet-device.html",
  '<li><b>The costume,</b> weakened from the inside where the hit lands, so it opens on cue.</li></ul>'
  '<table><tr><th>Typical numbers</th><th></th></tr>'
  '<tr><td>Blood per hit</td><td>10 to 30 ml is common; around 40 ml for a big hit with a long run</td></tr>'
- '<tr><td>Weight of a finished hit</td><td>About 50 to 100 g, so twenty hits add 1.5 to 2 kg to a jacket</td></tr>'
+ '<tr><td>Weight of a finished hit</td><td>About 50 to 100 g, so twenty hits add 1.5 to 2 kg to a costume</td></tr>'
  '<tr><td>Thickness</td><td>Traditionally 2 to 3 cm with padding; the aim is always less</td></tr>'
  '<tr><td>Prep time</td><td>10 to 20 minutes per hit, plus the costume</td></tr>'
  '<tr><td>Cost of a squib</td><td>About €20 to €60 each; a finished hit around €150 in materials</td></tr></table>'
@@ -639,7 +639,8 @@ chapter("bullet-costume.html",
   "Even pyro needs the fabric weakened; air needs the hole fully cut and disguised.",
   "Glue the whole front of the pack to the shell so the blood goes out, not down the inside."],
  '<p>The costume is the canvas. Long before the shoot, the garments are chosen, bought in duplicate, and quietly destroyed from the inside so they open on cue. '
- 'A prepared jacket feels different when you put it on: it is no longer clothing, it is part of the effect.</p>',
+ 'A prepared garment feels different when you put it on: it is no longer clothing, it is part of the effect.</p>'
+ '<p class="note">Throughout this chapter I use a jacket as the example, because jackets are what I rig most and why is explained below. The same principles apply to shirts, jerseys, coats or any other costume.</p>',
  '<h2 id="script">From script to wardrobe</h2>'
  '<p>It starts with the script: the writer and director decide who gets shot and when, and the costume designer picks what the character wears for the story. '
  'Wardrobe and the effects team then source duplicates of that exact garment. Each duplicate is labelled inside, usually on the back label, with the character, '
@@ -789,8 +790,8 @@ chapter("arrow-costume.html",
 TIMELINE = [
  ("6 to 12 months out", "Find the crew. Start from the result you want and work backwards: is it feasible, and what does it cost in squibs, costumes and time?"),
  ("2 to 6 months out", "Approval and contracts. Risk assessment, insurance covering stunts, location clearance, and the authorities informed if you shoot off private property."),
- ("1 to 2 months out", "Wardrobe decided and bought; test jacket built and fired; the look approved by the director."),
- ("1 to 2 weeks out", "Rigged jackets built: as late as possible in case anything changes, but without rushing."),
+ ("1 to 2 months out", "Wardrobe decided and bought; test costume built and fired; the look approved by the director."),
+ ("1 to 2 weeks out", "Rigged costumes built: as late as possible in case anything changes, but without rushing."),
  ("The day", "Briefing, rehearsal and blocking, checks, the take, continuity photos, reset."),
 ]
 tl_html = '<ol class="flow">' + ''.join(f'<li><b>{a}</b><span>{b}</span></li>' for a, b in TIMELINE) + '</ol>'
@@ -817,27 +818,27 @@ chapter("on-set.html",
  'walk the group through the process and, with the right insurance in place, let them feel a hit. Fear goes away once you know what it is.</p>'
  '<p>I keep templates for the risk assessment, checklists and forms. If you are a filmmaker or technician and want to see them, <a href="get-it-done.html#ask">ask</a>.</p>'
  '<h2 id="day">On the day</h2>'
- '<p>Everyone is briefed, and if the take is at 10:00, it is at 10:00. The actor rehearses in the clean costume, then does the blocking, ideally in the rigged jacket, so they know how it feels and how the hits sit; '
- 'the hits are checked before and after. Until then, the actor stays out of the live jacket as long as possible; once in it, with the system off, they sit on a stool rather than lean back, and can cover it with another jacket against coffee and rain. The blocking fixes where to stand, how much to lean back and jerk, and two rules: do not look down until every hit has gone, '
+ '<p>Everyone is briefed, and if the take is at 10:00, it is at 10:00. The actor rehearses in the clean costume, then does the blocking, ideally in the rigged costume, so they know how it feels and how the hits sit; '
+ 'the hits are checked before and after. Until then, the actor stays out of the live costume as long as possible; once in it, with the system off, they sit on a stool rather than lean back, and can cover it with a coat against coffee and rain. The blocking fixes where to stand, how much to lean back and jerk, and two rules: do not look down until every hit has gone, '
  'and do not cover the hits with your arms, because that is the shot you are paying for.</p>'
  '<p>Then cameras and angles are checked, makeup is finished, the paperwork is done, the system is switched on and checked, and when everyone is ready it is armed. '
  'Depending on the production, a crew member fires on a cue (a line, a mark), the hits are programmed, or the actor fires them. With several people being shot, the hits can be synchronised. '
  'Months of planning come down to a few seconds.</p>'
  '<p>A first take done exactly to plan can look a little choreographed. That is the take you must have. For the second, the brief can be much looser: have fun and sell it.</p>'
- + op('<p>You change from the clean hero jacket into the rigged one. You can feel the blood packs pressing against your chest. People stand a bit further away, '
+ + op('<p>I will describe it with a jacket, which is what I usually wear for this. You change from the clean hero jacket into the rigged one. You can feel the blood packs pressing against your chest. People stand a bit further away, '
       'and the set gets tense, because there are only so many takes. You might wait an hour or two in it while others get ready. Some people even keep it on over lunch; '
       'not recommended. Don\'t lean on anything if there are hits on your back.</p>'
       '<p>Get your facial expression ready before "action", not after: the hits may come twenty or thirty seconds into the shot, and you need to be acting the whole time, '
-      'in a jacket that might be two kilos heavier. When it goes, it feels like someone clapping your chest. Not uncomfortable, but very visceral. '
-      'You react, you go down, and only then do you sneak a look: the jacket ripped open as planned and the blood pouring out. That is when you know the take has worked.</p>'
+      'in a costume that might be two kilos heavier. When it goes, it feels like someone clapping your chest. Not uncomfortable, but very visceral. '
+      'You react, you go down, and only then do you sneak a look: the costume ripped open as planned and the blood pouring out. That is when you know the take has worked.</p>'
       '<p>Before the shot, I like to ask people whether they can spot the hits. If they can\'t, the costume is well made.</p>',
       "Opinion: what it feels like to wear it")
  + '<h2 id="cut">After “cut”</h2>'
- '<p>Stay where you are. A thumbs up is fine, but wait for the technician to check that every planned hit has fired. Sometimes a jacket fires in two sections: '
+ '<p>Stay where you are. A thumbs up is fine, but wait for the technician to check that every planned hit has fired. Sometimes a costume fires in two sections: '
  'some hits for one shot, the rest for the next set-up. Then continuity photos: full body and close-ups, for matching takes and later scenes. Review the footage from every camera.</p>'
- '<p>If there is a second take, the jacket comes off and goes flat, or is hung, so the blood stops running; the next jacket goes on, is connected and checked, and the floor is cleaned. '
+ '<p>If there is a second take, the costume comes off and goes flat, or is hung, so the blood stops running; the next one goes on, is connected and checked, and the floor is cleaned. '
  'A reset should take five to ten minutes. Outdoors, the clean-up is minimal.</p>'
- + op('<p>If that was the last shot of the scene, I keep the bloodied jacket on for as long as the schedule allows. The crew always wants to see it up close, and it makes for good group photos with the other performers who were hit.</p>',
+ + op('<p>If that was the last shot of the scene, I keep the bloodied costume on for as long as the schedule allows. The crew always wants to see it up close, and it makes for good group photos with the other performers who were hit.</p>',
       "Opinion: wear it proudly")
  + '<h2 id="misfire">If a hit does not fire</h2>'
  '<p>The actor stays still. The system is made safe first, then the crew follows the set procedure: often it is a connection or a weak signal, and the hit can be tried again; '
@@ -885,7 +886,7 @@ chapter("blood.html",
  '<p>Light colours show every drop. Dark fabrics need backlight or more opaque blood. Avoid red costumes. On waterproof shells, use it thicker. '
  'And plan the clean-up: it stains skin, base layers and floors.</p>'
  '<h2 id="wet">The aftermath look</h2>'
- '<p>For scenes after the shooting, a distressed jacket can be prepared with detailed holes and painted blood, then given a high-gloss topcoat so it looks wet and fresh while being dry and clean to wear. '
+ '<p>For scenes after the shooting, a distressed duplicate of the costume can be prepared with detailed holes and painted blood, then given a high-gloss topcoat so it looks wet and fresh while being dry and clean to wear. '
  'I have tried acrylic paint and silicone-based products; results depend on the material, so test on a sample of the real costume first.</p>'
  + fig("ph-blood.jpg", "Placeholder image: fake blood. Photo: U.S. Air Force, public domain.", "wideimg")
  + video("V02", "What makes a hit look real", "Six variables, side by side"),
@@ -915,28 +916,28 @@ QA = [
  ("For actors", "actors", [
   ("Does the actor know when it goes?",
    "Yes, always. The cue is agreed and rehearsed in the blocking: a line, a mark, a count, or the actor fires it themselves. Surprising an actor is never part of it. What the actor should prepare is the performance: the facial expression ready before \"action\", and the reaction already rehearsed, because the hits may come twenty or thirty seconds into the shot."),
-  ("What does it feel like to wear a rigged jacket?",
+  ("What does it feel like to wear a rigged costume?",
    "Heavier and stiffer than the normal one: twenty hits can add 1.5 to 2 kg, and you can feel the packs pressing against your chest. You may wear it for an hour or two while others get ready, so you avoid leaning on anything if there are hits on your back. Many actors find the physical weight helps them connect with the moment. I describe it in detail in <a href=\"on-set.html#day\">On the day</a>."),
   ("I have never worn a squib. How do I prepare?",
    "Ask for a walk-through before the shoot day: how the hits are built, how they feel, the order they fire in, and what you should and should not do. With the right insurance in place, a short session to feel a single hit takes away most of the nerves. During the take, two rules: do not look down until every hit has gone, and do not cover the hits with your arms. You can always say stop."),
  ]),
  ("Planning and cost", "cost", [
   ("How far ahead should I plan?",
-   "For a production of any size, start talking to an effects technician six to twelve months out. Work backwards from the result you want, then fit it to budget and schedule. Paperwork, insurance and location clearance follow; the wardrobe is bought one to two months out, the test jacket is fired and approved, and the rigged jackets are built a week or two before the shoot. See <a href=\"on-set.html#plan\">From a year out to the day</a>."),
+   "For a production of any size, start talking to an effects technician six to twelve months out. Work backwards from the result you want, then fit it to budget and schedule. Paperwork, insurance and location clearance follow; the wardrobe is bought one to two months out, the test costume is fired and approved, and the rigged costumes are built a week or two before the shoot. See <a href=\"on-set.html#plan\">From a year out to the day</a>."),
   ("What does it cost?",
    "Film squibs cost roughly €20 to €60 each, and a finished hit around €150 in materials. The materials are the smaller part: labour, testing, duplicate costumes, paperwork, insurance and a certified technician make up the rest. A scene with a few shots typically costs a production from the low to the high thousands of euros. That cost is the main reason many productions turn to air or digital."),
   ("How many takes should I plan for?",
    "Plan for one take, shoot two, and treat the rest as insurance. The first take is the shot you must have; the second gives the actor and camera more freedom. The value of each further take drops quickly. My advice is to budget for at least one more take than you plan, because every take needs a freshly rigged costume."),
   ("How long does it take to rig?",
-   "Roughly 10 to 20 minutes per hit, plus opening the costume, preparing the fabric and testing. A ten-hit jacket is a good part of a day's work. The reset between takes, swapping into the next rigged jacket and cleaning up, should take five to ten minutes."),
+   "Roughly 10 to 20 minutes per hit, plus opening the costume, preparing the fabric and testing. A ten-hit costume is a good part of a day's work. The reset between takes, swapping into the next rigged costume and cleaning up, should take five to ten minutes."),
  ]),
  ("Costumes and blood", "costumes", [
   ("How many costumes do I need?",
-   "At the bare minimum two: one to act in and one rigged for a single take. A typical production has a hero jacket for the other scenes, three rigged jackets and an untouched backup. A full set can reach seven, including a test jacket and a distressed aftermath jacket. My own optimised route uses four new jackets plus a used look-alike for the test. Extras with a few hits usually need two or three each. See <a href=\"bullet-costume.html#how-many\">How many costumes you need</a>."),
+   "At the bare minimum two: one to act in and one rigged for a single take. A typical production has a hero costume for the other scenes, three rigged duplicates and an untouched backup. A full set can reach seven, including a test piece and a distressed aftermath piece. My own optimised route uses four new garments plus a used look-alike for the test. Extras with a few hits usually need two or three each. See <a href=\"bullet-costume.html#how-many\">How many costumes you need</a>."),
   ("Which garments work best?",
    "Jackets, by a distance: they hide hits and cabling, go on and off quickly, and their stiffer fabric supports more hits without bulging. Waterproof shells keep the blood on the outside and can be wiped between takes with air hits. Padded and down jackets add comfort behind the hit. Thin, tight garments such as cycling jerseys are the hardest: the hit must be as flat as possible and the blood is used sparingly."),
   ("Can a costume be reused?",
-   "A pyro hit destroys that spot, so each take needs its own prepared garment. With air hits, a waterproof jacket can often be wiped clean and fired again, because the hole was cut in advance. Unused but prepared jackets keep their value as backups until the edit is locked."),
+   "A pyro hit destroys that spot, so each take needs its own prepared garment. With air hits, a waterproof jacket can often be wiped clean and fired again, because the hole was cut in advance. Unused but prepared garments keep their value as backups until the edit is locked."),
   ("Does fake blood stain?",
    "Yes: skin, base layers, sets and floors. Test every batch on a scrap of the real costume under the real light, cover what you can, and plan the clean-up. Shooting outdoors makes cleaning far easier. See <a href=\"blood.html\">Fake blood</a>."),
  ]),
@@ -1081,7 +1082,7 @@ abt = (hero("Hey, I'm Jon", "About", "I do engineering for special effects.", im
    + fig("scrubs-before.jpg", "Before: a clean set of scrubs, with six hits rigged underneath.", "tallimg")
    + fig("scrubs-after.jpg", "After: the pre-scored holes torn open, with blood still running down from each hit.", "tallimg") + '</div>'
    + '<p class="ctarow"><a class="btn" href="https://samuraijon.com/project#six-hits">Read the full story</a></p>'
-   + take('<p>This effect is where engineering and art meet. A few grams of hardware, a bit of chemistry, a sabotaged jacket and an actor who sells it. I find that endlessly fun.</p>', "Why I do this")
+   + take('<p>This effect is where engineering and art meet. A few grams of hardware, a bit of chemistry, a sabotaged costume and an actor who sells it. I find that endlessly fun.</p>', "Why I do this")
    + '<h2>How I work</h2><ol class="steps"><li><b>Talk.</b> What the scene needs.</li><li><b>Test.</b> A filmed test hit on a matching costume.</li>'
    '<li><b>Plan.</b> Hit map, costume list, risk assessment, permits.</li><li><b>Shoot.</b> The same safety order every take.</li><li><b>Wrap.</b> Everything counted and photographed.</li></ol>'
    '<p>I keep written procedures for building, testing, the shoot day and publishing, with checklists and logs.</p>'))
