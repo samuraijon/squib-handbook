@@ -7,7 +7,7 @@ import sys
 
 DIR = sys.argv[1] if len(sys.argv) > 1 else "site"
 BASE = "https://samuraijon.github.io/squib-handbook/"
-REQUIRED = ["index.html", "bullet.html", "portfolio.html", "about.html", "404.html",
+REQUIRED = ["index.html", "bullet.html", "handbook.html", "preface.html", "on-set.html", "portfolio.html", "about.html", "404.html",
             "robots.txt", "sitemap.xml", "style.css", "site.js"]
 FORBIDDEN = ["wiring", "circuit", "shunted", "two-hand", "arm, countdown",
              "0.5 to 2.5", "licensed crews", "clear words", "order of a take",
@@ -74,16 +74,23 @@ for fname in pages + (["404.html"] if os.path.exists(os.path.join(DIR, "404.html
             if not os.path.exists(os.path.join(DIR, src.group(1))):
                 err(f"{fname}: image missing: {src.group(1)}")
 
-bullet_path = os.path.join(DIR, "bullet.html")
-if os.path.exists(bullet_path):
-    b = open(bullet_path, encoding="utf-8").read().lower()
+# Held-back terms: no firing or wiring detail on any handbook chapter page.
+CHAPTER_PAGES = [p for p in pages if p.startswith(("bullet", "arrow", "blade", "on-set", "blood", "faq", "preface", "handbook"))]
+for fname in CHAPTER_PAGES:
+    b = open(os.path.join(DIR, fname), encoding="utf-8").read().lower()
     for term in FORBIDDEN:
         if term in b:
-            err(f"bullet.html: held-back term found: {term}")
+            err(f"{fname}: held-back term found: {term}")
+
+hist_path = os.path.join(DIR, "bullet-history.html")
+if not os.path.exists(hist_path):
+    err("missing bullet-history.html (patent list)")
+else:
+    b = open(hist_path, encoding="utf-8").read().lower()
     if b.count('class="pstat"') != 9:
-        err(f"bullet.html: expected 9 patent status rows, found {b.count('class=\"pstat\"')}")
+        err(f"bullet-history.html: expected 9 patent status rows, found {b.count('class=\"pstat\"')}")
     if '<p class="sources"><b>reviewed.</b>' not in b:
-        err("bullet.html: missing reviewed date")
+        err("bullet-history.html: missing reviewed date")
 
 if os.path.exists(os.path.join(DIR, "sitemap.xml")):
     sm = open(os.path.join(DIR, "sitemap.xml"), encoding="utf-8").read()
