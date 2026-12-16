@@ -500,8 +500,8 @@ chapter("bullet-history.html",
  'and <i>The Wild Bunch</i> (1969) pushed the scale further. From the 1970s to the 1990s squibs were everywhere in action cinema, from '
  '<i>The Terminator</i> and <i>Goodfellas</i> to <i>The Matrix</i>. Over the same years people patented improvements: pre-assembled hits that rig faster, '
  'safer initiators and, later, pneumatic designs. Classic squibs use lead-based initiators; lead-free versions now exist.</p>'
- + op('<p>The 90s are my era. Countless films where someone\'s clothes are torn to shreds and blood bursts out, all of it real. '
-      'Knowing what goes into it behind the scenes makes it even better.</p>', "Opinion: the 90s")
+ + op('<p>The films I grew up with, from the 80s, 90s and early 2000s, are where this started for me: costumes torn open from the inside, blood bursting out, all of it happening in front of the camera. '
+      'Knowing how much preparation sits behind those few seconds only adds to my respect for them.</p>', "Opinion: the 90s")
  + '<h2 id="digital-era">The digital era: 2000s to today</h2>'
  '<p>In the 2000s CGI blood arrived: flat 2D sprays composited over the shot. It was cheap on the day and needed no licence, '
  'but it rarely followed the body or the light. In the 2010s blood simulated in 3D, in tools such as Blender and Houdini, got much closer to the real thing, '
@@ -509,7 +509,7 @@ chapter("bullet-history.html",
  'a practical hit for the close-up, digital extras for the rest.</p>'
  '<p>Air-driven hits are not new either. Pneumatic blood hits have been shown online since around 2000, and a pneumatic blood-hit effect was filed as a patent in 2008. '
  'Most of what exists is still crude: bulky, slow to reset, and hard to hide under thin clothes.</p>'
- + op('<p>The 2000s CGI blood looks quite bad to me, and you can spot it straight away. 3D is better, but it struggles with fast movement and fabric. '
+ + op('<p>To my eye, much of the 2D blood of the 2000s looks flat and pasted on, and it is easy to spot. 3D simulation is far better, but it still struggles with fast movement and with fabric. '
       'What I want to do is bring today\'s technology to the practical side, so air and pyro hits get easier, safer and cheaper for the next decade or two.</p>'
       '<p>From what I hear, practical hits are becoming a selling point again, especially in indie films. Audiences can tell, and "we did it for real" is a story in itself.</p>',
       "Opinion: where it goes next")
@@ -537,7 +537,7 @@ chapter("bullet-device.html",
  '<p><i>Bullet hit</i> is the earlier name for the effect, and it is still used. <i>Blood squib</i> has become more common. Strictly speaking, '
  'the squib is only the small electrically fired charge; on set, people use the word for the whole assembly. In this handbook, the hit is the assembly '
  'and the squib is the charge.</p>'
- + op('<p>Seeing a costume torn open from the inside, with blood bursting out, is still amazing to me. It takes a long time to prepare, and often you only get one take. '
+ + op('<p>A costume torn open from the inside still fascinates me. It is close to performance art within the performance: weeks of preparation for a moment that lasts a second or two, and often only one take to get it. '
       'So my advice to any production: budget for at least one more take than you plan. More on that in <a href="bullet-costume.html#how-many">Costume prep and rigging</a>.</p>',
       "Opinion: budget an extra take")
  + '<h2 id="parts">The parts</h2>'
@@ -552,6 +552,7 @@ chapter("bullet-device.html",
  '<table><tr><th>Typical numbers</th><th></th></tr>'
  '<tr><td>Blood per hit</td><td>10 to 30 ml is common; around 40 ml for a big hit with a long run</td></tr>'
  '<tr><td>Weight of a finished hit</td><td>About 50 to 100 g, so twenty hits add 1.5 to 2 kg to a jacket</td></tr>'
+ '<tr><td>Thickness</td><td>Traditionally 2 to 3 cm with padding; the aim is always less</td></tr>'
  '<tr><td>Prep time</td><td>10 to 20 minutes per hit, plus the costume</td></tr>'
  '<tr><td>Cost of a squib</td><td>About €20 to €60 each; a finished hit around €150 in materials</td></tr></table>'
  '<h2 id="thin">The challenge: thin and flat</h2>'
@@ -644,6 +645,7 @@ chapter("bullet-costume.html",
  'Wardrobe and the effects team then source duplicates of that exact garment. Each duplicate is labelled inside, usually on the back label, with the character, '
  'its role (hero, stunt, test, backup) and its number, and that label is linked to the shot list, the costume inventory and the call sheet, '
  'so everyone knows which jacket goes into which shot.</p>'
+ '<p>I keep the same register in a spreadsheet: every duplicate, its label, its state (new, prepared, rigged, fired) and which take it was used for. Details matter on screen too: a female character in the same jacket gets the women\'s model, which fits differently and closes the storm flap on the other side.</p>'
  + op('<p>As an actor I want a say in the costume. It is my canvas and I am the one painting it, so I want to feel good in it and want it to look right. '
       'If a jacket fits the scene, I will always suggest a jacket.</p>', "Opinion: the actor and the costume")
  + '<h2 id="jackets">Why jackets work</h2>'
@@ -652,10 +654,11 @@ chapter("bullet-costume.html",
  '<p>Colour matters. Dark jackets need good lighting for the blood to read; in sunlight black works fine. White is literally a canvas that ends up stained with blood. '
  'A waterproof shell keeps the blood on the outside, so with an air hit you can wipe it clean and go again. Thin, tight garments such as cycling jerseys need the flattest possible hit and '
  'little blood: the fabric soaks it up, so the aim is a burst and a mist rather than a run.</p>'
- + op('<p>I love wearing jackets and I love blowing them up. Down jackets and parkas feel great, give the hole depth and volume, and pad the hit. '
+ '<p>Some designs help. A jacket with a separate shell and inner layer, such as a three-in-one, lets you rig the outer shell while the inner jacket adds padding. A waterproofing spray on the shell makes the blood soak in more slowly and flow down further. In films, white often signals that a character is about to be shot, and it shows the blood best.</p>'
+ + op('<p>Jackets are my first choice, as a technician and as an actor. Parkas and padded jackets are comfortable to wear for hours, give the hole depth and volume, and add padding behind the hit. '
       'An expensive jacket adds shock value too: people always ask why on earth you would blow up a North Face jacket. That reaction is part of it. '
       'I use the brand because I wear it and know the products, not because I am sponsored, and it suits a certain kind of character.</p>'
-      '<p>Cycling jerseys are my niche: tight and thin, which makes them the hardest garment to hide a hit under. I enjoy that challenge.</p>',
+      '<p>Cycling jerseys are my niche. Ex-pro team kits can be bought in identical batches of two dozen for around a fifth of the new price, and they look authentic on screen. They are also tight and thin, which makes them the hardest garment to hide a hit under; I enjoy that challenge.</p>',
       "Opinion: jackets, down and jerseys")
  + '<h2 id="how-many">How many costumes you need</h2>'
  + fig("G02_four_jackets.png", "One jacket on screen is several jackets: clean, rigged, aftermath, spare.")
@@ -667,6 +670,7 @@ chapter("bullet-costume.html",
  'so an extra jacket is cheap insurance. Productions blow up cars without anyone complaining; a jacket is no different. '
  'With many people being shot, keep a third jacket per person cut and prepared but empty, and a pool of ready-made hits on set: '
  'only the people who need a third take get one, and a third take often needs only some of the hits, since footage from the first two can be reused.</p>'
+ '<p>Budget is a trade-off between hits, takes and people: one character shot twenty times over three takes, or sixty characters shot once each. Decide which gives the scene the most impact before you buy anything. Extras with two to five hits usually need two or three garments each: one to act in and one or two rigged. And since the wardrobe is a small part of the cost, it is worth choosing a garment the actor enjoys wearing and that looks good on camera.</p>'
  + op('<p>My optimised route gets eight jackets down to four. The hero jacket is also perforated on the inside, but without hits, so it can become the third take. '
       'With pyro the perforations are almost invisible, so you can act in it. Two more are fully rigged for the first two takes, and one stays new in its bag as the backup. '
       'For the test, buy a used look-alike second-hand: same or similar fabric is enough to check the look.</p>'
@@ -680,10 +684,12 @@ chapter("bullet-costume.html",
  '<div class="g3">' + fig("G14a_hit_map_4.png", "Four hits.") + fig("G14b_hit_map_8_jersey.png", "Eight on a jersey.") + fig("G14c_hit_map_20.png", "Twenty.") + '</div>'
  '<p>The more hits, the more technical it gets: more to hide, more to connect, more weight. Twenty hits add 1.5 to 2 kg, and the jacket moves less naturally. '
  'For a complicated sequence, build a test jacket, have the actor wear it, and fire it on the actor or on a dummy to check the sequence and the timing before the real jackets are built.</p>'
+ '<p>Back hits are usually fewer, around five is enough for a back-angle cut, and fire together with matching front hits. Sleeves suit light wounds or when you run out of space. The abdomen works but leaves less room for the blood to run.</p>'
  + op('<p>One on each side of the chest first, then build out from there.</p>')
  + '<h2 id="tear">Preparing the tear</h2>'
  '<p>Even with pyro, the fabric is weakened where each hit lands: perforated from the inside, not cut open, so the outside still looks untouched and the hole tears into a ragged shape '
  'instead of a neat plus sign.</p>'
+ '<p>Test the tear first on a hidden area of the same garment, behind the collar, inside the storm flap or at the back of the hood, before committing to the visible spots. Thin fabrics such as jerseys often need little or no weakening; thick shells and down jackets always do.</p>'
  + fig("G04_cross_vs_burst.png", "A plain cut opens in a plus sign; a perforated burst tears into a ragged hole.")
  + '<p>Air is the hard case. A pneumatic hit does not have the energy to tear fabric, so the hole is usually cut through completely, and a cut is hard to hide before the shot, '
  'especially with frayed edges. The slits can be held closed from behind with something weak, such as red tissue paper, which gives way on cue. '
@@ -695,8 +701,10 @@ chapter("bullet-costume.html",
  '<ul class="t"><li><b>Glue the entire front of the pack</b> to the fabric. Otherwise the blood can run down the inside of the costume instead of coming out, and nobody sees it. '
  'It has happened to me; it happens a lot.</li>'
  '<li><b>Use fabric tape, not duct tape.</b> Flexible cloth tape, like sports or medical tape, bends with the fabric. Duct tape is stiff, and its outline can show through the costume.</li></ul>'
- '<p>Without a padded jacket, a foam pad behind each hit adds comfort. Then the cabling is routed and tidied, and the jacket is tried on: stand, walk, check the fit, and see whether anything shows.</p>'
- '<h2 id="fit">Fit, trousers and shoes</h2>'
+ '<p>Without a padded jacket, a foam pad behind each hit adds comfort. The front of the pack is coloured red so the open hole reads as a wound. Packs are made only days to a few weeks before the shoot: the plastic is slightly permeable, so they slowly lose water and can stain. Then the cabling is routed and tidied, and the jacket is tried on: stand, walk, check the fit, and see whether anything shows.</p>'
+ '<p>Rigged jackets are stored and transported hanging upright, so the packs keep their shape.</p>'
+ + op('<p>A prepared jacket is a strange object. To the character it is an ordinary jacket that fits the scene perfectly; to the crew it is already damaged, cut open inside and weakened where every hit will land. It is a canvas waiting to be painted.</p>', "Opinion: the prepared jacket")
+ + '<h2 id="fit">Fit, trousers and shoes</h2>'
  '<p>Hits add volume. With one or two hits, use the actor\'s normal size. With ten or twenty, a size up can hang better, but it means rigged jackets that cannot double as the backup, '
  'and longer sleeves can look odd. Tight garments such as jerseys must be the right size, or the wrinkles give it away.</p>'
  '<p>Think about the rest of the outfit too. Blood ends up on trousers and shoes. Have a spare set of trousers, or treat them with a waterproofing spray so the blood runs off between takes.</p>'
@@ -799,6 +807,7 @@ chapter("on-set.html",
  + tl_html
  + '<p>The client, the production, should be on top of the paperwork: insurance, clearance to film, permits. Shooting on private property makes all of this much simpler. '
  'Hits can be shot at any point in the schedule: first, last or in the middle.</p>'
+ '<p>On a production I worked on, with ten hits per jacket and three takes, the rhythm was: a test about two months before (charge size, blood volume and mix, firing sequence, equipment, risk assessment updated); a short rehearsal about a month before, mainly so the camera team could refine angles and timing; and the hits built and the jackets prepared a few weeks before. On the day we shot the scenes without hits in the morning, broke for lunch, then blocked the stunt and ran the safety checks again.</p>'
  '<h2 id="risk">The risk assessment</h2>'
  '<p>Every job starts with one, at the proposal stage. It is where you think through what could go wrong, reduce each risk, and check that what is left is acceptable. What gets considered:</p>'
  '<ul class="t two"><li>The smallest charge that does the job</li><li>Distance from the face, eyes and ears</li><li>Ear protection and padding</li><li>Hits fixed firmly in the costume</li>'
@@ -809,17 +818,18 @@ chapter("on-set.html",
  '<p>I keep templates for the risk assessment, checklists and forms. If you are a filmmaker or technician and want to see them, <a href="get-it-done.html#ask">ask</a>.</p>'
  '<h2 id="day">On the day</h2>'
  '<p>Everyone is briefed, and if the take is at 10:00, it is at 10:00. The actor rehearses in the clean costume, then does the blocking, ideally in the rigged jacket, so they know how it feels and how the hits sit; '
- 'the hits are checked before and after. The blocking fixes where to stand, how much to lean back and jerk, and two rules: do not look down until every hit has gone, '
+ 'the hits are checked before and after. Until then, the actor stays out of the live jacket as long as possible; once in it, with the system off, they sit on a stool rather than lean back, and can cover it with another jacket against coffee and rain. The blocking fixes where to stand, how much to lean back and jerk, and two rules: do not look down until every hit has gone, '
  'and do not cover the hits with your arms, because that is the shot you are paying for.</p>'
  '<p>Then cameras and angles are checked, makeup is finished, the paperwork is done, the system is switched on and checked, and when everyone is ready it is armed. '
  'Depending on the production, a crew member fires on a cue (a line, a mark), the hits are programmed, or the actor fires them. With several people being shot, the hits can be synchronised. '
  'Months of planning come down to a few seconds.</p>'
+ '<p>A first take done exactly to plan can look a little choreographed. That is the take you must have. For the second, the brief can be much looser: have fun and sell it.</p>'
  + op('<p>You change from the clean hero jacket into the rigged one. You can feel the blood packs pressing against your chest. People stand a bit further away, '
       'and the set gets tense, because there are only so many takes. You might wait an hour or two in it while others get ready. Some people even keep it on over lunch; '
       'not recommended. Don\'t lean on anything if there are hits on your back.</p>'
       '<p>Get your facial expression ready before "action", not after: the hits may come twenty or thirty seconds into the shot, and you need to be acting the whole time, '
       'in a jacket that might be two kilos heavier. When it goes, it feels like someone clapping your chest. Not uncomfortable, but very visceral. '
-      'You react, you go down, and only then do you sneak a look: the jacket ripped open as planned and the blood pouring out. That is when you know it is a great take.</p>'
+      'You react, you go down, and only then do you sneak a look: the jacket ripped open as planned and the blood pouring out. That is when you know the take has worked.</p>'
       '<p>Before the shot, I like to ask people whether they can spot the hits. If they can\'t, the costume is well made.</p>',
       "Opinion: what it feels like to wear it")
  + '<h2 id="cut">After “cut”</h2>'
@@ -827,7 +837,7 @@ chapter("on-set.html",
  'some hits for one shot, the rest for the next set-up. Then continuity photos: full body and close-ups, for matching takes and later scenes. Review the footage from every camera.</p>'
  '<p>If there is a second take, the jacket comes off and goes flat, or is hung, so the blood stops running; the next jacket goes on, is connected and checked, and the floor is cleaned. '
  'A reset should take five to ten minutes. Outdoors, the clean-up is minimal.</p>'
- + op('<p>If that was the last shot of the scene, I wear the bloodied jacket on set for as long as I can. It looks amazing, and it makes for great group photos with the other stunt performers.</p>',
+ + op('<p>If that was the last shot of the scene, I keep the bloodied jacket on for as long as the schedule allows. The crew always wants to see it up close, and it makes for good group photos with the other performers who were hit.</p>',
       "Opinion: wear it proudly")
  + '<h2 id="misfire">If a hit does not fire</h2>'
  '<p>The actor stays still. The system is made safe first, then the crew follows the set procedure: often it is a connection or a weak signal, and the hit can be tried again; '
@@ -883,29 +893,86 @@ chapter("blood.html",
  "Fake blood for squibs and stabbings: recipes, thin and thick blood, packs, and how it reads on camera.")
 
 # ================================================================ SHARED: QUESTIONS
-qa = [("Does it hurt?", "No, it shouldn't. It feels like someone clapping your chest, and that's it. Stories about squibs hurting come from the old days. Built properly, by someone who knows what they're doing, it doesn't hurt; if someone builds squibs that hurt, they shouldn't be hired. That's why you want someone with the know-how and experience."),
-      ("Is it dangerous?", "Done properly, with the smallest charge, a plate, padding and a set that follows the same procedure every take, the risk is very low. Done badly it isn't. See <a href=\"on-set.html\">On set and safety</a>."),
-      ("Can I do pyro squibs myself?", "Not legally without the right certification in most countries. Air hits and digital blood need no pyrotechnic licence: see <a href=\"bullet-device.html#air\">the pneumatic hit</a> and <a href=\"bullet-digital.html\">digital hits</a>. Interested in getting certified? See <a href=\"on-set.html#licence\">licences</a>."),
-      ("Can I use firecrackers?", "Not as a shortcut, no. Anything with a charge on a person is work for a trained and certified technician, and productions use real film squibs. If you have no certification, go air or digital."),
-      ("How long does it take to rig?", "Roughly 10 to 20 minutes per hit, plus costume prep and testing. A ten-hit jacket is a good part of a day."),
-      ("Can a costume be reused?", "A pyro hit destroys that spot. With air, a waterproof jacket can be wiped and reused. Most productions buy duplicates: see <a href=\"bullet-costume.html#how-many\">how many you need</a>."),
-      ("Does fake blood stain?", "Yes: skin, base layers, sets and floors. Cover what you can and test on the real fabric. See <a href=\"blood.html\">Fake blood</a>."),
-      ("Why do movie hits look so big?", "Because real ones are hard to read on screen. Films make the hit bigger and bloodier so the audience gets it instantly. See <a href=\"bullet-device.html\">The device</a>."),
-      ("Does the actor know when it goes?", "Yes. The cue is agreed and rehearsed in the blocking. Surprising an actor is never part of it."),
-      ("What does a squib cost?", "Film squibs cost roughly €20 to €60 each, before costumes, crew and time. With paperwork and insurance, a few shots easily cost a production thousands."),
-      ("How many costumes do I need?", "For a main character, four new jackets plus a used one for testing is a smart set; seven is a full set. See <a href=\"bullet-costume.html#how-many\">Costume prep and rigging</a>."),
-      ("Why not just use CGI?", "Sometimes you should. <b>My opinion:</b> practical on the close-ups, digital on the rest is usually the sweet spot."),
-      ("Do you sell anything?", "Not yet. I'm collecting interest for three kits. <a href=\"kit.html\">See the kits</a>."),
-      ("Are you taking jobs?", "Not right now. See <a href=\"get-it-done.html\">Get it done</a> for other options.")]
+QA = [
+ ("The effect", "effect", [
+  ("What is a blood squib, exactly?",
+   "Strictly, the squib is only the small electrically fired charge. On set the word is used for the whole assembly: padding, a metal plate, the charge, a sealed pack of fake blood, and a costume weakened from the inside where the hit lands. When the charge fires, the plate sends the energy outwards, the pack bursts, the fabric tears open and the blood sprays and then runs. The older name for the effect is a bullet hit. See <a href=\"bullet-device.html\">The device</a>."),
+  ("Why do movie hits look so much bigger than real gunshot wounds?",
+   "Because a real hit is hard to read on screen. A bullet usually makes a small hole and, at first, little visible blood. A film hit is deliberately larger than life: the fabric bursts, the blood catches the light, and a stream runs down, so the audience understands in a fraction of a second that the character has been shot. It is not meant to be realistic; it is meant to be convincing and to carry the story."),
+  ("What is the difference between pyro, air and digital hits?",
+   "A pyro hit uses a small charge, which tears its own hole in the costume and gives the actor a physical jolt. An air hit uses a short pulse of compressed air; it needs no explosive and no pyrotechnic licence, but it cannot tear fabric, so the hole has to be cut in advance and disguised. A digital hit adds the blood, and sometimes the hole, in post. Many productions combine them: a practical hit for the close-up and digital help for the rest. See <a href=\"bullet-device.html#air\">the pneumatic hit</a> and <a href=\"bullet-digital.html\">Digital hits</a>."),
+  ("Why not simply use CGI?",
+   "Sometimes you should. If digital blood gets you most of the effect for a fraction of the cost, it is a fair choice, especially for background hits, difficult locations or when there is no budget for duplicate costumes. What it struggles with is the physics: fabric tearing, blood ricocheting off it, mist catching a backlight, the actor genuinely reacting. In my opinion, practical on the close-ups and digital on the rest is usually the best balance."),
+ ]),
+ ("Safety and comfort", "safety", [
+  ("Does it hurt?",
+   "It should not. With the right charge, a plate and enough padding, it feels like someone clapping you firmly on the chest: you feel it, but it is not painful. Stories of squibs hurting mostly come from older practice or from hits built without enough protection. A technician who builds hits that hurt should not be hired in the first place, which is why experience matters."),
+  ("Is it dangerous?",
+   "Done properly, the risk is low and well understood: the smallest charge that does the job, a plate and padding, hits kept away from the face, ear protection, a risk assessment and the same procedure every take. Done badly, it can injure someone. The less obvious hazards matter too: a floor covered in a few hundred millilitres of blood is slippery, and lead-based initiators need careful handling and disposal. See <a href=\"on-set.html\">On set and safety</a>."),
+  ("What happens if a hit does not fire?",
+   "The actor stays still and waits. The system is made safe before anyone approaches. Often the cause is a connection or a weak signal and the hit can be tried again once it has been checked; if it still does not fire, the hardware is inspected and the hit is removed. Nobody approaches until the technician says so. Every plan includes this contingency in advance."),
+ ]),
+ ("For actors", "actors", [
+  ("Does the actor know when it goes?",
+   "Yes, always. The cue is agreed and rehearsed in the blocking: a line, a mark, a count, or the actor fires it themselves. Surprising an actor is never part of it. What the actor should prepare is the performance: the facial expression ready before \"action\", and the reaction already rehearsed, because the hits may come twenty or thirty seconds into the shot."),
+  ("What does it feel like to wear a rigged jacket?",
+   "Heavier and stiffer than the normal one: twenty hits can add 1.5 to 2 kg, and you can feel the packs pressing against your chest. You may wear it for an hour or two while others get ready, so you avoid leaning on anything if there are hits on your back. Many actors find the physical weight helps them connect with the moment. I describe it in detail in <a href=\"on-set.html#day\">On the day</a>."),
+  ("I have never worn a squib. How do I prepare?",
+   "Ask for a walk-through before the shoot day: how the hits are built, how they feel, the order they fire in, and what you should and should not do. With the right insurance in place, a short session to feel a single hit takes away most of the nerves. During the take, two rules: do not look down until every hit has gone, and do not cover the hits with your arms. You can always say stop."),
+ ]),
+ ("Planning and cost", "cost", [
+  ("How far ahead should I plan?",
+   "For a production of any size, start talking to an effects technician six to twelve months out. Work backwards from the result you want, then fit it to budget and schedule. Paperwork, insurance and location clearance follow; the wardrobe is bought one to two months out, the test jacket is fired and approved, and the rigged jackets are built a week or two before the shoot. See <a href=\"on-set.html#plan\">From a year out to the day</a>."),
+  ("What does it cost?",
+   "Film squibs cost roughly €20 to €60 each, and a finished hit around €150 in materials. The materials are the smaller part: labour, testing, duplicate costumes, paperwork, insurance and a certified technician make up the rest. A scene with a few shots typically costs a production from the low to the high thousands of euros. That cost is the main reason many productions turn to air or digital."),
+  ("How many takes should I plan for?",
+   "Plan for one take, shoot two, and treat the rest as insurance. The first take is the shot you must have; the second gives the actor and camera more freedom. The value of each further take drops quickly. My advice is to budget for at least one more take than you plan, because every take needs a freshly rigged costume."),
+  ("How long does it take to rig?",
+   "Roughly 10 to 20 minutes per hit, plus opening the costume, preparing the fabric and testing. A ten-hit jacket is a good part of a day's work. The reset between takes, swapping into the next rigged jacket and cleaning up, should take five to ten minutes."),
+ ]),
+ ("Costumes and blood", "costumes", [
+  ("How many costumes do I need?",
+   "At the bare minimum two: one to act in and one rigged for a single take. A typical production has a hero jacket for the other scenes, three rigged jackets and an untouched backup. A full set can reach seven, including a test jacket and a distressed aftermath jacket. My own optimised route uses four new jackets plus a used look-alike for the test. Extras with a few hits usually need two or three each. See <a href=\"bullet-costume.html#how-many\">How many costumes you need</a>."),
+  ("Which garments work best?",
+   "Jackets, by a distance: they hide hits and cabling, go on and off quickly, and their stiffer fabric supports more hits without bulging. Waterproof shells keep the blood on the outside and can be wiped between takes with air hits. Padded and down jackets add comfort behind the hit. Thin, tight garments such as cycling jerseys are the hardest: the hit must be as flat as possible and the blood is used sparingly."),
+  ("Can a costume be reused?",
+   "A pyro hit destroys that spot, so each take needs its own prepared garment. With air hits, a waterproof jacket can often be wiped clean and fired again, because the hole was cut in advance. Unused but prepared jackets keep their value as backups until the edit is locked."),
+  ("Does fake blood stain?",
+   "Yes: skin, base layers, sets and floors. Test every batch on a scrap of the real costume under the real light, cover what you can, and plan the clean-up. Shooting outdoors makes cleaning far easier. See <a href=\"blood.html\">Fake blood</a>."),
+ ]),
+ ("Doing it yourself and certification", "diy", [
+  ("Can I do pyro squibs myself?",
+   "Not legally without the right certification in most countries, and not safely without training. Air hits and digital blood need no pyrotechnic licence, so they are the routes open to anyone. If you want to do pyro properly, the handbook explains the route: find out what your country requires and get certified. See <a href=\"on-set.html#licence\">Licences and certification</a>."),
+  ("Can I use firecrackers?",
+   "No. There are plenty of videos of people using firecrackers off-label, but that is makeshift and cannot be recommended. A film production or any client will never allow it, and insurers require real film squibs, which are more reliable and more consistent."),
+  ("How do I get certified?",
+   "It depends on the country. In the EU, pyrotechnic articles for stage and film are classed T1 or T2, and film squibs are typically T2, so you need the matching certification to buy and use them. Getting certified can mean a course, an exam, supervised experience logged in a logbook, or a mix. Suppliers ask for your licence and insurance before they sell, and productions ask before you work."),
+ ]),
+ ("Arrows and blades", "arrows", [
+  ("How are arrow hits done safely?",
+   "The arrow is a prop with a blunt or soft tip and a shaft that bends, breaks or slides. It is usually fixed to a base plate hidden under the costume, or guided by a wire to its mark, and every move near a person is planned with a stunt coordinator. See <a href=\"arrow-device.html\">The device</a>."),
+  ("Where does the blood come from in a stab?",
+   "Usually from its own effect: a small hit in the costume where the blade lands, timed with the move, or blood added in post. The blade itself is a prop that retracts, breaks away or is soft."),
+ ]),
+ ("About this site", "site", [
+  ("Do you sell anything?",
+   "Not yet. I am collecting interest for three kits: a pneumatic squib kit, a retractable blade kit and an arrow base plate kit. <a href=\"kit.html\">See the kits</a> and register if you would use one."),
+  ("Are you taking jobs?",
+   "Not at the moment, but I am happy to point you in the right direction and can recommend people I know or have worked with. See <a href=\"get-it-done.html\">Get it done</a>."),
+ ]),
+]
+faq_html = ''.join(f'<h2 id="{tid}">{t}</h2><div class="faq">' + ''.join(f'<details><summary>{q}</summary><p>{a}</p></details>' for q, a in items) + '</div>' for t, tid, items in QA)
 chapter("faq.html",
- ["It doesn't hurt when built properly.", "Pyro needs certification; air and digital don't.",
-  "Plan several costumes per character.", "Nothing is for sale yet."],
- '<p>Short answers to the questions I get most. Each links to the chapter with the long answer.</p>',
- '<div class="faq">' + ''.join(f'<details><summary>{q}</summary><p>{a}</p></details>' for q, a in qa) + '</div>'
- '<h2 id="ask-more">What should I cover next?</h2><p>Anything you want me to go deeper on? Tell me and I\'ll add it.</p>'
+ ["Built properly, a hit does not hurt: it feels like a firm clap on the chest.",
+  "Pyro needs training and certification; air and digital do not.",
+  "Plan for one take, shoot two, keep the rest as insurance.",
+  "Answers are grouped by topic, each linking to the chapter with the detail."],
+ '<p>The questions I am asked most, grouped by topic. The answers are fuller than a one-liner, and each points to the chapter where the subject is covered in depth.</p>',
+ faq_html
+ + '<h2 id="ask-more">What should I cover next?</h2><p>Is there something you would like me to go deeper on? Tell me and I will add it.</p>'
  '<form class="interest" data-subject="Feedback for the site"><label>What would you like to know more about?<textarea name="topic"></textarea></label><label>Email (optional)<input name="email" type="email"></label><button class="btn">Send</button>'
  '<p class="small mut">Preview: this shows a ready-made email. Nothing is stored.</p><div class="sent"><p>Copy this into an email:</p><pre></pre></div></form>',
- [], "Questions about movie bullet hits, arrow hits and stabbings.")
+ [], "Questions about movie bullet hits, arrow hits and stabbings, grouped by topic.")
 
 # ================================================================ PORTFOLIO
 vids = [("V01", "Blood squibs 101", "Overview", "thumb-how-made.jpg"), ("V17", "Test day 1: a four-hit jacket", "Mannequin first, then me", "four-hits-after.jpg"),
