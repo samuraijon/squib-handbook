@@ -258,13 +258,12 @@ CHAPTERS = [
  ("bullet-digital.html", "bul", "HB-B3", "3", "Digital hits", "Blood added after the shoot: 2D, 3D, AI and hybrids.", "screen"),
  ("bullet-costume.html", "bul", "HB-B4", "4", "Costume prep and rigging", "Choosing the garment, how many to buy, and preparing each one.", "jacket"),
  ("arrow-history.html", "arr", "HB-A1", "1", "Background and history", "How films have staged arrows and blades.", "clock"),
- ("arrow-device.html", "arr", "HB-A2", "2", "The arrow hit device", "A prop arrow that lands, stays and reads on camera.", "arrow"),
- ("blade-device.html", "arr", "HB-A3", "3", "The knife and sword device", "Retractable, breakaway and soft blades.", "knife"),
- ("arrow-digital.html", "arr", "HB-A4", "4", "Digital arrows and blades", "When the arrow or the wound is added in post.", "screen"),
- ("arrow-costume.html", "arr", "HB-A5", "5", "Costume prep and rigging", "Preparing a costume for an arrow or a blade.", "jacket"),
- ("on-set.html", "sh", "HB-S1", "S1", "On set and safety", "From a year out to the seconds after “cut”.", "clap"),
- ("blood.html", "sh", "HB-S2", "S2", "Fake blood", "What it is made of, and how it gets out of the costume.", "drop"),
- ("faq.html", "sh", "HB-S3", "S3", "Questions", "Short answers, with links to the long ones.", "q"),
+ ("arrow-device.html", "arr", "HB-A2", "2", "The device", "The arrow hit first, then the knife and sword.", "arrow"),
+ ("arrow-digital.html", "arr", "HB-A3", "3", "Digital arrows and blades", "When the arrow or the wound is added in post.", "screen"),
+ ("arrow-costume.html", "arr", "HB-A4", "4", "Costume prep and rigging", "Preparing a costume for an arrow or a blade.", "jacket"),
+ ("on-set.html", "sh", "HB-S1", "1", "On set and safety", "From a year out to the seconds after “cut”.", "clap"),
+ ("blood.html", "sh", "HB-S2", "2", "Fake blood", "What it is made of, and how it gets out of the costume.", "drop"),
+ ("faq.html", "sh", "HB-S3", "3", "Questions", "Short answers, with links to the long ones.", "q"),
 ]
 CH = {c[0]: c for c in CHAPTERS}
 GR = {g[0]: g for g in GROUPS}
@@ -729,37 +728,32 @@ chapter("arrow-history.html",
 chapter("arrow-device.html",
  ["The arrow is a prop: blunt or soft tip, a shaft that bends, breaks or slides.",
   "It is fixed to a plate on the costume, or guided by a wire, so it stands in the shot.",
-  "The costume may have a prepared hole where the arrow lands."],
- '<p>An arrow seems to pass into a body: the shaft stands proud and the fabric opens. The camera sees one side and a few seconds, so the effect only has to read from that angle.</p>',
- '<h2 id="prop">The arrow</h2>'
+  "Knives retract, break away or are soft; swords are short or blunted, with the contact off camera.",
+  "Blood for a stab is its own effect, often a small hit in the costume, or added in post."],
+ '<p>An arrow seems to pass into a body, or a blade seems to go in. The camera sees one side and a few seconds, so the effect only has to read from that angle. This chapter covers the arrow hit first, then the knife and sword.</p>',
+ '<h2 id="arrow">Arrow hits</h2>'
+ '<h3 id="prop">The arrow</h3>'
  '<p>The arrow is a prop, not a weapon. The tip is blunt or soft, and the shaft is often built to bend, break or slide back, so it cannot push into the actor. '
  'Fletching and paint make it read on camera.</p>'
- '<h2 id="hit">The hit</h2>'
+ '<h3 id="hit">The hit</h3>'
  '<p>The arrow is fixed so it stands in the shot, usually on a base plate hidden under the costume. A wire or other controlled rigging can guide an arrow in flight to its mark. '
  'Some costumes have a hole prepared where the arrow lands; others have none, and the arrow is hidden or added in post. '
  'Setups vary from one production to the next, and a stunt coordinator fixes the move.</p>'
  + fig("ph-arrows.jpg", "Placeholder image: arrows in a target. Photo: Jack Soley, CC BY-SA 4.0.", "wideimg")
  + '<a class="buyone" href="arrow-base-plate-kit.html"><span class="badge warm">Collecting interest</span><b>Arrow Base Plate Kit</b><span>A base plate for prop arrows, if enough people want one.</span></a>'
- + safetynote("Prop arrows are for camera. Any arrow in flight near a person is planned by a stunt coordinator, following the rules where you film."),
- [], "How an arrow hit works on film: the prop arrow, the base plate and the prepared costume.")
-
-chapter("blade-device.html",
- ["Retractable blades slide into the handle as the actor presses.",
-  "Breakaway blades give way on contact; soft blades are used where contact is unavoidable.",
-  "Swords are short or blunted, with the contact kept off camera."],
- '<p>A blade goes in and the body reacts. The camera sees a short moment from one side, which is what makes the trick possible.</p>',
- '<h2 id="knife">Knives</h2>'
+ '<h2 id="blades">Knives and swords</h2>'
+ '<h3 id="knife">Knives</h3>'
  '<p>Retractable knives are common: the blade slides back into the handle as the actor presses, and a spring or a hand brings it out again. '
  'Breakaway blades are made in pieces that give way on contact. Soft blades, in rubber or foam, are used where contact is unavoidable.</p>'
- '<h2 id="sword">Swords</h2>'
+ '<h3 id="sword">Swords</h3>'
  '<p>Swords are handled the same way: short or blunted, with the contact kept off camera and the move fixed by a stunt coordinator. '
  'A run-through needs two shots: the blade going in, and the blade coming out of the back.</p>'
- '<h2 id="blood">The blood</h2>'
+ '<h3 id="blood">The blood</h3>'
  '<p>Blood for a stab is set up as its own effect, often a small hit in the costume where the blade lands, or added in post. '
  'The chapter <a href="blood.html">Fake blood</a> covers what it is made of.</p>'
  + '<a class="buyone" href="retractable-blade-effects-kit.html"><span class="badge warm">Collecting interest</span><b>Retractable Blade Effects Kit</b><span>A retractable knife with a base hit, if enough people want one.</span></a>'
- + safetynote("Blade props are for camera. The move is rehearsed and fixed by a stunt coordinator."),
- [], "How knife and sword stabs are staged: retractable, breakaway and soft blades.")
+ + safetynote("Arrows and blades are props for camera. Any arrow in flight near a person, and every blade move, is planned and rehearsed with a stunt coordinator, following the rules where you film."),
+ [], "How arrow hits and knife or sword stabs work on film: prop arrows, base plates, retractable and breakaway blades.")
 
 chapter("arrow-digital.html",
  ["The arrow can be added in post and tracked to the costume.",
