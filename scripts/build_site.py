@@ -925,19 +925,6 @@ pf = (hero("Portfolio", "Photos and videos", "Everything shot so far, and what's
 page("portfolio.html", "Portfolio", pf, "Photos and videos of practical bullet hits.")
 
 # ================================================================ GET IT DONE
-gd = (hero("Get it done", "Blood hits in your film", "A few options, depending on your shoot and budget.", img="hit-river.jpg", accent="#FF8A3D", pos="30% 40%")
- + sec('<div class="three">'
-   f'<div class="way" style="--a:#418FDE"><span class="q">{icon("pin")}</span><h3>Someone near you</h3><p>For pyro you need a licensed technician where you shoot. Ask your national film commission or a local special effects company, and check their licence and insurance. I can also recommend people I know or have worked with: <a href="#ask">ask me</a>.</p></div>'
-   f'<div class="way" style="--a:#2bc0ad"><span class="q">{icon("wrench")}</span><h3>Air or digital</h3><p>These routes need no pyrotechnic licence.</p><ul class="t"><li><a href="bullet-device.html#air">How air hits work</a></li><li><a href="pneumatic-squib-kit.html">The Pneumatic Squib Kit</a> (register interest)</li><li><a href="bullet-digital.html">Add blood in post</a></li></ul></div>'
-   f'<div class="way" style="--a:#ff6fae"><span class="q">{icon("chat")}</span><h3>Ask a question</h3><p>Stuck on a scene or not sure which route fits? Send me a question. I\'m not taking jobs at the moment, but I\'m happy to point you in the right direction.</p><a class="btn sm" href="#ask">Ask</a></div></div>')
- + sec('<div class="kitband"><div><span class="badge warm">Coming soon</span><h2>Pneumatic Squib Kit</h2>'
-   '<p>I\'m seeing if there\'s enough interest in an off-the-shelf, ready-to-use kit. If you\'d use one, let me know.</p>'
-   '<a class="btn" href="pneumatic-squib-kit.html">See the kit and register interest</a></div>' + KIT_SVG + '</div>', "tint")
- + sec('<div class="split"><div><h2 id="ask">Ask a question</h2><p>What\'s the scene, what are they wearing, and what have you tried? I\'ll answer when I can.</p></div>'
-   '<form class="interest" data-subject="Question"><label>Name<input name="name" required></label><label>Email<input name="email" type="email" required></label>'
-   '<label>Your question<textarea name="question"></textarea></label><button class="btn">Send</button>'
-   '<p class="small mut">Preview: this shows a ready-made email. Nothing is stored.</p><div class="sent"><p>Copy this into an email:</p><pre></pre></div></form></div>'))
-page("get-it-done.html", "Get it done", gd, "Options for getting blood hits in your film.")
 
 KITDATA = [
  ("pneumatic-squib-kit.html", "Pneumatic Squib Kit", "#2bc0ad", "ph-tools.jpg",
@@ -966,6 +953,20 @@ def klink(fname, name, accent, im):
 
 def kitcards(except_fname=""):
     return ''.join(klink(f, n, a, im) for f, n, a, im, *_ in KITDATA if f != except_fname)
+
+gd = (hero("Get it done", "Blood hits in your film", "A few options, depending on your shoot and budget.", img="hit-river.jpg", accent="#FF8A3D", pos="30% 40%")
+ + sec('<div class="three">'
+   f'<div class="way" style="--a:#418FDE"><span class="q">{icon("pin")}</span><h3>Someone near you</h3><p>For pyro you need a licensed technician where you shoot. Ask your national film commission or a local special effects company, and check their licence and insurance. I can also recommend people I know or have worked with: <a href="#ask">ask me</a>.</p></div>'
+   f'<div class="way" style="--a:#2bc0ad"><span class="q">{icon("wrench")}</span><h3>Air, props or digital</h3><p>These routes need no pyrotechnic licence.</p><ul class="t"><li><a href="bullet-device.html#air">How air hits work</a></li><li><a href="bullet-digital.html">Add blood in post</a></li><li><a href="arrow-digital.html">Digital arrows and blades</a></li><li><a href="#kits">A ready-made kit</a> (register interest)</li></ul></div>'
+   f'<div class="way" style="--a:#ff6fae"><span class="q">{icon("chat")}</span><h3>Ask a question</h3><p>Stuck on a scene or not sure which route fits? Send me a question. I\'m not taking jobs at the moment, but I\'m happy to point you in the right direction.</p><a class="btn sm" href="#ask">Ask</a></div></div>')
+ + sec('<p class="eyebrow">Kits</p><h2>Rather use a kit?</h2>'
+   '<p class="lead2">I plan to sell three ready-to-use kits. For now I\'m collecting interest: if you\'d use one, register on its page.</p>'
+   f'<div class="kgrid">{kitcards()}</div>', "tint", id_="kits")
+ + sec('<div class="split"><div><h2 id="ask">Ask a question</h2><p>What\'s the scene, what are they wearing, and what have you tried? I\'ll answer when I can.</p></div>'
+   '<form class="interest" data-subject="Question"><label>Name<input name="name" required></label><label>Email<input name="email" type="email" required></label>'
+   '<label>Your question<textarea name="question"></textarea></label><button class="btn">Send</button>'
+   '<p class="small mut">Preview: this shows a ready-made email. Nothing is stored.</p><div class="sent"><p>Copy this into an email:</p><pre></pre></div></form></div>'))
+page("get-it-done.html", "Get it done", gd, "Options for getting blood hits in your film.")
 
 # ================================================================ KITS (overview and three pages)
 kit = (hero("Kits", "Collecting interest", "Off-the-shelf effects kits for small crews. Is there enough interest?", accent="#8e5cf0")
