@@ -688,7 +688,7 @@ chapter("bullet-costume.html",
       'They are tight and thin, which makes them the hardest garments to hide a hit under, and I enjoy that.</p>',
       "Opinion: jackets and cycling kit")
  + '<h2 id="how-many">How many costumes you need</h2>'
- + fig("G02_four_jackets.png", "One costume on screen is several in real life: clean, rigged, aftermath and spare.")
+ + fig("G02_four_jackets.png", "One costume on screen is several in real life: three prepared (one for clean shots, one per take) and one new spare.")
  + '<p>Every rigged garment is one take, because a pyro hit destroys the spot it fires through. A typical plan for a main character is three rigged duplicates for up to two takes plus a spare. '
  'The first take is the shot you must have. The second gives the actor and the camera more freedom. The third rigged garment is insurance and ideally stays unused. '
  'Add a hero costume for every other scene and an untouched backup in case of spilt coffee or a torn seam. The usual rule is to plan for one take, shoot two and keep the rest as insurance, '
