@@ -191,7 +191,16 @@ def header(cur):
     for f, t, dd in NAV:
         ac = ' aria-current="page"' if f == cur or (dd and (cur in [m[0] for m in MENU] or cur in CH)) else ''
         if dd:
-            sub = ''.join(f'<a href="{u}" style="--a:{a}"><i>{icon(HB_ICON.get(u, "q"), 18)}</i><span>{tt}<small>{d}</small></span></a>' for u, tt, a, d in MENU)
+            sub = ''
+            for u, tt, a, d in MENU:
+                link = f'<a href="{u}" style="--a:{a}"><i>{icon(HB_ICON.get(u, "q"), 18)}</i><span>{tt}<small>{d}</small></span></a>'
+                g = next((x[0] for x in GROUPS if x[2] == u), None)
+                kids = [c for c in CHAPTERS if g and c[1] == g and g != "pre"]
+                if kids:
+                    fly = ''.join(f'<a class="subl" href="{c[0]}">{c[3]}. {c[4]}</a>' for c in kids)
+                    sub += f'<div class="sdd" style="--a:{a}">{link}<div class="sfly">{fly}</div></div>'
+                else:
+                    sub += link
             items.append(f'<div class="dd"><a href="{f}"{ac}>{t} <span class="car" aria-hidden="true">&#9662;</span></a><div class="ddm"><div class="ddin">{sub}</div></div></div>')
         elif f == "get-it-done.html":
             items.append(f'<a class="btn navbtn" href="{f}"{ac}>{t}</a>')
@@ -1197,6 +1206,7 @@ nav.main>a:hover::after,nav.main>a[aria-current]::after,.dd:hover>a::after,.dd>a
 .ddin{display:grid;gap:2px;width:min(400px,calc(100vw - 32px));background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px;box-shadow:0 24px 50px rgb(14 29 51/.18)}
 .ddin a{display:flex;gap:12px;align-items:flex-start;padding:9px 10px;border-radius:10px;color:var(--ink);text-decoration:none}.ddin a:hover{background:var(--bg2)}.ddin a.subl{padding:5px 10px 5px 32px;font-size:14px;color:var(--mut)}
 .ddin i{width:10px;height:10px;border-radius:50%;background:var(--a);flex:none;margin-top:6px;box-shadow:0 0 10px var(--a)}
+.sdd{position:relative}.sdd::after{content:"";position:absolute;right:100%;top:0;width:12px;height:100%}.sdd>a::before{content:"\25C2";position:absolute;left:-2px;top:50%;transform:translateY(-50%);color:var(--mut)}.sdd>a::after{content:none;margin-left:auto;color:var(--mut);align-self:center}.sfly{position:absolute;right:calc(100% + 10px);top:-8px;display:grid;gap:2px;min-width:260px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:8px;box-shadow:0 24px 50px rgb(14 29 51/.18);opacity:0;visibility:hidden;transition:opacity .15s,visibility 0s .15s}.sdd:hover .sfly,.sdd:focus-within .sfly{opacity:1;visibility:visible;transition:opacity .15s}.sfly a.subl{padding:7px 10px;font-size:14px;color:var(--ink)}
 .ddin span{display:grid;font-weight:600}.ddin small{font-weight:400;color:var(--mut);font-size:13px;line-height:1.35}
 .mtog{display:none;place-items:center;width:42px;height:38px;padding:0;line-height:1;background:none;border:1px solid var(--line);color:var(--ink);border-radius:8px;font-size:20px;cursor:pointer}
 /* hero */
@@ -1437,7 +1447,7 @@ ul.checks li::before{content:"";position:absolute;left:0;top:6px;width:18px;heig
 nav.main{display:flex;position:fixed;top:64px;left:0;right:0;box-sizing:border-box;max-height:calc(100dvh - 64px);overflow:auto;overscroll-behavior:contain;background:#f5f7fb;flex-direction:column;align-items:stretch;padding:8px 22px 16px;border-bottom:1px solid var(--line);box-shadow:0 18px 40px rgb(14 29 51/.14);visibility:hidden;opacity:0;transform:translateY(-10px);transition:opacity .2s ease,transform .2s ease,visibility 0s .2s}
 nav.main.open{visibility:visible;opacity:1;transform:none;transition:opacity .2s ease,transform .2s ease}
 nav.main{align-items:flex-start}nav.main>a,.dd>a{padding:12px 0}.dd{width:100%}
-nav.main>a::after,.dd>a::after{bottom:4px}.ddm{position:static;opacity:1;visibility:inherit;transform:none}.ddin{width:auto;box-shadow:none;background:transparent;border:0;padding:0 0 0 8px}
+nav.main>a::after,.dd>a::after{bottom:4px}.ddm{position:static;opacity:1;visibility:inherit;transform:none}.ddin{width:auto;box-shadow:none;background:transparent;border:0;padding:0 0 0 8px}.sdd>a::after,.sdd>a::before{content:none}.sfly{position:static;opacity:1;visibility:inherit;margin:0 0 4px 34px;min-width:0;box-shadow:none;border:0;background:transparent;padding:0}.sfly a.subl{padding:5px 10px;color:var(--mut)}
 .video{flex-direction:column;align-items:stretch}.vthumb{flex:none;width:100%}.bills{grid-template-columns:1fr;gap:10px}.ptab{aspect-ratio:16/9}}
 /* home photo strip: three across on a tablet, two on a phone. The fourth photo fills the phone's second row, so it is hidden from 701px up. */
 @media (min-width:701px){.phoneonly{display:none}}
