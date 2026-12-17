@@ -40,7 +40,7 @@ HB = [  # handbook entry points: file, short, title, accent, one-liner
 ]
 HB_ICON = {'preface.html':'q','bullet.html':'drip','arrows.html':'arrow','on-set.html':'clap','blood.html':'drop','faq.html':'q'}
 NAV = [("handbook.html", "Handbook", True), ("portfolio.html", "Portfolio", False),
-       ("kit.html", "Kits", False), ("about.html", "About", False), ("get-it-done.html", "Get it done", False)]
+       ("kit.html", "Kits", False), ("about.html", "About", False), ("support.html", "160 squib challenge", False), ("get-it-done.html", "Get it done", False)]
 MENU = [(h[0], h[2], h[3], h[4]) for h in HB]
 
 # ---------------------------------------------------------------- art
@@ -273,6 +273,8 @@ def header(cur):
             items.append(f'<div class="dd"><a href="{f}"{ac}>{t} <span class="car" aria-hidden="true">&#9662;</span></a><div class="ddm"><div class="ddin">{sub}</div></div></div>')
         elif f == "get-it-done.html":
             items.append(f'<a class="btn navbtn" href="{f}"{ac}>{t}</a>')
+        elif f == "support.html":
+            items.append(f'<a class="btn navbtn alt" href="{f}"{ac}>{t}</a>')
         else:
             items.append(f'<a href="{f}"{ac}>{t}</a>')
     return (f'<header class="site"><div class="w"><a class="logo" href="index.html">{logo_svg()}{BRAND}</a>'
@@ -482,6 +484,9 @@ home = (hero("Three ways to kill someone (in a movie)", "Behind the scenes",
  + sec('<p class="eyebrow">The handbook</p><h2>Everything, chapter by chapter</h2>'
    '<p class="lead2">One page per chapter. Facts first, my opinions clearly marked, sources at the end of each page.</p>'
    + HB_DIRECTORY, "tint hbsec", id_="handbook")
+ + sec('<p class="eyebrow">Support</p><h2>Help me fire 160 squibs on one costume</h2>'
+   '<p class="lead2">Help me break the Guinness World Records title for the most squibs set off on one person: 160 hits on one costume. This handbook is free, and a coffee goes towards the attempt.</p>'
+   '<p class="ctarow"><a class="btn" href="support.html">Support the work</a></p>')
  + sec('<p class="eyebrow">Portfolio</p><h2>Selected work</h2>'
    '<p class="lead2">Pictures and videos from demos, tests, and films.</p>'
    '<div class="selwork">'
@@ -493,9 +498,6 @@ home = (hero("Three ways to kill someone (in a movie)", "Behind the scenes",
  + sec('<p class="eyebrow">Kits</p><h2>Three kits. Is there enough interest?</h2>'
    '<p class="lead2">Off-the-shelf kits for small crews. Nothing is for sale yet: register your interest and I\'ll see if they\'re worth making.</p>'
    f'<div class="kgrid">{kits_html}</div>', "tint")
- + sec('<p class="eyebrow">Support</p><h2>Help me fire 160 squibs on one costume</h2>'
-   '<p class="lead2">This handbook is free. If it helped you, a coffee keeps it growing and goes towards a world record attempt: 160 hits on one costume.</p>'
-   '<p class="ctarow"><a class="btn" href="support.html">Support the work</a></p>')
  + sec('<div class="workblock"><p class="eyebrow">Your film</p><h2>Help me get blood hits in my film</h2>'
    '<p class="lead2">Tell me about the scene, the costume and the schedule, and I\'ll point you to the right route.</p>'
    '<p class="ctarow"><a class="btn" href="get-it-done.html">Get it done</a></p></div>', "worksec"))
@@ -1532,7 +1534,7 @@ ol.flow span{color:var(--mut);font-size:14.5px}
 .g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
 .fig{margin:22px 0}.fig img{border-radius:14px;width:100%}.fig figcaption{font-size:13.5px;color:var(--mut);margin-top:8px}
 .tallimg img{aspect-ratio:3/4;object-fit:cover}
-.btn.off{opacity:.55;cursor:default}.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:10px 22px;border-radius:999px;background:linear-gradient(135deg,#ff6fae,#FF8A3D);color:#1a0d14;text-decoration:none;border:0;cursor:pointer;font:700 15px var(--font);white-space:nowrap}
+.navbtn.alt{background:linear-gradient(135deg,#418FDE,#8e5cf0);color:#fff}.btn.off{opacity:.55;cursor:default}.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:10px 22px;border-radius:999px;background:linear-gradient(135deg,#ff6fae,#FF8A3D);color:#1a0d14;text-decoration:none;border:0;cursor:pointer;font:700 15px var(--font);white-space:nowrap}
 .btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px rgb(14 29 51/.35)}
 .btn.sm{min-height:38px;padding:8px 18px;font-size:14px;margin-top:4px}
 /* prose */
