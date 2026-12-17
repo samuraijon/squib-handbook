@@ -909,7 +909,9 @@ chapter("on-set.html",
       'You react and go down, and only then do you glance down and see the costume ripped open as planned and the blood pouring out. That is when you know the take has worked.</p>'
       '<p>Before the shot I like to ask people whether they can spot the hits. If they cannot, the costume is well made.</p>',
       "Opinion: what it feels like to wear it")
- + '' + RH('ad','actor','camera') + '<h2 id="cut">After “cut”</h2>'
+ + '' + example('<p>First AD Liz Gill tells of a lead actor rigged with a row of chest hits before a lunch break. While he ate in the studio canteen, the effects coordinator demonstrated his firing panel to the director and set the hits off. '
+   'The actor screamed, blood went everywhere and the canteen erupted. The same book advises asking for a demonstration in a safe, controlled area before the shoot day, '
+   'and having the effects team at any stunt rehearsal that involves them (Gill, <i>Running the Show</i>).</p>', "From a production") + '' + RH('ad','actor','camera') + '<h2 id="cut">After “cut”</h2>'
  '<p>Stay where you are. A thumbs up is fine, but wait for the technician to confirm that every planned hit has fired. Sometimes a costume fires in two sections, '
  'some hits for one shot and the rest for the next set-up. Then the costume department takes continuity photos, full body and close-ups, for matching takes and later scenes, and the footage from every camera is reviewed.</p>'
  '<p>If there is a second take, the used costume comes off and is laid flat so the blood stops running down it. If there is no room, hang it. '
