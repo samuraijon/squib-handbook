@@ -105,17 +105,14 @@ def billing(top, mid, bot=""):
     return (f'<div class="bill">{laurel(1)}<div class="bt"><small>{top}</small><b>{mid}</b>'
             + (f'<small>{bot}</small>' if bot else '') + f'</div>{laurel(-1)}</div>')
 
+LOGO_INNER = '<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#418FDE"/><stop offset=".4" stop-color="#8e5cf0"/><stop offset=".75" stop-color="#ff6fae"/><stop offset="1" stop-color="#FF8A3D"/></linearGradient></defs><rect x="2" y="2" width="44" height="44" rx="12" fill="url(#g)"/><polygon points="24.0,7.0 26.5,15.2 33.2,11.1 30.2,18.4 37.3,19.7 31.1,23.3 35.2,28.4 28.6,27.5 29.1,36.1 24.0,29.2 18.9,36.1 19.4,27.5 11.7,29.1 16.9,23.3 10.7,19.7 17.8,18.4 15.7,12.1 21.5,15.2" fill="#fff"/><path d="M24 15.5c0 0-5.2 6-5.2 9.4a5.2 5.2 0 0 0 10.4 0C29.2 21.5 24 15.5 24 15.5Z" fill="#c8102e"/>'
 def logo_svg(size=34):
-    """ECG electrode patch symbol: foam pad with tab, gel ring, snap stud."""
-    gid = next_id("lg"); sid = next_id("stud")
-    return (f'<svg viewBox="0 0 48 48" width="{size}" height="{size}" aria-hidden="true"><defs><linearGradient id="{gid}" x1="0" y1="0" x2="1" y2="1">'
-            '<stop offset="0" stop-color="#418FDE"/><stop offset=".33" stop-color="#8e5cf0"/><stop offset=".67" stop-color="#ff6fae"/>'
-            f'<stop offset="1" stop-color="#FF8A3D"/></linearGradient><radialGradient id="{sid}" cx=".38" cy=".35" r=".7"><stop offset="0" stop-color="#ffffff"/>'
-            '<stop offset=".5" stop-color="#c3cbd9"/><stop offset="1" stop-color="#7d889d"/></radialGradient></defs>'
-            f'<path d="M24 3 C36 3 44 10 44 22 C44 34 36 42 26 43 L22 47 L20 43 C10 41 4 33 4 22 C4 10 12 3 24 3Z" fill="#fff" stroke="url(#{gid})" stroke-width="3"/>'
-            f'<circle cx="24" cy="22" r="11.5" fill="none" stroke="url(#{gid})" stroke-width="1.6" stroke-dasharray="2.2 2.2" opacity=".8"/>'
-            f'<circle cx="24" cy="22" r="7.5" fill="#e3eaf6"/><circle cx="24" cy="22" r="4.6" fill="url(#{sid})" stroke="#6f7a90" stroke-width=".8"/>'
-            '<circle cx="24" cy="22" r="1.6" fill="#e0345a"/></svg>')
+    """Gradient tile with a white burst and a blood drop."""
+    gid = next_id("lg")
+    return (f'<svg viewBox="0 0 48 48" width="{size}" height="{size}" aria-hidden="true">' + LOGO_INNER.replace('id="g"', f'id="{gid}"').replace("url(#g)", f"url(#{gid})") + "</svg>")
+
+def write_favicon(out):
+    open(os.path.join(out, "favicon.svg"), "w").write('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">' + LOGO_INNER + "</svg>")
 
 def burst_svg(seed=3, colour="#fff", n=11):
     random.seed(seed); parts = []
@@ -247,7 +244,7 @@ def page(fname, title, body, desc, search=False):
     slug = "" if fname == "index.html" else fname
     canon = "" if is404 else f'<link rel="canonical" href="https://samuraijon.github.io/squib-handbook/{slug}">'
     robots = '<meta name="robots" content="noindex">' if is404 else ''
-    html = f'''<!DOCTYPE html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+    html = f'''<!DOCTYPE html><html lang="en-GB"><head><meta charset="utf-8"><link rel="icon" href="favicon.svg" type="image/svg+xml"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{title} · {NAME}</title><meta name="description" content="{desc}">{meta}{canon}{robots}
 <link rel="stylesheet" href="fonts/dinish/dinish.css"><link rel="stylesheet" href="style.css?v={VER}"></head>
 <body><a class="skip" href="#main">Skip to content</a>{header(fname)}<main id="main">{body}</main>{nextprev(fname)}{footer()}<script src="site.js?v={VER}"></script></body></html>'''
@@ -1731,3 +1728,4 @@ open(os.path.join(OUT, 'robots.txt'), 'w').write('User-agent: *\nAllow: /\nSitem
 open(os.path.join(OUT, "style.css"), "w").write(CSS)
 open(os.path.join(OUT, "site.js"), "w").write(JS)
 print("built", sorted(f for f in os.listdir(OUT) if f.endswith('.html')))
+write_favicon(OUT)
