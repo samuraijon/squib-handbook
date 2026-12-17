@@ -34,8 +34,8 @@ def draw(fname,title,sub,cards):
     ax.text(90,1010,"Yellow dashed line: lining cut open for access.   Dashed outline: where each squib sits.   Rays: burst pattern, at the bottom of the squib.",color=GREY,fontsize=16)
     fig.savefig("site/img/"+fname,facecolor=BG); plt.close(fig)
 R=("cut","outline")
-draw("G02_four_jackets.png","One costume on screen = four in real life","Hero stays untouched; the spare is opened and weakened, no hits",[
- ("HERO","Untouched","Acting before the hit","white",()),
+draw("G02_four_jackets.png","One costume on screen = four in real life","Hero not modified; the spare is opened and weakened, no hits",[
+ ("HERO","Not modified","Worn for the scenes before","white",()),
  ("TAKE 1","Rigged and fired","Blown on the first take",RED,R+("blown",)),
  ("TAKE 2","Rigged, not yet fired","Ready for the second take",RED,R+("burst",)),
  ("SPARE / TAKE 3","Opened and weakened, no hits","Hits installed only if needed",RED,("cut","burst"))])

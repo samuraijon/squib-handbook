@@ -706,7 +706,7 @@ COUNT_ROWS = [
  ("Bare minimum", "2", "One hero to act in and one rigged for a single take. Only for a simple shot with the blocking rehearsed."),
  ("Typical production", "5", "One hero, three rigged (first take, second take, and a spare that ideally stays unused) and one untouched backup."),
  ("Full set, big budget", "8", "Hero, test, rehearsal, three rigged, a distressed aftermath piece and an untouched backup. The rehearsal costume lets the actor do a full dress rehearsal. Only worth it for a main character with many hits, such as twenty."),
- ("My optimised set", "4 new and 1 used", "An untouched hero. Two rigged. A spare opened and weakened without hits, ready to become a third take. A used look-alike for the test."),
+ ("My optimised set", "4 new and 1 used", "A hero, not modified, worn for all the scenes before the hit. Two rigged. A spare opened and weakened without hits, ready to become a third take. A used look-alike for the test."),
 ]
 count_table = ('<table><tr><th>Option</th><th>Garments</th><th>What they are for</th></tr>'
                + ''.join(f'<tr><td>{a}</td><td>{b}</td><td>{c}</td></tr>' for a, b, c in COUNT_ROWS) + '</table>')
@@ -744,12 +744,12 @@ chapter("bullet-costume.html",
       'They are tight and thin, which makes them the hardest garments to hide a hit under, and I enjoy that.</p>',
       "Opinion: jackets and cycling kit")
  + '<h2 id="how-many">How many costumes you need</h2>'
- + fig("G02_four_jackets.png", "The hero stays untouched. The spare is opened and weakened without hits, and becomes the third take if needed.")
  + '<p>Every rigged garment is one take, because a pyro hit destroys the spot it fires through. A typical plan for a main character is three rigged duplicates for up to two takes plus a spare. '
  'The first take is the shot you must have. The second gives the actor and the camera more freedom. The third rigged garment is insurance and ideally stays unused. '
  'Add a hero costume for every other scene and an untouched backup in case of spilt coffee or a torn seam. The usual rule is to plan for one take, shoot two and keep the rest as insurance, '
  'because the value of each further take drops quickly.</p>'
  + count_table
+ + fig("G02_four_jackets.png", "The hero is not modified and is worn for the scenes before the hit. The spare is opened and weakened without hits, and becomes the third take if needed.")
  + example('<p><i>Costuming for Film</i> by Holly Cole and Kristin Burke (2005) is written from the costume side, and it calls these garments distress doubles. Their example is six copies of an outfit, with eight for safety. '
    'They advise at least two distressed doubles for retakes, a copy of each major stage of damage for possible reshoots, and duplicates for the stunt double whenever a stunt double does the destructive action. '
    'A prepared second stage, with fully defined holes, damage and blood, is worn for the action that follows the shooting. '
@@ -768,7 +768,7 @@ chapter("bullet-costume.html",
  '<p>Budget is always a trade-off between hits, takes and people. One character shot twenty times over three takes costs about as much as sixty characters shot once each. '
  'Decide which gives the scene the most impact before anything is bought. Extras with two to five hits usually need two or three garments each, one to act in and one or two rigged. '
  'Since the wardrobe is a small part of the cost, it is worth choosing garments the actors are happy to wear and that look good on camera.</p>'
- + op('<p>My optimised route gets eight garments down to four. The hero stays completely untouched. Two costumes are fully rigged for the first two takes. A fully prepared third costume usually goes unused, so the spare is only opened and weakened in advance, and the hits are installed quickly if a third take is needed. If it ends up unused, it still looks perfect from the outside, and a nice jacket makes a good present for the actor.</p>'
+ + op('<p>My optimised route gets eight garments down to four. The hero is not modified and is worn for all the scenes before the hit. Two costumes are fully rigged for the first two takes. A fully prepared third costume usually goes unused, so the spare is only opened and weakened in advance, and the hits are installed quickly if a third take is needed. If it ends up unused, it still looks perfect from the outside, and a nice jacket makes a good present for the actor.</p>'
       '<p>If the budget is tighter, keep the spare new and return it unused, betting that you will not need a third take. If you do, the spare is cut and weakened on set before the hits go in, which means a longer reset. That is the trade-off.</p>'
       '<p>In any case, a third take always takes a bit longer because of the extra work. Let the AD know in advance how long it might take, so it can be planned around a lunch break or a set change.</p>'
       '<p>For the test, use a second-hand look-alike to save further. With luck you find the exact same garment. Known brands are common on second-hand marketplaces, and I often find several identical North Face jackets listed at once. Budget ski jackets from Decathlon, for example, sell for next to nothing on Vinted.</p>'
