@@ -799,7 +799,7 @@ chapter("bullet-costume.html",
  'especially with frayed edges. From a few metres away nobody sees it. In a close-up you will, and the cuts may need removing in post. '
  'Some editors cut in on the frame just before the burst, so the prepared hole is never seen whole.</p>'
  + tip('<p>Glue red tissue paper behind a pre-cut hole. It is strong enough to hold the edges closed during the scene and weak enough to burst easily, and if any shows, it reads as blood. '
-       'A thin cotton pad behind the hole gives a frayed look.</p>')
+       'A thin, pre-frayed cotton pad behind the hole gives a frayed look.</p>')
  + op('<p>That is why I still think pyro gives the best result. It needs very little touching up and usually no edits. With air you are often removing cuts in post, which is a shame.</p>')
  + '<h2 id="fixing">Fixing the hit inside</h2>'
  '<p>To reach the outer shell, the garment is opened from the inside, usually through the lining. Each hit is then fixed firmly to the inside of the outer shell so that it cannot shift or come loose. '
