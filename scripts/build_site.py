@@ -273,7 +273,6 @@ CHAPTERS = [
  ("on-set.html", "sh", "HB-S1", "1", "On set and safety", "From a year out to the seconds after “cut”.", "clap"),
  ("blood.html", "sh", "HB-S2", "2", "Fake blood", "What it is made of, and how it gets out of the costume.", "drop"),
  ("faq.html", "sh", "HB-S3", "3", "Questions", "Short answers, with links to the long ones.", "q"),
- ("roles.html", "sh", "HB-S4", "4", "Notes for each role", "What directors, producers, stunts, costume, actors and crew should know.", "chat"),
 ]
 CH = {c[0]: c for c in CHAPTERS}
 GR = {g[0]: g for g in GROUPS}
@@ -435,6 +434,31 @@ group_page("arr", "arrows.html", "Arrow hits and stabbings",
   img="ph-arrows.jpg")
 
 # ================================================================ PREFACE
+ROLES = [
+ ("director", "Director", "<p>Decide early whether the hit will be practical, air or digital, because that choice drives the costume budget and the schedule. Plan the hits with stickers on the costume and agree the number, the order and the timing with the effects technician. "
+  "The camera sees one side for a second or two, so design the shot around that. Expect one or two takes per costume set, and decide in advance what the second take is for.</p>"),
+ ("producer", "Producer and funders", "<p>The cost drivers are the squibs, the technician's days, the duplicate costumes, a test day, insurance and permits, cleaning, and a contingency for cleanup work in post. The wardrobe is a small part. "
+  "Schedule the hit with time for resets, ideally on private property. Managed properly, the risk is low and well understood. A practical hit can also be part of the film's marketing, since audiences and press respond to effects that were done for real.</p>"),
+ ("ad", "First assistant director", "<p>The first AD runs the set and works with the technician on timing. Build the briefing into the call sheet, keep the area around the actor clear, and make sure everyone knows the cue and the stop signal. "
+  "Allow five to ten minutes per reset, more indoors, and schedule the hit so that a delay does not push it into the last light of the day.</p>"),
+ ("stunts", "Stunt coordinator", "<p>The reaction, the fall and the hits have to agree with each other. Keep back hits away from where the performer lands, check that pads for the fall do not cover hits, and rehearse the reaction in the rigged costume where possible. "
+  "The extra weight of many hits changes how a costume moves and how a performer falls.</p>"),
+ ("costume", "Costume department", "<p>Buy duplicates early, label each one by character, role and number, and keep a register linked to the shot list. Take reference photos before any garment is cut. "
+  "After the take, photograph the aftermath for continuity, keep every costume until the edit is locked, and plan how bloodied costumes are stored, cleaned or disposed of. An aftermath costume avoids keeping the actor in cold blood for hours.</p>"),
+ ("actor", "Actor", "<p>Ask for a walk-through and, if possible, a single test hit. Prepare the reaction rather than the moment of impact, keep your expression ready before \"action\", do not look down until every hit has gone, and keep your arms clear. "
+  "Tell the technician about any health concerns in confidence. You can stop at any time.</p>"),
+ ("camera", "Director of photography and camera", "<p>Backlight makes the spray visible, and a side key gives the tear volume. Shoot at a higher frame rate if the edit will slow it down, run several cameras on one take, and protect lenses that are within reach of the spray. "
+  "Test the blood colour under the real lighting, because what reads in the workshop can disappear on set.</p>"),
+ ("makeup", "Makeup", "<p>Blood on skin, hands and face has to match the blood in the hits in colour and thickness. Agree the blood mix with the effects technician and keep wounds consistent between takes and scenes.</p>"),
+ ("post", "Editor, VFX and sound", "<p>Practical hits usually need only light cleanup, such as a visible bulge, a prepared hole or a hit that fired early. Removing something is easier than adding it. "
+  "The on-set bang is replaced with gunshot, body-hit and fabric sounds. Multiple cameras on one take give the editor room to stretch the moment.</p>"),
+ ("tech", "Effects technicians", "<p>Methods differ between technicians and countries, and this handbook describes how I work rather than the only way. If you do things differently, or disagree with something here, tell me and I will consider adding it.</p>"),
+ ("audience", "Audiences and the curious", "<p>Nobody is hurt, and nothing is real except the fabric tearing. The effect exists to tell the story in a second. If you have ever paused a film to see how a hit was done, this handbook is for you.</p>"),
+]
+RD = {i: (t, b) for i, t, b in ROLES}
+def RH(*ids):
+    return ''.join(f'<div class="rolebox"><b>For the {RD[i][0].lower() if i not in ("tech","audience") else RD[i][0].lower()}</b>{RD[i][1]}</div>' for i in ids)
+
 chapter("preface.html",
  ["I have been fascinated by film hits since I was a kid; I am an engineer, trained and certified in stage pyrotechnics.",
   "The costume is the canvas, the fake blood is the paint, and the actor and crew are the brush.",
@@ -460,7 +484,7 @@ chapter("preface.html",
  + op('<p>I want to keep this craft going for the next decade or two, and I think the way to do that is to make it accessible: from indie productions to '
       'blockbusters, anyone with the right training, qualifications and equipment should be able to use it. The more people who understand it, the more it gets used.</p>',
       "Opinion: keeping the craft going")
- + '<h2 id="what-it-is">What this handbook is, and what it is not</h2>'
+ + '' + RH('tech','audience') + '<h2 id="what-it-is">What this handbook is, and what it is not</h2>'
  '<p>It is a reference. It brings together what insiders know and what is public, and adds my take, clearly marked as opinion. '
  'It covers bullet hits first, then arrow hits and stabbings, and shared chapters on the shoot, fake blood and common questions.</p>'
  '<p>It is not a set of instructions. Anything with a charge on a person needs training and certification, and if you are untrained, do not try it. '
@@ -637,7 +661,7 @@ chapter("bullet-digital.html",
  'Some editors simply cut to the frame just before the burst, so the prepared hole is never seen whole.</p>'
  + op('<p>I love pausing a film and stepping through frame by frame to decode a hit: was the fabric pre-cut, can I see the squib\'s outline, how did it burst? '
       'My rule of thumb: it is always easier to remove something in post than to add it.</p>', "Opinion: decoding hits")
- + '<h2 id="when">When digital makes sense</h2>'
+ + '' + RH('post') + '<h2 id="when">When digital makes sense</h2>'
  '<ul class="t"><li>No budget or time for duplicate costumes.</li><li>Locations where no charge or mess is allowed.</li>'
  '<li>Many background hits nobody looks at closely.</li><li>Shots where the actor cannot safely wear a hit.</li></ul>'
  + op('<p>I\'m not anti-CGI. If digital gets you 80% of the story for 20% of the cost, that is a fair choice. But you lose the physics: how the fabric tears, how the blood ricochets off it, '
@@ -725,7 +749,7 @@ chapter("bullet-costume.html",
  + op('<p>I start with one hit on each side of the chest and build out from there.</p>')
  + example('<p>In <a href="https://www.youtube.com/watch?v=SOMCkxP2Qk4">this behind-the-scenes video</a> the crew label each squib by size, half a grain or one grain, and test-fire behind the shirt at its bottom hem, where it will not be seen. '
  'Both are smart habits. The right size depends on the amount of blood and on the fabric, so labelling avoids mix-ups on the day.</p>')
- + '<h2 id="tear">Preparing the tear</h2>'
+ + '' + RH('stunts') + '<h2 id="tear">Preparing the tear</h2>'
  '<p>Even with pyro, the fabric is weakened where each hit lands. It is perforated from the inside rather than cut open, so the outside still looks untouched. '
  'A plain cut opens into a neat cross, which looks fake. Small hand perforations in a cross, an X or a star give the tear a starting point, but on woven fabric the tear still tends to follow the weave into a cross shape. '
  'A dense, irregular perforation pattern, for example cut with a laser, tears into a ragged hole. Laser perforation does not suit every fabric, so test it first. Sanding and scoring are other ways of weakening the fabric.</p>'
@@ -746,7 +770,7 @@ chapter("bullet-costume.html",
  + '<p>Without a padded garment, a foam pad behind each hit adds comfort. The cabling is then routed and tidied, and the costume is tried on. Stand, walk, check the fit and see whether anything shows. '
  'Rigged costumes are packed and transported securely, with the same care as the squibs inside them.</p>'
  + op('<p>A prepared jacket is a strange object. To the character it is an ordinary jacket that fits the scene. To the crew it is already damaged, cut open inside and weakened where every hit will land. It is a canvas waiting to be painted.</p>', "Opinion: the prepared jacket")
- + '<h2 id="fit">Fit, trousers and shoes</h2>'
+ + '' + RH('costume') + '<h2 id="fit">Fit, trousers and shoes</h2>'
  '<p>Hits add volume. With one or two hits, the actor\'s normal size is fine. With ten or twenty, a size up can hang better, but those duplicates then cannot double as the backup, '
  'and longer sleeves can look odd. Some productions add a rear zip to stunt jackets so the actor can put them on without disturbing the hits. Tight garments such as jerseys must be the right size, or the wrinkles give it away.</p>'
  '<p>Think about the rest of the outfit too. Blood ends up on trousers and shoes. Have a spare pair of trousers, or treat them with a waterproofing spray so the blood runs off between takes.</p>'
@@ -855,7 +879,7 @@ chapter("on-set.html",
  + example('<p>On one production we had ten hits per jacket and three takes. A test about two months before settled the charge size, the blood volume and mix, the firing sequence and the equipment, and the risk assessment was updated. '
            'A short rehearsal about a month before was mainly for the camera team to refine angles and timing. The hits were built and the jackets prepared a few weeks before. '
            'On the day we shot the scenes without hits in the morning, broke for lunch, then blocked the stunt and ran the safety checks again.</p>')
- + '<h2 id="risk">The risk assessment</h2>'
+ + '' + RH('director','producer') + '<h2 id="risk">The risk assessment</h2>'
  '<p>Every job starts with one, at the proposal stage. You think through what could go wrong, reduce each risk, and check that what remains is acceptable. It typically covers the following.</p>'
  '<ul class="t two"><li>The smallest charge that does the job</li><li>Distance from the face, eyes and ears</li><li>Ear protection and padding</li><li>Hits fixed firmly in the costume</li>'
  '<li>Slippery floors, as twenty hits leave a few hundred millilitres of blood</li><li>The actor\'s health, comfort and consent</li><li>Crew and camera positions</li>'
@@ -880,7 +904,7 @@ chapter("on-set.html",
       'You react and go down, and only then do you glance down and see the costume ripped open as planned and the blood pouring out. That is when you know the take has worked.</p>'
       '<p>Before the shot I like to ask people whether they can spot the hits. If they cannot, the costume is well made.</p>',
       "Opinion: what it feels like to wear it")
- + '<h2 id="cut">After “cut”</h2>'
+ + '' + RH('ad','actor','camera') + '<h2 id="cut">After “cut”</h2>'
  '<p>Stay where you are. A thumbs up is fine, but wait for the technician to confirm that every planned hit has fired. Sometimes a costume fires in two sections, '
  'some hits for one shot and the rest for the next set-up. Then the costume department takes continuity photos, full body and close-ups, for matching takes and later scenes, and the footage from every camera is reviewed.</p>'
  '<p>If there is a second take, the used costume comes off and is laid flat so the blood stops running down it. If there is no room, hang it. '
@@ -917,37 +941,6 @@ chapter("on-set.html",
   "<a href='https://www.latimes.com/entertainment/envelope/cotown/la-et-ct-gun-smoke-lead-safety-20160510-snap-story.html'>LA Times</a> on lead in squibs"],
  "On set and safety for blood squibs, arrow hits and stabbings: planning, risk assessment, the day, misfires and licences.")
 
-ROLES = [
- ("director", "Director", "<p>Decide early whether the hit will be practical, air or digital, because that choice drives the costume budget and the schedule. Plan the hits with stickers on the costume and agree the number, the order and the timing with the effects technician. "
-  "The camera sees one side for a second or two, so design the shot around that. Expect one or two takes per costume set, and decide in advance what the second take is for.</p>"),
- ("producer", "Producer and funders", "<p>The cost drivers are the squibs, the technician's days, the duplicate costumes, a test day, insurance and permits, cleaning, and a contingency for cleanup work in post. The wardrobe is a small part. "
-  "Schedule the hit with time for resets, ideally on private property. Managed properly, the risk is low and well understood. A practical hit can also be part of the film's marketing, since audiences and press respond to effects that were done for real.</p>"),
- ("ad", "First assistant director", "<p>The first AD runs the set and works with the technician on timing. Build the briefing into the call sheet, keep the area around the actor clear, and make sure everyone knows the cue and the stop signal. "
-  "Allow five to ten minutes per reset, more indoors, and schedule the hit so that a delay does not push it into the last light of the day.</p>"),
- ("stunts", "Stunt coordinator", "<p>The reaction, the fall and the hits have to agree with each other. Keep back hits away from where the performer lands, check that pads for the fall do not cover hits, and rehearse the reaction in the rigged costume where possible. "
-  "The extra weight of many hits changes how a costume moves and how a performer falls.</p>"),
- ("costume", "Costume department", "<p>Buy duplicates early, label each one by character, role and number, and keep a register linked to the shot list. Take reference photos before any garment is cut. "
-  "After the take, photograph the aftermath for continuity, keep every costume until the edit is locked, and plan how bloodied costumes are stored, cleaned or disposed of. An aftermath costume avoids keeping the actor in cold blood for hours.</p>"),
- ("actor", "Actor", "<p>Ask for a walk-through and, if possible, a single test hit. Prepare the reaction rather than the moment of impact, keep your expression ready before \"action\", do not look down until every hit has gone, and keep your arms clear. "
-  "Tell the technician about any health concerns in confidence. You can stop at any time.</p>"),
- ("camera", "Director of photography and camera", "<p>Backlight makes the spray visible, and a side key gives the tear volume. Shoot at a higher frame rate if the edit will slow it down, run several cameras on one take, and protect lenses that are within reach of the spray. "
-  "Test the blood colour under the real lighting, because what reads in the workshop can disappear on set.</p>"),
- ("makeup", "Makeup", "<p>Blood on skin, hands and face has to match the blood in the hits in colour and thickness. Agree the blood mix with the effects technician and keep wounds consistent between takes and scenes.</p>"),
- ("post", "Editor, VFX and sound", "<p>Practical hits usually need only light cleanup, such as a visible bulge, a prepared hole or a hit that fired early. Removing something is easier than adding it. "
-  "The on-set bang is replaced with gunshot, body-hit and fabric sounds. Multiple cameras on one take give the editor room to stretch the moment.</p>"),
- ("tech", "Effects technicians", "<p>Methods differ between technicians and countries, and this handbook describes how I work rather than the only way. If you do things differently, or disagree with something here, tell me and I will consider adding it.</p>"),
- ("audience", "Audiences and the curious", "<p>Nobody is hurt, and nothing is real except the fabric tearing. The effect exists to tell the story in a second. If you have ever paused a film to see how a hit was done, this handbook is for you.</p>"),
-]
-chapter("roles.html",
- ["Each department touches a bullet hit in a different way.",
-  "Decide practical, air or digital early, because it drives costume and schedule.",
-  "The reaction, the fall and the hits have to be planned together.",
-  "Keep every costume until the edit is locked."],
- '<p>A bullet hit involves almost every department on a production. These notes collect what each role should know, based on what people in those roles have asked me over the years. '
- 'Each section links to the chapters with the detail.</p>',
- ''.join(f'<h2 id="{i}">{t}</h2>{b}' for i, t, b in ROLES)
- + '<p>See also <a href="on-set.html">On set and safety</a>, <a href="bullet-costume.html">Costume prep and rigging</a> and <a href="faq.html">Questions</a>.</p>',
- [], "Notes for each role on a production working with blood squibs: director, producer, AD, stunts, costume, actor, camera, makeup and post.")
 
 # ================================================================ SHARED: FAKE BLOOD
 chapter("blood.html",
@@ -965,7 +958,7 @@ chapter("blood.html",
  '<h2 id="pack">The pack</h2>'
  '<p>The blood travels in a sealed pouch under the costume, prepared ahead of the shoot. A long pack gives a burst and then a run; a short one mostly a mist. '
  'Glue the whole front of the pack to the costume so the blood goes out, not down the inside: see <a href="bullet-costume.html#fixing">Fixing the hit inside</a>.</p>'
- '<h2 id="show">Does it show?</h2>'
+ '' + RH('makeup') + '<h2 id="show">Does it show?</h2>'
  '<p>Light colours show every drop. Dark fabrics need backlight or more opaque blood. Avoid red costumes for blood hits; red is fine for dry dust or debris hits. On waterproof shells, use it thicker. '
  'And plan the clean-up: it stains skin, base layers and floors.</p>'
  '<h2 id="wet">The aftermath look</h2>'
@@ -1215,6 +1208,7 @@ nav.main>a:hover::after,nav.main>a[aria-current]::after,.dd:hover>a::after,.dd>a
 .ddin{display:grid;gap:2px;width:min(400px,calc(100vw - 32px));background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px;box-shadow:0 24px 50px rgb(14 29 51/.18)}
 .ddin a{display:flex;gap:12px;align-items:flex-start;padding:9px 10px;border-radius:10px;color:var(--ink);text-decoration:none}.ddin a:hover{background:var(--bg2)}.ddin a.subl{padding:5px 10px 5px 32px;font-size:14px;color:var(--mut)}
 .ddin i{width:10px;height:10px;border-radius:50%;background:var(--a);flex:none;margin-top:6px;box-shadow:0 0 10px var(--a)}
+.rolebox{border-left:3px solid var(--line);padding:4px 0 4px 16px;margin:18px 0}.rolebox>b{display:block;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);margin-bottom:4px}.rolebox p{margin:0}
 .srow{display:flex;align-items:center;gap:4px}.srow>a{flex:1}.stog{flex:none;width:34px;height:34px;border:0;border-radius:8px;background:none;color:var(--mut);cursor:pointer;display:grid;place-items:center}.stog:hover{background:var(--bg2);color:var(--ink)}.stog svg{transition:transform .2s}.sdd.open .stog svg{transform:rotate(180deg)}.sfly{display:none;gap:2px;margin:0 0 6px 52px}.sdd.open .sfly{display:grid}.sfly a.subl{padding:6px 10px;font-size:14px;color:var(--ink)}.car{display:inline-block;transition:transform .2s}.dd:hover .car,.dd:focus-within .car{transform:rotate(180deg)}
 .ddin span{display:grid;font-weight:600}.ddin small{font-weight:400;color:var(--mut);font-size:13px;line-height:1.35}
 .mtog{display:none;place-items:center;width:42px;height:38px;padding:0;line-height:1;background:none;border:1px solid var(--line);color:var(--ink);border-radius:8px;font-size:20px;cursor:pointer}
