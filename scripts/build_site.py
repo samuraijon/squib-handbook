@@ -403,7 +403,6 @@ PAGE_SLOTS = {
  'faq.html': slot('Image to add', 'My own photo: a finished hit on a costume, before and after the take.'),
  'arrow-device.html': slot('Image to add', 'My own photo: a prop arrow with a soft tip next to a ruler (no base plate details).'),
  'arrow-digital.html': slot('Image to add', 'An openly licensed behind-the-scenes still of a green-screen or tracking-marker shoot.'),
- 'blood.html ': '',
 }
 def chapter(fname, tl, intro, body, srcs, desc):
     f, g, did, n, t, s, ic = CH[fname]
@@ -1343,8 +1342,8 @@ abt = (hero("Hey, I'm Jon", "About", "I do engineering for special effects.", im
    + fig("scrubs-after.jpg", "After: the pre-scored holes torn open, with blood still running down from each hit.", "tallimg") + '</div>'
    + '<p class="ctarow"><a class="btn" href="https://samuraijon.com/project#six-hits">Read the full story</a></p>'
    + take('<p>This effect is where engineering and art meet. A few grams of hardware, a bit of chemistry, a sabotaged costume and an actor who sells it. I find that endlessly fun.</p>', "Why I do this")
-   + '<h2>How I work</h2><ol class="steps"><li><b>Talk.</b> What the scene needs.</li><li><b>Test.</b> A filmed test hit on a matching costume.</li>'
-   '<li><b>Plan.</b> Hit map, costume list, risk assessment, permits.</li><li><b>Shoot.</b> The same safety order every take.</li><li><b>Wrap.</b> Everything counted and photographed.</li></ol>'
+   + '<h2>How I work</h2><ol class="flow"><li><b>Talk</b><span>What the scene needs.</span></li><li><b>Test</b><span>A filmed test hit on a matching costume.</span></li>'
+   '<li><b>Plan</b><span>Hit map, costume list, risk assessment, permits.</span></li><li><b>Shoot</b><span>The same safety order every take.</span></li><li><b>Wrap</b><span>Everything counted and photographed.</span></li></ol>'
    '<p>I keep written procedures for building, testing, the shoot day and publishing, with checklists and logs.</p>'))
 page("about.html", "About", abt, "About Jon: engineering for special effects.")
 
