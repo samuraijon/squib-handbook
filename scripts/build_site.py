@@ -876,7 +876,7 @@ chapter("on-set.html",
       'and the set becomes tense, because there are only so many takes. You may wait an hour or two in it while others get ready. Some people even keep it on over lunch. I am not against that if it is unavoidable, for example with many actors already rigged, but it needs its own line in the risk assessment and everything must be switched off and disarmed. Practically it is a risk too, because a hit set off by accident costs a take, and an expensive costume with several hits on it. '
       'Avoid leaning on anything if there are hits on your back.</p>'
       '<p>Have your facial expression ready before "action", not after. The hits may come twenty or thirty seconds into the shot, and you need to be acting the whole time '
-      'in a costume that may be two kilos heavier. When it goes, it feels like someone clapping you firmly on the chest. It is not uncomfortable, but it is very physical. '
+      'in a costume that may be two kilos heavier. When it goes, it feels like a light clap on the chest. It is not uncomfortable, but it is very physical. '
       'You react and go down, and only then do you glance down and see the costume ripped open as planned and the blood pouring out. That is when you know the take has worked.</p>'
       '<p>Before the shot I like to ask people whether they can spot the hits. If they cannot, the costume is well made.</p>',
       "Opinion: what it feels like to wear it")
@@ -990,7 +990,7 @@ QA = [
  ]),
  ("Safety and comfort", "safety", [
   ("Does it hurt?",
-   "It should not. With the right charge, a plate and enough padding, it feels like someone clapping you firmly on the chest: you feel it, but it is not painful. Stories of squibs hurting mostly come from older practice or from hits built without enough protection. A technician who builds hits that hurt should not be hired in the first place, which is why experience matters."),
+   "It should not. With the right charge, a plate and enough padding, it feels like a light clap on the chest: you feel it, but it is not painful. Stories of squibs hurting mostly come from older practice or from hits built without enough protection. A technician who builds hits that hurt should not be hired in the first place, which is why experience matters."),
   ("Is it dangerous?",
    "Done properly, the risk is low and well understood: the smallest charge that does the job, a plate and padding, hits kept away from the face, ear protection, a risk assessment and the same procedure every take. Done badly, it can injure someone. The less obvious hazards matter too: a floor covered in a few hundred millilitres of blood is slippery, and lead-based initiators need careful handling and disposal. See <a href=\"on-set.html\">On set and safety</a>."),
   ("What happens if a hit does not fire?",
