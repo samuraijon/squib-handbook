@@ -285,7 +285,7 @@ def footer():
              + billing("shot", "In camera", "real fabric, fake blood") + billing("questions?", "Ask me anything") + '</div>')
     return (f'<footer><div class="w">{bills}</div><div class="w fgrid"><div><a class="logo" href="index.html">{logo_svg()}{BRAND}</a>'
             '<p class="fcap">Engineering for film: blood squibs, arrow hits and stabbings.</p></div>'
-            f'<div><b>Handbook</b>{hb}</div><div><b>Site</b><a href="portfolio.html">Portfolio</a><a href="kit.html">Kits</a>'
+            f'<div><b>Handbook</b>{hb}</div><div><b>Site</b><a href="portfolio.html">Portfolio</a><a href="kit.html">Kits</a><a href="support.html">Support</a>'
             '<a href="get-it-done.html">Get it done</a><a href="about.html">About</a>'
             '<a href="legal.html">Privacy and terms</a></div></div>'
             '<div class="w fine">&#169; 2026</div></footer>')
@@ -455,6 +455,9 @@ def kcard(fname, t, a, im, d):
 
 kits_html = ''.join(kcard(*k) for k in KITS)
 
+BMC_URL = ''  # set to the Buy Me a Coffee page once it exists
+def bmc_btn():
+    return (f'<a class="btn" href="{BMC_URL}">Buy me a coffee</a>' if BMC_URL else '<span class="btn off">Buy me a coffee (link coming soon)</span>')
 home = (hero("Three ways to kill someone (in a movie)", "Behind the scenes",
    "A comprehensive guide to blood squibs, arrow hits, stabbings, and how the effects are made.",
    img="hit-river.jpg", pos="30% 40%", video_ok=True, full=True)
@@ -481,6 +484,9 @@ home = (hero("Three ways to kill someone (in a movie)", "Behind the scenes",
  + sec('<p class="eyebrow">Kits</p><h2>Three kits. Is there enough interest?</h2>'
    '<p class="lead2">Off-the-shelf kits for small crews. Nothing is for sale yet: register your interest and I\'ll see if they\'re worth making.</p>'
    f'<div class="kgrid">{kits_html}</div>', "tint")
+ + sec('<p class="eyebrow">Support</p><h2>Help me fire 160 squibs on one costume</h2>'
+   '<p class="lead2">This handbook is free. If it helped you, a coffee keeps it growing and goes towards a world record attempt: 160 hits on one costume.</p>'
+   '<p class="ctarow"><a class="btn" href="support.html">Support the work</a></p>')
  + sec('<div class="workblock"><p class="eyebrow">Your film</p><h2>Help me get blood hits in my film</h2>'
    '<p class="lead2">Tell me about the scene, the costume and the schedule, and I\'ll point you to the right route.</p>'
    '<p class="ctarow"><a class="btn" href="get-it-done.html">Get it done</a></p></div>', "worksec"))
@@ -1251,6 +1257,17 @@ pf = (hero("Portfolio", "Photos and videos", "Everything shot so far, and what's
        + '<h2 class="mt">Shorts</h2><div class="vgrid sm">' + ''.join(video(v, t, "Short") for v, t in shorts) + '</div>', "tint"))
 page("portfolio.html", "Portfolio", pf, "Photos and videos of practical bullet hits.")
 
+# ================================================================ SUPPORT
+sp = (hero("Support the work", "Support", "The handbook is free. A coffee helps me keep writing, testing and filming.", img="four-hits-after.jpg", accent="#FF8A3D")
+ + prose('<h2>What your support pays for</h2><ul><li>Costumes, blood and squibs for the tests in the handbook.</li>'
+   '<li>Time to write, film and edit the chapters and videos.</li><li>The 160-squib record attempt.</li></ul>'
+   '<h2>The 160-squib challenge</h2><p>The record for the most squibs fired on one person is 157 of 160, set by Daugherty in 2005. '
+   'I want to fire all 160 on one costume, filmed properly, with every hit counted. It needs a firing system with more than 24 channels, '
+   'spare costumes and a full day on set, so it is a later project, funded bit by bit.</p>'
+   + video('V12', VT['V12'], None, None, False)
+   + '<h2>Buy me a coffee</h2><p>One-off or monthly, any amount helps.</p><p class="ctarow">' + bmc_btn() + '</p>'))
+page("support.html", "Support", sp, "Support the free squib handbook and the 160-squib record attempt.")
+
 # ================================================================ GET IT DONE
 
 KITDATA = [
@@ -1506,7 +1523,7 @@ ol.flow span{color:var(--mut);font-size:14.5px}
 .g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
 .fig{margin:22px 0}.fig img{border-radius:14px;width:100%}.fig figcaption{font-size:13.5px;color:var(--mut);margin-top:8px}
 .tallimg img{aspect-ratio:3/4;object-fit:cover}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:10px 22px;border-radius:999px;background:linear-gradient(135deg,#ff6fae,#FF8A3D);color:#1a0d14;text-decoration:none;border:0;cursor:pointer;font:700 15px var(--font);white-space:nowrap}
+.btn.off{opacity:.55;cursor:default}.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:10px 22px;border-radius:999px;background:linear-gradient(135deg,#ff6fae,#FF8A3D);color:#1a0d14;text-decoration:none;border:0;cursor:pointer;font:700 15px var(--font);white-space:nowrap}
 .btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px rgb(14 29 51/.35)}
 .btn.sm{min-height:38px;padding:8px 18px;font-size:14px;margin-top:4px}
 /* prose */
