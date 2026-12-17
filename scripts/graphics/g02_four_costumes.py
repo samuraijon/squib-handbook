@@ -34,12 +34,7 @@ def draw(fname,title,sub,cards):
     ax.text(90,1010,"Yellow dashed line: lining cut open for access.   Dashed outline: where each squib sits.   Rays: burst pattern, at the bottom of the squib.",color=GREY,fontsize=16)
     fig.savefig("site/img/"+fname,facecolor=BG); plt.close(fig)
 R=("cut","outline")
-draw("G02b_four_jackets.png","Option B: the hero is the third take","Hero opened inside; the spare stays new and can be returned",[
- ("HERO","Lining opened, shell intact","Acting now, third take if needed",RED,("cut",)),
- ("TAKE 1","Rigged and fired","Blown on the first take",RED,R+("blown",)),
- ("TAKE 2","Rigged, not yet fired","Ready for the second take",RED,R+("burst",)),
- ("SPARE","New, not used","Can be returned","white",())])
-draw("G02_four_jackets.png","Option A: the spare is the third take","Hero stays untouched; the spare is opened and weakened, no hits",[
+draw("G02_four_jackets.png","One costume on screen = four in real life","Hero stays untouched; the spare is opened and weakened, no hits",[
  ("HERO","Untouched","Acting before the hit","white",()),
  ("TAKE 1","Rigged and fired","Blown on the first take",RED,R+("blown",)),
  ("TAKE 2","Rigged, not yet fired","Ready for the second take",RED,R+("burst",)),
