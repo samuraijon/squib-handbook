@@ -744,7 +744,8 @@ chapter("bullet-costume.html",
       '<p>Cycling kit is my niche. I ride a lot, so I have plenty of kit to sacrifice, and I have worked on a few cycling productions. Ex-pro team kits can be bought in identical batches for around a fifth of the new price. '
       'They are tight and thin, which makes them the hardest garments to hide a hit under, and I enjoy that.</p>',
       "Opinion: jackets and cycling kit")
- + '<h2 id="how-many">How many costumes you need</h2>'
+ + ''
+ + op('<p>For the test, use a second-hand look-alike to save further. With luck you find the exact same garment. Known brands are common on second-hand marketplaces, and I often find several identical North Face jackets listed at once. Budget ski jackets from Decathlon, for example, sell for next to nothing on Vinted.</p>', 'Opinion: the test garment') + '<h2 id="how-many">How many costumes you need</h2>'
  + '<p>Every rigged garment is one take, because a pyro hit destroys the spot it fires through. A typical plan for a main character is three rigged duplicates for up to two takes plus a spare. '
  'The first take is the shot you must have. The second gives the actor and the camera more freedom. The third rigged garment is insurance and ideally stays unused. '
  'Add a hero costume for every other scene and an untouched backup in case of spilt coffee or a torn seam. The usual rule is to plan for one take, shoot two and keep the rest as insurance, '
@@ -771,10 +772,6 @@ chapter("bullet-costume.html",
  'Since the wardrobe is a small part of the cost, it is worth choosing garments the actors are happy to wear and that look good on camera.</p>'
  + op('<p>My optimised route gets eight garments down to four. The hero is not modified and is worn for all the scenes before the hit. Two costumes are fully rigged for the first two takes. A fully prepared third costume usually goes unused, so the spare is only opened and weakened in advance, and the hits are installed quickly if a third take is needed. If the third-take costume is not used, it still looks perfect from the outside, despite the perforations and cuts inside. Once no reshoots are needed it would be disposed of anyway, so a nice jacket makes a good present for the actor.</p>', 'Opinion: four instead of eight')
  + op('<p>If the budget is tighter, keep the spare new and return it unused, betting that you will not need a third take. If you do, the spare is cut and weakened on set before the hits go in, which means a longer reset. That is the trade-off. You can also skip the look-alike and test on take 1 or 2 itself, in a spot the camera will not see: the back if the back is not shown, under the hood, or near the bottom hem. If you do need a back shot later, frame it a little tighter as a medium or close-up so the tested spot stays out of frame. Be smart about it.</p>', 'Opinion: on a tighter budget')
- + tip('<p>In any case, a third take always takes a bit longer because of the extra work. Let the AD know in advance how long it might take, so it can be planned around a lunch break or a set change.</p>')
- + op('<p>For the test, use a second-hand look-alike to save further. With luck you find the exact same garment. Known brands are common on second-hand marketplaces, and I often find several identical North Face jackets listed at once. Budget ski jackets from Decathlon, for example, sell for next to nothing on Vinted.</p>', 'Opinion: the test garment')
- + op('<p>Productions often return unused costumes to the shop to save money, which is reasonable for a garment nobody has worn. Returning one that has been worn on set, sometimes with the tags still attached, is another matter, and I do not agree with it.</p>', 'Opinion: returning costumes')
- + op('<p>As an actor, I negotiate to keep the costumes, or to buy them from my fee. The fired ones are often thrown away anyway. To me they are art pieces. The clean ones I can still wear, and so can a spare that was opened but never fired. It will be less waterproof with the weakened spots, but it is still worth salvaging.</p>', 'Opinion: keeping the costumes')
  + '' + video('V18', 'Test day 2: a 20-hit jacket', 'Many hits on one costume') + video('V19', 'Test day 3: a cycling jersey', 'Four to six hits on thin kit') + '<h2 id="placing">Planning and placing the hits</h2>'
  '<p>Plan the hits with the director before anything is built. Put stickers or dots on the costume where each hit goes, on the actor if possible, and decide whether it reads well or is too much. '
  'For one or two hits the upper chest reads best, because the shot can be framed tightly on the face and chest, or at half or full body. From about five to ten hits, '
@@ -952,7 +949,8 @@ chapter("on-set.html",
  '<tr><td>Permits and insurance</td><td>Local notifications and the production&#39;s own cover</td></tr>'
  '<tr><td>Clean-up</td><td>Set protection, cleaning and costume disposal</td></tr>'
  '<tr><td>Post contingency</td><td>Small digital fixes such as a visible bulge</td></tr>'
- '<tr><td>Schedule contingency</td><td>Longer resets and a possible extra take</td></tr></table>') + '<h2 id="risk">The risk assessment</h2>'
+ '<tr><td>Schedule contingency</td><td>Longer resets and a possible extra take</td></tr></table>') + ''
+ + tip('<p>In any case, a third take always takes a bit longer because of the extra work. Let the AD know in advance how long it might take, so it can be planned around a lunch break or a set change.</p>') + '<h2 id="risk">The risk assessment</h2>'
  '<p>Every job starts with one, at the proposal stage. You think through what could go wrong, reduce each risk, and check that what remains is acceptable. It typically covers the following.</p>'
  '<ul class="t two"><li>The smallest charge that does the job</li><li>Distance from the face, eyes and ears</li><li>Ear protection and padding</li><li>Hits fixed firmly in the costume</li>'
  '<li>Slippery floors, as twenty hits leave a few hundred millilitres of blood</li><li>The actor\'s health, comfort and consent</li><li>Crew and camera positions</li>'
@@ -989,7 +987,9 @@ chapter("on-set.html",
  'All costumes, fired and unfired, are kept until the edit is locked, because reshoots happen.</p>'
  + op('<p>If that was the last shot of the scene, I keep the bloodied costume on for as long as the schedule allows. The crew always wants to see it up close, and it makes for good group photos with the other performers who were hit.</p>',
       "Opinion: wear it with pride")
- + '<h2 id="misfire">If a hit does not fire</h2>'
+ + ''
+ + op('<p>Productions often return unused costumes to the shop to save money, which is reasonable for a garment nobody has worn. Returning one that has been worn on set, sometimes with the tags still attached, is another matter, and I do not agree with it.</p>', 'Opinion: returning costumes')
+ + op('<p>As an actor, I negotiate to keep the costumes, or to buy them from my fee. The fired ones are often thrown away anyway. To me they are art pieces. The clean ones I can still wear, and so can a spare that was opened but never fired. It will be less waterproof with the weakened spots, but it is still worth salvaging.</p>', 'Opinion: keeping the costumes') + '<h2 id="misfire">If a hit does not fire</h2>'
  '<p>The actor stays still. The system is made safe first, and then the crew follows the set procedure. Often the cause is a connection or a weak signal, and the hit can be tried again once it has been checked. '
  'If it still does not fire, the hardware is inspected and the hit removed. Nobody approaches until the technician says so.</p>'
  '<h2 id="specific">Specific to each effect</h2>'
