@@ -800,7 +800,7 @@ chapter("bullet-costume.html",
  'Some editors cut in on the frame just before the burst, so the prepared hole is never seen whole.</p>'
  + tip('<p>Glue red tissue paper behind a pre-cut hole. It is strong enough to hold the edges closed during the scene and weak enough to burst easily, and if any shows, it reads as blood. '
        'A thin, pre-frayed cotton pad behind the hole gives a frayed look.</p>')
- + op('<p>That is why I still think pyro gives the best result. It needs very little touching up and usually no edits. With air you are often removing cuts in post, which is a shame.</p>')
+ + op('<p>That is why I still think pyro gives the best result. The fabric is only perforated from inside, so nothing shows before the hit, and the shot rarely needs work in post. With air the hole is cut in advance, and if it shows in the frames before the hit, it has to be painted out in post, which is a shame.</p>')
  + '<h2 id="fixing">Fixing the hit inside</h2>'
  '<p>To reach the outer shell, the garment is opened from the inside, usually through the lining. Each hit is then fixed firmly to the inside of the outer shell so that it cannot shift or come loose. '
  'The front of the pack is coloured red so that the open hole reads as a wound, and the packs are made only days to a few weeks before the shoot, because water slowly permeates through plastic film and the packs lose volume and can stain.</p>'
