@@ -1084,7 +1084,7 @@ QA = [
   ("Does the actor know when it goes?",
    "Yes, always. The cue is agreed and rehearsed in the blocking: a line, a mark, a count, or the actor fires it themselves. Surprising an actor is never part of it. What the actor should prepare is the performance: the facial expression ready before \"action\", and the reaction already rehearsed, because the hits may come twenty or thirty seconds into the shot."),
   ("What does it feel like to wear a rigged costume?",
-   "Heavier and stiffer than the normal one: twenty hits can add 1.5 to 2 kg, and you can feel the packs pressing against your chest. You may wear it for an hour or two while others get ready, so you avoid leaning on anything if there are hits on your back. Many actors find the physical weight helps them connect with the moment. I describe it in detail in <a href=\"on-set.html#day\">On the day</a>."),
+   "Heavier and stiffer than the normal one: twenty hits can add 1.5 to 2 kg, and you can feel the packs pressing against your chest. You may wear it for an hour or two while others get ready, so you avoid leaning on anything if there are hits on your back. I describe it in detail in <a href=\"on-set.html#day\">On the day</a>."),
   ("I have never worn a squib. How do I prepare?",
    "Ask for a walk-through before the shoot day: how the hits are built, how they feel, the order they fire in, and what you should and should not do. With the right insurance in place, a short session to feel a single hit takes away most of the nerves. During the take, two rules: do not look down until every hit has gone, and do not cover the hits with your arms. You can always say stop."),
  ]),
