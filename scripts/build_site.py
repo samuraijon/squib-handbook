@@ -365,7 +365,7 @@ def dirbar(fname):
                         for cf, cg, _, cn, ct, _, _ in CHAPTERS if cg == gid)
         groups += f'<div class="dgrp" style="--a:{ga}"><b>{gn}</b>{links}</div>'
     return (f'<div class="dirbar"><div class="w"><nav class="crumbs" aria-label="Breadcrumb">{crumbs}</nav>'
-            f'<details class="alldir"><summary>All chapters</summary><div class="dirpanel">{groups}</div></details></div></div>')
+            '</div></div>')
 
 def docmeta(fname):
     f, g, did, n, t, s, ic = CH[fname]
