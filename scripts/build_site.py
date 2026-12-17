@@ -40,7 +40,7 @@ HB = [  # handbook entry points: file, short, title, accent, one-liner
 ]
 HB_ICON = {'preface.html':'q','bullet.html':'drip','arrows.html':'arrow','on-set.html':'clap','blood.html':'drop','faq.html':'q'}
 NAV = [("handbook.html", "Handbook", True), ("portfolio.html", "Portfolio", False),
-       ("kit.html", "Kits", False), ("about.html", "About", False), ("get-it-done.html", "Get it done", False), ("support.html", "160 squib challenge", False)]
+       ("kit.html", "Kits", False), ("about.html", "About", False), ("get-it-done.html", "Get it done", False), ("support.html", "200 squib challenge", False)]
 MENU = [(h[0], h[2], h[3], h[4]) for h in HB]
 
 # ---------------------------------------------------------------- art
@@ -164,7 +164,7 @@ VMETA = {
  'V07': ('Long', 'Air', 'Navy parka, navy shell', 30, 'A reusable compressed-air hit: build, test and reload.', 'Next'),
  'V08': ('Long', 'Firecracker (R&D)', 'Navy Arctic Swirl parka', 20, 'The phone-controlled firing box, ending in a 20-hit sequence.', 'Next'),
  'V10': ('Short', 'Blood', '', 0, 'Mixing fake blood that flows and reads on camera.', 'Next'),
- 'V12': ('Long', 'Firecracker (R&D)', 'Navy Arctic Swirl parka', 0, 'A record attempt: 160 hits on one costume.', 'Later'),
+ 'V12': ('Long', 'Firecracker (R&D)', 'Navy Arctic Swirl parka', 0, 'A record attempt: 200 hits on one costume.', 'Later'),
  'V13': ('Short film', 'Firecracker (R&D)', 'Cycling jerseys', 16, 'Eight hits on a rider on a trainer, ending with a fall.', 'Next'),
  'V14': ('Stills and GIF', 'Firecracker (R&D)', 'Parkas, ski jacket, gilet', 21, 'New lead image and GIF for the encyclopedia article.', 'Now'),
  'V17': ('Test', 'Firecracker (R&D)', 'Parka, shell, white ski jackets', 12, 'Four hits on a mannequin first, then on me. Hand cut against laser burst.', 'Now'),
@@ -195,7 +195,7 @@ VMETA = {
 }
 VT = {'V01': 'Blood squibs 101: how a hit works', 'V02': 'What makes a hit look real', 'V03': 'Costume prep and selection',
  'V04': 'Three ways to make a bullet hit, priced', 'V07': 'DIY compressed-air squibs', 'V08': 'Getting shot 20 times: the firing box',
- 'V10': 'Fake blood for squibs', 'V12': 'The 160-squib challenge', 'V13': 'Cycling jersey short film', 'V14': 'Encyclopedia image and GIF',
+ 'V10': 'Fake blood for squibs', 'V12': 'The 200 squib challenge', 'V13': 'Cycling jersey short film', 'V14': 'Encyclopedia image and GIF',
  'V17': 'Test day 1: a four-hit jacket', 'V18': 'Test day 2: a 20-hit jacket', 'V19': 'Test day 3: a cycling jersey',
  'V20': 'Practical squibs vs CGI blood', 'V21': 'Squib day with an effects company', 'V22': 'Air squibs: 10 hits, reset in 5 minutes',
  'V23': 'A squib day on set', 'V24': 'Test day 4: pack position, grain, scoring', 'V27': 'Disc test: blood volume',
@@ -285,7 +285,7 @@ def footer():
              + billing("shot", "In camera", "real fabric, fake blood") + billing("questions?", "Ask me anything") + '</div>')
     return (f'<footer><div class="w">{bills}</div><div class="w fgrid"><div><a class="logo" href="index.html">{logo_svg()}{BRAND}</a>'
             '<p class="fcap">Engineering for film: blood squibs, arrow hits and stabbings.</p></div>'
-            f'<div><b>Handbook</b>{hb}</div><div><b>Site</b><a href="portfolio.html">Portfolio</a><a href="kit.html">Kits</a><a href="support.html">160 squib challenge</a>'
+            f'<div><b>Handbook</b>{hb}</div><div><b>Site</b><a href="portfolio.html">Portfolio</a><a href="kit.html">Kits</a><a href="support.html">200 squib challenge</a>'
             '<a href="get-it-done.html">Get it done</a><a href="about.html">About</a>'
             '<a href="legal.html">Privacy and terms</a></div></div>'
             '<div class="w fine">&#169; 2026</div></footer>')
@@ -491,7 +491,7 @@ home = (hero("Three ways to kill someone (in a movie)", "Behind the scenes",
  + sec('<p class="eyebrow">The handbook</p><h2>Everything, chapter by chapter</h2>'
    '<p class="lead2">One page per chapter. Facts first, my opinions clearly marked, sources at the end of each page.</p>'
    + HB_DIRECTORY, "tint hbsec", id_="handbook")
- + sec('<div class="nutshell"><div class="nstext"><p class="eyebrow">160 squib challenge</p><h2>Help me break the 160 squib challenge</h2>'
+ + sec('<div class="nutshell"><div class="nstext"><p class="eyebrow">200 squib challenge</p><h2>Help me with the 200 squib challenge</h2>'
    '<p class="lead2">The Guinness World Records title for the most squibs set off on one person stands at 157 of 160. I want to beat it on one costume, filmed properly, with every hit counted.</p>'
    '<p>This handbook is free. It brings together what I have learnt over the years and the best of what is scattered across books and the internet. '
    'I am also the main contributor to several Wikipedia articles on the subject, including the one on bullet hit squibs. A coffee helps keep it going and goes towards the attempt.</p>'
@@ -655,7 +655,7 @@ chapter("bullet-history.html",
  'The patents are listed at the end of this chapter.</p>'
  + op('<p>The films I grew up with, from the 80s, 90s and early 2000s, are where this started for me. Costumes torn open from the inside and blood bursting out, all of it happening in front of the camera. '
       'Knowing how much preparation sits behind those few seconds only adds to my respect for the people who made them.</p>', "Opinion: where it started for me")
- + '' + example('<p>Older books are a reminder that the vocabulary has always been loose. Clark\'s 1966 manual on mechanical effects notes that bullet hits are often wrongly called squibs, and describes the backing plate as protecting the actor while focusing the force outwards. Corbould, quoted by Rickitt, calls keeping track of hits a logistical job in itself.</p>', "From the books") + '' + video('V12', 'The 160 squib challenge', 'A record attempt, done properly') + vids('V40', 'V14') + '' + example('<p>Before squibs, a hit was sold by the actor clutching the wound and falling, helped by editing and sound, and some early productions even used real gunfire. Cecil B. DeMille recalled a fatal accident in 1915 on <i>The Captive</i>, when a live round was fired by mistake. Later craft went the other way: for <i>The Wild Bunch</i> raw meat was added to exit wounds, and for <i>The Godfather</i> Dick Smith built more than a hundred tear-away wounds pulled off on invisible lines. Film School Rejects sums it up: squib hits are stylised rather than realistic, and they depend on costume and effects working closely together.</p>', "From the sources") + '<h2 id="digital-era">The digital era, 2000s to today</h2>'
+ + '' + example('<p>Older books are a reminder that the vocabulary has always been loose. Clark\'s 1966 manual on mechanical effects notes that bullet hits are often wrongly called squibs, and describes the backing plate as protecting the actor while focusing the force outwards. Corbould, quoted by Rickitt, calls keeping track of hits a logistical job in itself.</p>', "From the books") + '' + video('V12', 'The 200 squib challenge', 'A record attempt, done properly') + vids('V40', 'V14') + '' + example('<p>Before squibs, a hit was sold by the actor clutching the wound and falling, helped by editing and sound, and some early productions even used real gunfire. Cecil B. DeMille recalled a fatal accident in 1915 on <i>The Captive</i>, when a live round was fired by mistake. Later craft went the other way: for <i>The Wild Bunch</i> raw meat was added to exit wounds, and for <i>The Godfather</i> Dick Smith built more than a hundred tear-away wounds pulled off on invisible lines. Film School Rejects sums it up: squib hits are stylised rather than realistic, and they depend on costume and effects working closely together.</p>', "From the sources") + '<h2 id="digital-era">The digital era, 2000s to today</h2>'
  '<p>In the 2000s CGI blood arrived as flat 2D sprays composited over the shot. It was cheap on the day and needed no licence, '
  'but it rarely followed the body or the light. In the 2010s blood simulated in 3D, in tools such as Houdini and Blender, came much closer to the real thing, '
  'at the cost of skilled work on every shot. In the 2020s AI tools began to generate hits, wounds and blood directly from footage. '
@@ -1265,7 +1265,7 @@ chapter("faq.html",
  [], "Questions about movie bullet hits, arrow hits and stabbings, grouped by topic.")
 
 # ================================================================ PORTFOLIO
-vids = [("V07", "DIY compressed air squibs", "Pneumatic", None), ("V20", "Practical squibs vs CGI blood", "Side by side", None), ("V02", "What makes a hit look real", "Six variables", None), ("V04", "Three ways, priced", "Pyro, air, CGI", None), ("V18", "Test day 2: a 20-hit jacket", "Many hits", None), ("V39", "Becoming a licensed squib technician", "EU route", None), ("V12", "The 160 squib challenge", "Record attempt", None),
+vids = [("V07", "DIY compressed air squibs", "Pneumatic", None), ("V20", "Practical squibs vs CGI blood", "Side by side", None), ("V02", "What makes a hit look real", "Six variables", None), ("V04", "Three ways, priced", "Pyro, air, CGI", None), ("V18", "Test day 2: a 20-hit jacket", "Many hits", None), ("V39", "Becoming a licensed squib technician", "EU route", None), ("V12", "The 200 squib challenge", "Record attempt", None),
         ("V01", "Blood squibs 101", "Overview", "thumb-how-made.jpg"), ("V17", "Test day 1: a four-hit jacket", "Mannequin first, then me", "four-hits-after.jpg"),
         ("V08", "Getting shot 20 times", "The firing box", None), ("V22", "Air squibs, part 1", "Pneumatic", None),
         ("V03", "Costume prep and selection", "Behind the scenes", "scrubs-before.jpg"), ("V38", "Why squib holes look fake", "Laser burst tests", None),
@@ -1283,7 +1283,7 @@ pf = (hero("Portfolio", "Photos and videos", "Everything shot so far, and what's
 page("portfolio.html", "Portfolio", pf, "Photos and videos of practical bullet hits.")
 
 # ================================================================ SUPPORT
-sp_body = ('<div class="intro"><p>The 160 squib challenge is a passion project, not a life goal. I have wanted to do it for a long time: set off more squibs on one person than anyone has before, on one costume, in one take, filmed properly and with every hit counted.</p></div>'
+sp_body = ('<div class="intro"><p>The 200 squib challenge is a passion project, not a life goal. I have wanted to do it for a long time: set off more squibs on one person than anyone has before, on one costume, in one take, filmed properly and with every hit counted.</p></div>'
  + '<h2 id="what">What it is</h2><p>The current Guinness World Records title for the most squibs set off on one person stands at 157 of 160, set by Daugherty in 2005. Let\'s break it with a margin: I am planning for 200 hits.</p>'
  '<p>Everything else in this handbook says to buy duplicates and plan for several takes. This is the exception. Two hundred hits can only go off once, so it is a one-shot attempt, and all the care goes into testing and rehearsal before the day.</p>'
  + '<h2 id="maths">The maths</h2><p>Some quick numbers before anything gets built.</p>'
@@ -1318,9 +1318,9 @@ sp_body = ('<div class="intro"><p>The 160 squib challenge is a passion project, 
  '<h2 id="coffee">Support with any amount</h2><p>What your support pays for: the costumes, blood and squibs for the tests, and the time it takes to write the handbook and make the videos. '
  'For scale: a coffee costs €5, each squib about €50, and a good North Face parka about €500. Any amount helps, and you can leave your vote in the message.</p>'
  '<p class="ctarow"><b>Use the orange coffee button at the bottom right of this page.</b></p>')
-docpage("support.html", "Support", "The 160 squib challenge", "Help me break the record for the most squibs set off on one person.",
+docpage("support.html", "Support", "The 200 squib challenge", "Help me break the record for the most squibs set off on one person.",
  '<span class="badge">TL;DR</span><ul><li>Record to beat: 157 of 160 squibs on one person.</li><li>Target: 200 hits, one costume, one take.</li><li>20 ml a hit: 4 litres of blood, about 7 kg of rig.</li><li>Budget: about €15,500, mostly squibs and plates.</li><li>Buy me a coffee and vote on the costume and simulant.</li></ul>',
- sp_body + '<script data-name="BMC-Widget" data-cfasync="false" src="https://cdnjs.buymeacoffee.com/1.0.0/widget.prod.min.js" data-id="samuraijon" data-description="Support me on Buy me a coffee!" data-message="Thank you. €5 is a coffee, €50 is a squib and €500 is a TNF down parka. Every bit gets the 200 squib challenge closer." data-color="#FF813F" data-position="Right" data-x_margin="18" data-y_margin="18"></script>', "SE-160", "The 160 squib challenge: a record attempt, its maths, budget and plan.", acc="#FF8A3D", img="four-hits-after.jpg", pos="center 35%")
+ sp_body + '<script data-name="BMC-Widget" data-cfasync="false" src="https://cdnjs.buymeacoffee.com/1.0.0/widget.prod.min.js" data-id="samuraijon" data-description="Support me on Buy me a coffee!" data-message="Thank you. €5 is a coffee, €50 is a squib and €500 is a TNF down parka. Every bit gets the 200 squib challenge closer." data-color="#FF813F" data-position="Right" data-x_margin="18" data-y_margin="18"></script>', "SE-200", "The 200 squib challenge: a record attempt, its maths, budget and plan.", acc="#FF8A3D", img="four-hits-after.jpg", pos="center 35%")
 
 # ================================================================ GET IT DONE
 
