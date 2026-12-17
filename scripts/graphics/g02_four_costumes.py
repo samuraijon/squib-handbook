@@ -13,11 +13,12 @@ def draw(fname,title,sub,cards):
         x=280+i*450
         pts=[(x-115,755),(x-115,455),(x-195,515),(x-220,480),(x-130,387),(x-35,357),(x+35,357),(x+130,387),(x+220,480),(x+195,515),(x+115,455),(x+115,755)]
         ax.add_patch(Polygon(pts,closed=True,fc=NAVY,ec=EDGE,lw=3)); ax.plot([x,x],[357,755],color=EDGE,lw=2)
+        if "cut" in parts:
+            for dx in (-55,55):
+                mx=x+dx+(32 if dx<0 else -32)
+                ax.plot([mx,mx],[HITS[0][1]-5,HITS[-1][1]+H+5],color=YEL,lw=3,ls=(0,(6,4)))
         for dx,dy in HITS:
             cx=x+dx; hy=dy+H-12   # hole at bottom of the outline
-            if "cut" in parts:
-                side=-1 if dx<0 else 1
-                ax.plot([cx+side*32]*2,[dy-5,dy+H+5],color=YEL,lw=3,ls=(0,(6,4)))
             if "outline" in parts:
                 ax.add_patch(Rectangle((cx-20,dy),40,H,fill=False,ec=LT,lw=1.4,ls=(0,(4,3))))
             if "burst" in parts:
@@ -33,12 +34,12 @@ def draw(fname,title,sub,cards):
     ax.text(90,1010,"Yellow dashed line: lining cut open for access.   Dashed outline: where each squib sits.   Rays: burst pattern, at the bottom of the squib.",color=GREY,fontsize=16)
     fig.savefig("site/img/"+fname,facecolor=BG); plt.close(fig)
 R=("cut","outline")
-draw("G02_four_jackets.png","Option A: the hero is the third take","Hero opened inside; the spare stays new and can be returned",[
+draw("G02b_four_jackets.png","Option B: the hero is the third take","Hero opened inside; the spare stays new and can be returned",[
  ("HERO","Lining opened, shell intact","Acting now, third take if needed",RED,("cut",)),
  ("TAKE 1","Rigged and fired","Blown on the first take",RED,R+("blown",)),
  ("TAKE 2","Rigged, not yet fired","Ready for the second take",RED,R+("burst",)),
  ("SPARE","New, not used","Can be returned","white",())])
-draw("G02b_four_jackets.png","Option B: the spare is the third take","Hero stays untouched; the spare is opened and weakened, no hits",[
+draw("G02_four_jackets.png","Option A: the spare is the third take","Hero stays untouched; the spare is opened and weakened, no hits",[
  ("HERO","Untouched","Acting before the hit","white",()),
  ("TAKE 1","Rigged and fired","Blown on the first take",RED,R+("blown",)),
  ("TAKE 2","Rigged, not yet fired","Ready for the second take",RED,R+("burst",)),
