@@ -796,7 +796,7 @@ chapter("bullet-costume.html",
  'A dense, irregular perforation pattern, for example cut with a laser, tears into a ragged hole. Laser perforation does not suit every fabric, so test it first. Sanding and scoring are other ways of weakening the fabric.</p>'
  + fig("G04_tear_types.png", "Three ways to prepare a hole. A plain cut opens in a cross. Small hand perforations give a starting point but often still tear along the weave. A dense, irregular pattern tears into a ragged hole.")
  + tip('<p>Test the tear on a hidden area of the same garment first, such as the bottom hem at the back, beneath the hood, or the back if the back will not be seen. The same spots work for test-firing a hit on the take 1 or take 2 garment itself, before committing to the visible spots. If a back shot comes up later, frame it a little tighter so the tested spot stays out of frame. '
-       'Thin fabrics such as jerseys often need little or no weakening. Thick shells and down jackets always do.</p>')
+       'Thin fabrics such as jerseys still need perforating. Thick shells and down jackets need more weakening.</p>')
  + '<p>Air is the hard case. A pneumatic hit does not have the energy to tear fabric, so the hole is usually cut through completely, and a cut is hard to hide before the shot, '
  'especially with frayed edges. From a few metres away nobody sees it. In a close-up you will, and the cuts may need removing in post. '
  'Some editors cut in on the frame just before the burst, so the prepared hole is never seen whole.</p>'
