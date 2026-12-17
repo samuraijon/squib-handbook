@@ -360,6 +360,10 @@ section.pathsec{padding-top:0}
 .chlist.big a{background:var(--card);border:1px solid var(--line);padding:16px 16px}
 @media (max-width:1000px){.hbdir{grid-template-columns:1fr 1fr}}
 @media (max-width:800px){.nutshell,.paths,.hbdir,.chlist.big{grid-template-columns:1fr}.nutshell{gap:26px}}
+.tipbox,.exbox{margin:24px 0;padding:16px 20px;border-radius:14px;background:#eef6ff;border-left:5px solid var(--blue)}
+.exbox{background:#f3effd;border-left-color:var(--purple)}
+.tipbox p:last-child,.exbox p:last-child{margin:0}
+.tlabel2{display:block;font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#2463ad;margin-bottom:6px}.exbox .tlabel2{color:#6a3fd0}
 /* chapter pages */
 .dirbar{background:#fff;border-bottom:1px solid var(--line);position:relative;z-index:50}
 .dirbar .w{display:flex;justify-content:space-between;align-items:center;gap:14px;min-height:48px;font-size:14px}
