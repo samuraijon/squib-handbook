@@ -184,7 +184,7 @@ form.interest{background:var(--card);border:1px solid var(--line);border-radius:
 .vthumb .play{position:absolute;inset:0;margin:auto;width:52px;height:52px;border-radius:50%;background:rgb(255 255 255/.92);color:#14182a;display:grid;place-items:center;font-size:18px;padding-left:4px}
 .vthumb .vid{position:absolute;left:10px;top:8px;font-size:12px;font-weight:700;color:#fff;letter-spacing:.1em}
 .vthumb .soon{position:absolute;right:10px;bottom:8px;font-size:11px;font-weight:700;color:#fff;background:rgb(0 0 0/.45);padding:2px 8px;border-radius:999px}
-.video b{display:block;font-size:16px}.video span{color:var(--mut);font-size:14px}
+.video b{display:block;font-size:16px}.video span{color:var(--mut);font-size:14px}.vtags{display:flex;flex-wrap:wrap;gap:5px;margin:5px 0 4px}.vtags i{font-style:normal;font-size:12px;font-weight:600;padding:2px 8px;border-radius:999px;background:#eef1f7;color:#3a4a63}.video.dim{opacity:.5;filter:grayscale(1)}.video.dim:hover{opacity:.8}.vlist{margin:18px 0}
 .vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:8px 24px}.vgrid .video{flex-direction:column;align-items:stretch}.vgrid .vthumb{flex:none;width:100%}
 .vgrid.sm{grid-template-columns:repeat(auto-fill,minmax(170px,1fr))}.vgrid.sm .vthumb{aspect-ratio:9/16}
 .masonry{columns:3 280px;column-gap:18px}.masonry .fig{break-inside:avoid;margin:0 0 18px}
