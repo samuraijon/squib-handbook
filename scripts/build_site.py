@@ -694,7 +694,7 @@ chapter("bullet-costume.html",
  'Add a hero costume for every other scene and an untouched backup in case of spilt coffee or a torn seam. The usual rule is to plan for one take, shoot two and keep the rest as insurance, '
  'because the value of each further take drops quickly.</p>'
  + count_table
- + '<p>The squibs, not the garments, are the expensive part. A €400 jacket costs about as much as six to eight squibs, and a set costs money by the minute, '
+ + '<p>The squibs, not the garments, are the expensive part. A €400 jacket costs about as much as three squibs once labour and time are counted, and a set costs money by the minute, '
  'so an extra garment is cheap insurance. Productions destroy cars without anyone complaining, and a jacket is no different.</p>'
  '<p>With many people being shot, the numbers grow quickly. Twenty people with five hits each, over three takes, means three hundred squibs. A more efficient approach is to do the same for everyone: the third garment, which is the spare, '
  'is cut open and weakened but has no hits, and a bank of finished hits is kept on set. If a third take is needed, the hits go into the prepared garments of the people who need it, which takes far less time than preparing a garment from scratch. '
