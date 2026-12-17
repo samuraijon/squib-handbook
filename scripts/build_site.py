@@ -555,7 +555,7 @@ chapter("bullet-history.html",
  'The patents are listed at the end of this chapter.</p>'
  + op('<p>The films I grew up with, from the 80s, 90s and early 2000s, are where this started for me. Costumes torn open from the inside and blood bursting out, all of it happening in front of the camera. '
       'Knowing how much preparation sits behind those few seconds only adds to my respect for the people who made them.</p>', "Opinion: where it started for me")
- + '' + example('<p>Older books are a reminder that the vocabulary has always been loose. Clark\'s 1966 manual on mechanical effects notes that bullet hits are often wrongly called squibs, and describes the backing plate as protecting the actor while focusing the force outwards. Corbould, quoted by Rickitt, calls keeping track of hits a logistical job in itself.</p>', "From the books") + '<h2 id="digital-era">The digital era, 2000s to today</h2>'
+ + '' + example('<p>Older books are a reminder that the vocabulary has always been loose. Clark\'s 1966 manual on mechanical effects notes that bullet hits are often wrongly called squibs, and describes the backing plate as protecting the actor while focusing the force outwards. Corbould, quoted by Rickitt, calls keeping track of hits a logistical job in itself.</p>', "From the books") + '' + video('V12', 'The 160 squib challenge', 'A record attempt, done properly') + '<h2 id="digital-era">The digital era, 2000s to today</h2>'
  '<p>In the 2000s CGI blood arrived as flat 2D sprays composited over the shot. It was cheap on the day and needed no licence, '
  'but it rarely followed the body or the light. In the 2010s blood simulated in 3D, in tools such as Houdini and Blender, came much closer to the real thing, '
  'at the cost of skilled work on every shot. In the 2020s AI tools began to generate hits, wounds and blood directly from footage. '
@@ -652,7 +652,7 @@ chapter("bullet-device.html",
  '<tr><td>Resets take far longer than planned</td><td>Indoor clean-up, no prepared spare, blood on the set</td><td>Prepared spares, floor protection, a reset time agreed with the AD in advance</td></tr>'
  '<tr><td>Slippery floor after the take</td><td>Blood volume from several hits</td><td>Floor protection, towels ready, clean before anyone moves</td></tr>'
  '<tr><td>A hit does not fire</td><td>Many possible causes</td><td>Follow the misfire procedure; nobody approaches until the technician says so</td></tr>'
- '</table>') + '<h2 id="other">Other methods</h2>'
+ '</table>') + '' + video('V04', 'Three ways to make a bullet hit, priced', 'Pyro, air and CGI side by side') + '<h2 id="other">Other methods</h2>'
  '<p>Low-budget alternatives exist. A fishing line can pull a washer through a pre-cut hole, and small igniters or electric matches have been used for tiny hits. '
  'None of them has the initial burst of a squib. Pre-assembled hits, sold ready to fit, save time on set but leave less room to tune the effect.</p>'
  + '<a class="buyone" href="pneumatic-squib-kit.html"><span class="badge warm">Collecting interest</span><b>Rather buy one?</b><span>The Pneumatic Squib Kit, if enough people want one.</span></a>'
@@ -776,7 +776,7 @@ chapter("bullet-costume.html",
       '<p>Productions often return unused costumes to the shop to save money, which is reasonable for a garment nobody has worn. Returning one that has been worn on set, sometimes with the tags still attached, is another matter, and I do not agree with it.</p>'
       '<p>As an actor, I negotiate to keep the costumes, or to buy them from my fee. The fired ones are often thrown away anyway. To me they are art pieces. The clean ones I can still wear, and so can a spare that was opened but never fired. It will be less waterproof with the weakened spots, but it is still worth salvaging.</p>',
       "Opinion: four instead of eight")
- + '<h2 id="placing">Planning and placing the hits</h2>'
+ + '' + video('V18', 'Test day 2: a 20-hit jacket', 'Many hits on one costume') + video('V19', 'Test day 3: a cycling jersey', 'Four to six hits on thin kit') + '<h2 id="placing">Planning and placing the hits</h2>'
  '<p>Plan the hits with the director before anything is built. Put stickers or dots on the costume where each hit goes, on the actor if possible, and decide whether it reads well or is too much. '
  'For one or two hits the upper chest reads best, because the shot can be framed tightly on the face and chest, or at half or full body. From about five to ten hits, '
  'the whole body becomes the canvas, including the arms and the back. Keep hits away from the face, seams, stitching and where the hood hangs, and space them so they look random and leave room for the blood to run.</p>'
@@ -791,7 +791,7 @@ chapter("bullet-costume.html",
  + op('<p>I start with one hit on each side of the chest and build out from there.</p>')
  + example('<p>In <a href="https://www.youtube.com/watch?v=SOMCkxP2Qk4">this behind-the-scenes video</a> the crew label each squib by size, half a grain or one grain, and test-fire behind the shirt at its bottom hem, where it will not be seen. '
  'Both are smart habits. The right size depends on the amount of blood and on the fabric, so labelling avoids mix-ups on the day.</p>')
- + '' + RH('stunts') + '<h2 id="tear">Preparing the tear</h2>'
+ + '' + RH('stunts') + '' + video('V50', 'Aftermath costumes', 'Short') + '<h2 id="tear">Preparing the tear</h2>'
  '<p>Even with pyro, the fabric is weakened where each hit lands. It is perforated from the inside rather than cut open, so the outside still looks untouched. '
  'A plain cut opens into a neat cross, which looks fake. Small hand perforations in a cross, an X or a star give the tear a starting point, but on woven fabric the tear still tends to follow the weave into a cross shape. '
  'A dense, irregular perforation pattern, for example cut with a laser, tears into a ragged hole. Laser perforation does not suit every fabric, so test it first. Sanding and scoring are other ways of weakening the fabric.</p>'
@@ -982,7 +982,7 @@ chapter("on-set.html",
    'The actor screamed, blood went everywhere and the canteen erupted. The same book advises asking for a demonstration in a safe, controlled area before the shoot day, '
    'and having the effects team at any stunt rehearsal that involves them (Gill, <i>Running the Show</i>).</p>', "From a production") + '' + tip('<p>Long days in a rigged costume are tiring. The hits add weight and warmth, and sitting or leaning can press on the packs. '
  'Give the actor a chair without arms where they can sit upright, keep them out of the sun, and agree a simple way to call the technician at any time. '
- 'Blood on skin and hair washes off with warm water and soap; tell the makeup team about any skin allergies in advance.</p>') + '' + RH('ad','actor','camera') + '<h2 id="cut">After “cut”</h2>'
+ 'Blood on skin and hair washes off with warm water and soap; tell the makeup team about any skin allergies in advance.</p>') + '' + RH('ad','actor','camera') + '' + video('V49', 'What getting squibbed feels like', 'Short') + video('V42', 'Safety check in 15 seconds', 'Short') + '<h2 id="cut">After “cut”</h2>'
  '<p>Stay where you are. A thumbs up is fine, but wait for the technician to confirm that every planned hit has fired. Sometimes a costume fires in two sections, '
  'some hits for one shot and the rest for the next set-up. Then the costume department takes continuity photos, full body and close-ups, for matching takes and later scenes, and the footage from every camera is reviewed.</p>'
  '<p>If there is a second take, the used costume comes off and is laid flat so the blood stops running down it. If there is no room, hang it. '
@@ -1001,7 +1001,7 @@ chapter("on-set.html",
  'Anything in flight, and any charge in the costume, is planned and supervised by qualified people.</p>'
  '<p><b>Weapons.</b> I focus on the engineered effects rather than on weapons. A gun firing can be synchronised with the hits, but usually the hits are filmed on their own, with the shooter out of shot, and the two are cut together. '
  'Prop firearms on set are the responsibility of a qualified armourer.</p>'
- '<h2 id="licence">Licences and certification</h2>'
+ '' + video('V39', 'How to become a licensed squib technician', 'EU route') + '<h2 id="licence">Licences and certification</h2>'
  '<p>The rules differ by country, and the EU, the UK and the US each have their own system, with further rules by state, province or city. The first step is to find out what is required where you work and to get certified for that. On a production, a locally licensed technician is not optional. In the EU, pyrotechnic articles for stage and film '
  'are classed T1 or T2, and other pyrotechnic articles P1 or P2. The film squibs made by De La Mare and Köhler are sold as T2, so you need the matching certification to buy and use them. '
  'Suppliers will ask for your licence before they sell. Getting certified can involve a course, an exam, supervised experience logged in a logbook, or a combination of these.</p>'
@@ -1047,7 +1047,7 @@ chapter("blood.html",
  '<h2 id="pack">The pack</h2>'
  '<p>The blood travels in a sealed pouch under the costume, prepared ahead of the shoot. A long pack gives a burst and then a run; a short one mostly a mist. '
  'Glue the whole front of the pack to the costume so the blood goes out, not down the inside: see <a href="bullet-costume.html#fixing">Fixing the hit inside</a>.</p>'
- '' + RH('makeup') + '<h2 id="show">Does it show?</h2>'
+ '' + RH('makeup') + '' + video('V10', 'Fake blood for squibs', 'Short') + video('V43', 'Guess the ml', 'Short') + '<h2 id="show">Does it show?</h2>'
  '<p>Light colours show every drop. Dark fabrics need backlight or more opaque blood. Avoid red costumes for blood hits; red is fine for dry dust or debris hits. On waterproof shells, use it thicker. '
  'And plan the clean-up: it stains skin, base layers and floors.</p>'
  '<h2 id="wet">The aftermath look</h2>'
@@ -1155,13 +1155,13 @@ chapter("faq.html",
  [], "Questions about movie bullet hits, arrow hits and stabbings, grouped by topic.")
 
 # ================================================================ PORTFOLIO
-vids = [("V07", "DIY compressed air squibs", "Pneumatic", None), ("V20", "Practical squibs vs CGI blood", "Side by side", None), ("V47", "Arrow hits", "Arrows and blood", None), ("V02", "What makes a hit look real", "Six variables", None),
+vids = [("V07", "DIY compressed air squibs", "Pneumatic", None), ("V20", "Practical squibs vs CGI blood", "Side by side", None), ("V47", "Arrow hits", "Arrows and blood", None), ("V02", "What makes a hit look real", "Six variables", None), ("V04", "Three ways, priced", "Pyro, air, CGI", None), ("V18", "Test day 2: a 20-hit jacket", "Many hits", None), ("V39", "Becoming a licensed squib technician", "EU route", None), ("V12", "The 160 squib challenge", "Record attempt", None),
         ("V01", "Blood squibs 101", "Overview", "thumb-how-made.jpg"), ("V17", "Test day 1: a four-hit jacket", "Mannequin first, then me", "four-hits-after.jpg"),
         ("V08", "Getting shot 20 times", "The firing box", None), ("V22", "Air squibs, part 1", "Pneumatic", None),
         ("V03", "Costume prep and selection", "Behind the scenes", "scrubs-before.jpg"), ("V38", "Why squib holes look fake", "Laser burst tests", None),
         ("V23", "A squib day on set", "Long form", "hit-river.jpg"), ("V19", "Test day 3: cycling jersey", "Does a jersey need scoring?", None),
         ("V13", "Kill the cyclist now", "Short film", None), ("V28", "Art film: the woods", "One jacket, twenty hits", None)]
-shorts = [("V30", "What is a bullet hit squib"), ("V35", "Cutting the costume and making the hole"), ("V50", "One jacket on screen is four"), ("V41", "Cross tear vs laser burst"),
+shorts = [("V30", "What is a bullet hit squib"), ("V35", "Cutting the costume and making the hole"), ("V43", "Guess the ml"), ("V40", "I wrote Wikipedia's squib article"), ("V10", "Fake blood for squibs"), ("V50", "One jacket on screen is four"), ("V41", "Cross tear vs laser burst"),
           ("V49", "What getting squibbed feels like"), ("V42", "Safety check in 15 seconds"), ("V44", "€100 a squib")]
 pf = (hero("Portfolio", "Photos and videos", "Everything shot so far, and what's coming. Videos also sit inside each chapter.", img="four-hits-after.jpg", accent="#ff6fae", pos="center 35%")
  + sec('<h2>Photos</h2><div class="masonry">' + fig("hit-river.jpg", "Rain jacket hit by a river, golden hour.")
