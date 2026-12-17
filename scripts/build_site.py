@@ -547,7 +547,7 @@ chapter("bullet-history.html",
  'The patents are listed at the end of this chapter.</p>'
  + op('<p>The films I grew up with, from the 80s, 90s and early 2000s, are where this started for me. Costumes torn open from the inside and blood bursting out, all of it happening in front of the camera. '
       'Knowing how much preparation sits behind those few seconds only adds to my respect for the people who made them.</p>', "Opinion: where it started for me")
- + '<h2 id="digital-era">The digital era, 2000s to today</h2>'
+ + '' + example('<p>Older books are a reminder that the vocabulary has always been loose. Clark\'s 1966 manual on mechanical effects notes that bullet hits are often wrongly called squibs, and describes the backing plate as protecting the actor while focusing the force outwards. Corbould, quoted by Rickitt, calls keeping track of hits a logistical job in itself.</p>', "From the books") + '<h2 id="digital-era">The digital era, 2000s to today</h2>'
  '<p>In the 2000s CGI blood arrived as flat 2D sprays composited over the shot. It was cheap on the day and needed no licence, '
  'but it rarely followed the body or the light. In the 2010s blood simulated in 3D, in tools such as Houdini and Blender, came much closer to the real thing, '
  'at the cost of skilled work on every shot. In the 2020s AI tools began to generate hits, wounds and blood directly from footage. '
@@ -569,6 +569,7 @@ chapter("bullet-history.html",
   "Rickitt, R. (2007). <i>Special Effects: The History and Technique</i>. Billboard Books.",
   "Kawin, B. F. (1992). <i>How Movies Work</i>. University of California Press, p. 358.",
   "Kendrick, J. (2009). <i>Hollywood Bloodshed: Violence in 1980s American Cinema</i>. Southern Illinois University Press, p. 47.",
+  "Clark, F. P. (1966). <i>Special Effects in Motion Pictures: Some Methods for Producing Mechanical Special Effects</i>. SMPTE, p. 250.",
   "Patent records via Google Patents"],
  "The history of the bullet hit squib: 1940s war films, the slow-motion era, CGI blood, air rigs and AI.")
 
@@ -773,7 +774,7 @@ chapter("bullet-costume.html",
  + '<p>Without a padded garment, a foam pad behind each hit adds comfort. The cabling is then routed and tidied, and the costume is tried on. Stand, walk, check the fit and see whether anything shows. '
  'Rigged costumes are packed and transported securely, with the same care as the squibs inside them.</p>'
  + op('<p>A prepared jacket is a strange object. To the character it is an ordinary jacket that fits the scene. To the crew it is already damaged, cut open inside and weakened where every hit will land. It is a canvas waiting to be painted.</p>', "Opinion: the prepared jacket")
- + '' + RH('costume') + '<h2 id="fit">Fit, trousers and shoes</h2>'
+ + '' + RH('costume') + '' + example('<p>Andrew Lane writes that squibs on people start with pre-production meetings with wardrobe and the producers. If the costume and lighting would hide rather than show the hits, he would rather cancel them (<i>Movie Stunts &amp; Special Effects</i>, 2015).</p>', "From a book") + '<h2 id="fit">Fit, trousers and shoes</h2>'
  '<p>Hits add volume. With one or two hits, the actor\'s normal size is fine. With ten or twenty, a size up can hang better, but those duplicates then cannot double as the backup, '
  'and longer sleeves can look odd. Some productions add a rear zip to stunt jackets so the actor can put them on without disturbing the hits. Tight garments such as jerseys must be the right size, or the wrinkles give it away.</p>'
  '<p>Think about the rest of the outfit too. Blood ends up on trousers and shoes. Have a spare pair of trousers, or treat them with a waterproofing spray so the blood runs off between takes.</p>'
@@ -785,6 +786,7 @@ chapter("bullet-costume.html",
  + video("V03", "Costume prep and selection", "Why a two-second shot needs several jackets", "scrubs-before.jpg")
  + safetynote(),
  ["My craft notes and shoots. Costume counts and costs are working figures.",
+  "Lane, A. (2015). <i>Movie Stunts &amp; Special Effects: A Comprehensive Guide to Planning and Execution</i>. Bloomsbury Academic, p. 302.",
   "Cole, H. and Burke, K. (2005). <i>Costuming for Film: The Art and the Craft</i>. Silman-James Press, p. 153.",
   "Gill, L. (2012). <i>Running the Show: The Essential Guide to Being a First Assistant Director</i>. Focal Press, p. 72.",
   "<a href='https://www.youtube.com/watch?v=UtCR3g0CFEQ'>Video on holding pre-cut holes closed with tissue paper</a>",
@@ -884,7 +886,7 @@ chapter("on-set.html",
  + example('<p>On one production we had ten hits per jacket and three takes. A test about two months before settled the charge size, the blood volume and mix, the firing sequence and the equipment, and the risk assessment was updated. '
            'A short rehearsal about a month before was mainly for the camera team to refine angles and timing. The hits were built and the jackets prepared a few weeks before. '
            'On the day we shot the scenes without hits in the morning, broke for lunch, then blocked the stunt and ran the safety checks again.</p>')
- + '' + RH('director','producer') + '<h2 id="risk">The risk assessment</h2>'
+ + '' + RH('director','producer') + '' + example('<p>Canada\'s <i>Special Effect Pyrotechnics Manual</i> (Natural Resources Canada, 2014) gives a useful outside view. It describes a body hit as a charge set in a protective receptacle that directs the blast away from the performer, with the covering clothing cut or weakened. It asks for meetings with everyone involved, repeated whenever a change raises the risk, dry runs for timing, and a demonstration for inexperienced performers. If performers fire their own hits, it requires a two-step ignition. The pyrotechnician in charge has the final say and must stop an effect when a hazard develops, whatever the pressure from production, and every misfire goes in the logbook.</p>', "From a manual") + '<h2 id="risk">The risk assessment</h2>'
  '<p>Every job starts with one, at the proposal stage. You think through what could go wrong, reduce each risk, and check that what remains is acceptable. It typically covers the following.</p>'
  '<ul class="t two"><li>The smallest charge that does the job</li><li>Distance from the face, eyes and ears</li><li>Ear protection and padding</li><li>Hits fixed firmly in the costume</li>'
  '<li>Slippery floors, as twenty hits leave a few hundred millilitres of blood</li><li>The actor\'s health, comfort and consent</li><li>Crew and camera positions</li>'
@@ -948,7 +950,7 @@ chapter("on-set.html",
   "Irving, D. K. and Rea, P. W. (2013). <i>Producing and Directing the Short Film and Video</i>. CRC Press, p. 132.",
   "Inouye, K. (2014). <i>The Theatrical Firearms Handbook</i>. Focal Press.",
   "Duerr, S. and Kirby, J. (2021). <i>Staging Shakespeare's Violence: My Cue to Fight</i>. Pen and Sword History, p. 276.",
-  "Natural Resources Canada (2014). <i>Special Effect Pyrotechnics Manual</i>, 3rd edition. Ottawa.",
+  "<a href='https://natural-resources.canada.ca/sites/www.nrcan.gc.ca/files/mineralsmetals/pdf/mms-smm/expl-expl/pdf/Pyrotechnics_Manual-Edition3_e.pdf'>Natural Resources Canada (2014). <i>Special Effect Pyrotechnics Manual</i>, 3rd edition</a>, sections 4.7, 4.25, 5.6 and 5.16.",
   "Brouwer, A. and Wright, T. L. (1990). <i>Working in Hollywood</i>. Crown Publishers.",
   "<a href='https://eur-lex.europa.eu/eli/dir/2013/29'>Directive 2013/29/EU</a> on pyrotechnic articles (categories T1, T2, P1, P2)",
   "<a href='https://www.latimes.com/entertainment/envelope/cotown/la-et-ct-gun-smoke-lead-safety-20160510-snap-story.html'>LA Times</a> on lead in squibs"],
@@ -977,9 +979,11 @@ chapter("blood.html",
  '<h2 id="wet">The aftermath look</h2>'
  '<p>For scenes after the shooting, a distressed duplicate of the costume can be prepared with detailed holes and painted blood, then given a high-gloss topcoat so it looks wet and fresh while being dry and clean to wear. '
  'I have tried acrylic paint and silicone-based products; results depend on the material, so test on a sample of the real costume first.</p>'
- + fig("ph-blood.jpg", "Placeholder image: fake blood. Photo: U.S. Air Force, public domain.", "wideimg")
+ + tip('<p>A clear, glossy coating brushed over dried painted blood keeps it looking wet under lights, and because it is dry it does not transfer to the set or other costumes. '
+   'Rosco describes building the blood on nylon tulle with tinted CrystalGel and a clear topcoat, which also lets the patch be sewn on and moved during rehearsals. Wet CrystalGel looks lighter and pinker and dries darker, so test a swatch first.</p>') + fig("ph-blood.jpg", "Placeholder image: fake blood. Photo: U.S. Air Force, public domain.", "wideimg")
  + video("V02", "What makes a hit look real", "Six variables, side by side"),
- ["My craft notes and tests"],
+ ["My craft notes and tests",
+  "<a href='https://www.rosco.com/spectrum/index.php/2018/10/how-to-make-convincing-bloody-costumes-that-wont-stain-everything-else/'>Rosco Spectrum</a> on bloody costumes that will not stain"],
  "Fake blood for squibs and stabbings: recipes, thin and thick blood, packs, and how it reads on camera.")
 
 # ================================================================ SHARED: QUESTIONS
