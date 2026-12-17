@@ -473,9 +473,9 @@ def kcard(fname, t, a, im, d):
 
 kits_html = ''.join(kcard(*k) for k in KITS)
 
-BMC_URL = ''  # set to the Buy Me a Coffee page once it exists
+BMC_URL = 'https://ko-fi.com/samuraijon'  # set to the Buy Me a Coffee page once it exists
 def bmc_btn():
-    return (f'<a class="btn" href="{BMC_URL}">Buy me a coffee</a>' if BMC_URL else '<span class="btn off">Buy me a coffee (link coming soon)</span>')
+    return (f'<a class="btn" href="{BMC_URL}">Support on Ko-fi</a>' if BMC_URL else '<span class="btn off">Buy me a coffee (link coming soon)</span>')
 home = (hero("Three ways to kill someone (in a movie)", "Behind the scenes",
    "A comprehensive guide to blood squibs, arrow hits, stabbings, and how the effects are made.",
    img="hit-river.jpg", pos="30% 40%", video_ok=True, full=True)
@@ -1312,12 +1312,14 @@ sp_body = ('<div class="intro"><p>The 160 squib challenge is a passion project, 
  '<li><b>The day</b><span>Witnesses, briefing, safety checks, then one go.</span></li>'
  '<li><b>After</b><span>Count every hit on the footage, submit the evidence, publish the film.</span></li></ol>'
  + video('V12', VT['V12'], None, None, False)
- + '<h2 id="vote">Vote on the attempt</h2><p>If you buy me a coffee, leave a comment with your vote:</p>'
+ + '<h2 id="vote">Vote on the attempt</h2><p>If you support on Ko-fi, leave your vote in the message:</p>'
  '<ul><li><b>The costume.</b> My current pick is a long North Face Triclimate parka. Suggest another if you have a better idea.</li>'
  '<li><b>The simulant.</b> Fake blood, down feathers, dust or red powder.</li></ul>'
- '<h2 id="coffee">Buy me a coffee</h2><p>What your support pays for: the costumes, blood and squibs for the tests, and the time it takes to write the handbook and make the videos. Use the link below. Any amount helps.</p><p class="ctarow">' + bmc_btn() + '</p>')
+ '<h2 id="coffee">Support with any amount</h2><p>What your support pays for: the costumes, blood and squibs for the tests, and the time it takes to write the handbook and make the videos. '
+ 'For scale: a coffee costs €5, each squib about €50, and a good North Face parka about €500. Any amount helps, and you can leave your vote in the message.</p>'
+ '<iframe id="kofiframe" src="https://ko-fi.com/samuraijon/?hidefeed=true&amp;widget=true&amp;embed=true&amp;preview=true" style="border:none;width:100%;padding:4px;background:#f9f9f9;border-radius:14px" height="712" title="Support samuraijon on Ko-fi"></iframe>')
 docpage("support.html", "Support", "The 160 squib challenge", "Help me break the record for the most squibs set off on one person.",
- '<span class="badge">TL;DR</span><ul><li>Record to beat: 157 of 160 squibs on one person.</li><li>Target: 200 hits, one costume, one take.</li><li>20 ml a hit: 4 litres of blood, about 7 kg of rig.</li><li>Budget: about €16,600, mostly squibs and plates.</li><li>Buy me a coffee and vote on the costume and simulant.</li></ul>',
+ '<span class="badge">TL;DR</span><ul><li>Record to beat: 157 of 160 squibs on one person.</li><li>Target: 200 hits, one costume, one take.</li><li>20 ml a hit: 4 litres of blood, about 7 kg of rig.</li><li>Budget: about €16,600, mostly squibs and plates.</li><li>Support on Ko-fi and vote on the costume and simulant.</li></ul>',
  sp_body, "SE-160", "The 160 squib challenge: a record attempt, its maths, budget and plan.", acc="#FF8A3D", img="four-hits-after.jpg", pos="center 35%")
 
 # ================================================================ GET IT DONE
