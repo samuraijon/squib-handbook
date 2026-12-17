@@ -491,7 +491,7 @@ home = (hero("Three ways to kill someone (in a movie)", "Behind the scenes",
  + sec('<p class="eyebrow">The handbook</p><h2>Everything, chapter by chapter</h2>'
    '<p class="lead2">One page per chapter. Facts first, my opinions clearly marked, sources at the end of each page.</p>'
    + HB_DIRECTORY, "tint hbsec", id_="handbook")
- + sec('<div class="nutshell"><div class="nstext"><p class="eyebrow">200 squib challenge</p><h2>Help me with the 200 squib challenge</h2>'
+ + sec('<div class="nutshell"><div class="nstext"><p class="eyebrow">200 squib challenge</p><h2>Help me break the 160 squib record</h2>'
    '<p class="lead2">The Guinness World Records title for the most squibs set off on one person stands at 157 of 160. I want to beat it on one costume, filmed properly, with every hit counted.</p>'
    '<p>This handbook is free. It brings together what I have learnt over the years and the best of what is scattered across books and the internet. '
    'I am also the main contributor to several Wikipedia articles on the subject, including the one on bullet hit squibs. A coffee helps keep it going and goes towards the attempt.</p>'
