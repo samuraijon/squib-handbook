@@ -698,7 +698,7 @@ chapter("bullet-costume.html",
  'so an extra garment is cheap insurance. Productions destroy cars without anyone complaining, and a jacket is no different.</p>'
  '<p>With many people being shot, the numbers grow quickly. Twenty people with five hits each, over three takes, means three hundred squibs. A more efficient approach is to do the same for everyone: the third garment, which is the spare, '
  'is cut open and weakened but has no hits, and a bank of finished hits is kept on set. If a third take is needed, the hits go into the prepared garments of the people who need it, which takes far less time than preparing a garment from scratch. '
- 'Not everyone will need a third take, and those who do rarely need every hit again, because parts of the first two takes are usually usable. The production pays for the hits it fires rather than for a full third set.</p>'
+ 'Not everyone will need a third take, and those who do rarely need every hit again, because parts of the first two takes are usually usable. The production still pays for every hit that is built, fired or not, so the size of the bank is a budget decision.</p>'
  '<p>Budget is always a trade-off between hits, takes and people. One character shot twenty times over three takes costs about as much as sixty characters shot once each. '
  'Decide which gives the scene the most impact before anything is bought. Extras with two to five hits usually need two or three garments each, one to act in and one or two rigged. '
  'Since the wardrobe is a small part of the cost, it is worth choosing garments the actors are happy to wear and that look good on camera.</p>'
