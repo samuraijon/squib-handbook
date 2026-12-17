@@ -425,6 +425,15 @@ def chapter(fname, tl, intro, body, srcs, desc):
             + (sources(srcs) if srcs else '') + prevnext_ch(fname) + '</div></div></section>')
     page(fname, t if g == "pre" else f'{t} ({GR[g][1].split(",")[0]})', html, desc)
 
+def docpage(fname, kicker, title, sub, side, body, did, desc, acc="#8e5cf0", version="1.0"):
+    """Same layout as a chapter: doc header, side panel, text column."""
+    meta = (f'<dl class="docmeta"><div><dt>Document</dt><dd>{did}</dd></div><div><dt>Version</dt><dd>{version}</dd></div>'
+            f'<div><dt>Last updated</dt><dd>{UPDATED}</dd></div><div><dt>Written by</dt><dd>{AUTHOR}</dd></div></dl>')
+    html = (f'<section class="chap" style="--a:{acc}"><div class="w chgrid">'
+            f'<header class="chhead">{meta}<p class="chkick">{kicker}</p><h1>{title}</h1><p class="chsub">{sub}</p></header>'
+            f'<aside class="tlcorner">{side}</aside><div class="chtext prose">{body}</div></div></section>')
+    page(fname, title, html, desc)
+
 def safetynote(t="This page explains how the effect works. It is not a build guide. Live charges are work for trained and certified technicians, following the rules where you film."):
     return f'<p class="safetynote"><b>Safety.</b> {t}</p>'
 
@@ -1274,18 +1283,41 @@ pf = (hero("Portfolio", "Photos and videos", "Everything shot so far, and what's
 page("portfolio.html", "Portfolio", pf, "Photos and videos of practical bullet hits.")
 
 # ================================================================ SUPPORT
-sp = (hero("The 160 squib challenge", "Support", "Help me break the record for the most squibs set off on one person.", img="four-hits-after.jpg", accent="#FF8A3D")
- + prose('<h2>What your support pays for</h2><p>The costumes, blood and squibs for the tests, and the time to write the handbook and make the videos. Both take a lot of it.</p>'
-   '<h2>The 160 squib challenge</h2><p>The Guinness World Records title for the most squibs set off on one person stands at 157 of 160, set by Daugherty in 2005. '
-   'Let\'s break it, with a margin: I am planning for 200 hits on one costume, filmed properly, with every hit counted. '
-   'It needs a firing system with more than 24 channels, spare costumes and a full day on set, so it is a later project, funded bit by bit.</p>'
-   + slot('Image to add', 'Stock or own photo: a costume rigged with many hits.')
-   + video('V12', VT['V12'], None, None, False)
-   + '<h2>Vote on the attempt</h2><p>If you buy me a coffee, leave a comment with your vote:</p>'
-   '<ul><li><b>The costume.</b> My current pick is a navy Arctic Swirl parka. Suggest another jacket if you have a better idea.</li>'
-   '<li><b>The simulant.</b> Fake blood, down feathers, dust or red powder.</li></ul>'
-   '<h2>Buy me a coffee</h2><p>Use the link below. Any amount helps.</p><p class="ctarow">' + bmc_btn() + '</p>'))
-page("support.html", "Support", sp, "Support the free squib handbook and the 160-squib record attempt.")
+sp_body = ('<div class="intro"><p>The 160 squib challenge is a passion project, not a life goal. I have wanted to do it for a long time: set off more squibs on one person than anyone has before, on one costume, in one take, filmed properly and with every hit counted.</p></div>'
+ + '<h2 id="what">What it is</h2><p>The current Guinness World Records title for the most squibs set off on one person stands at 157 of 160, set by Daugherty in 2005. Let\'s break it with a margin: I am planning for 200 hits.</p>'
+ '<p>Everything else in this handbook says to buy duplicates and plan for several takes. This is the exception. Two hundred hits can only go off once, so it is a one-shot attempt, and all the care goes into testing and rehearsal before the day.</p>'
+ + '<h2 id="maths">The maths</h2><p>Some quick numbers before anything gets built.</p>'
+ '<ul><li><b>Blood.</b> At 30 ml per hit, 200 hits need 6 litres, about 6 kg of liquid on one person. That is too much. At 20 ml per hit it is 4 litres, about 4 kg, and a half-grain squib can still carry it.</li>'
+ '<li><b>Weight.</b> Add a plate and a bag for each hit and the rig weighs several kilos before the parka. Spreading the hits over the jacket and trousers spreads the weight, and stops the hits being packed too densely.</li>'
+ '<li><b>Area.</b> A long parka plus trousers gives roughly 2 m&sup2; of canvas. At 200 hits that is about 100 cm&sup2; each, so a hit roughly every 10 cm.</li>'
+ '<li><b>Build time.</b> At 10 minutes per hit, preparing 200 takes over 30 hours, before the tests.</li></ul>'
+ + '<h2 id="costume">The costume</h2><p>A long down Triclimate parka: the longest canvas I can find. The outer shell is easy to reach from the inside because the down liner zips out, and the storm flap sits on the right side for the rig. I am looking at The North Face range (the exact model is to confirm). Three of them: one for the attempt, two for tests and rehearsal.</p>'
+ + '<h2 id="firing">Firing 200 hits</h2><p>Every hit is wired. Wireless is not sensible at this scale. The controlled way is a programmed controller driving banks of relays, which lets me set the order and timing exactly. '
+ 'The old-fashioned way still works too: a contact board where the technician runs a rod across a row of contacts, like a xylophone. Keep it simple; I would still like to program it.</p>'
+ + '<h2 id="budget">The budget</h2><p>My working estimate, with every hit bought in. Lines marked guess or to check are not quoted yet.</p>'
+ '<div class="tablewrap"><table class="budget"><thead><tr><th>Item</th><th>Basis</th><th class="num">Cost</th></tr></thead><tbody><tr><td><b>Parkas</b><br><span class=small>3 long down Triclimate parkas: 1 for the attempt, 2 for tests and rehearsal</span></td><td>3 &times; €400</td><td class="num">€1,200</td></tr><tr><td><b>Squibs</b><br><span class=small>Half-grain hits, 200 for the attempt plus 50 for tests and rehearsal (bulk price, conservative)</span></td><td>250 &times; €30</td><td class="num">€7,500</td></tr><tr><td><b>Back plates</b><br><span class=small>Machined plate behind every hit</span></td><td>250 &times; €10</td><td class="num">€2,500</td></tr><tr><td><b>Fake blood</b><br><span class=small>20 ml per hit, about 5 litres including tests</span></td><td>€20 per 2 litres</td><td class="num">€50</td></tr><tr><td><b>Blood bags</b><br><span class=small>One sealed bag per hit</span></td><td>250 &times; €0.10</td><td class="num">€25</td></tr><tr><td><b>Tape, foam and small parts</b></td><td></td><td class="num">€100</td></tr><tr><td><b>Firing system</b><br><span class=small>At least 200 wired channels: relay boards and a controller, or a contact board</span></td><td>guess</td><td class="num">€600</td></tr><tr><td><b>Cables and connectors</b><br><span class=small>Wired, not wireless, for every hit</span></td><td>guess</td><td class="num">€300</td></tr><tr><td><b>Insurance</b><br><span class=small>Event liability for the day</span></td><td>guess</td><td class="num">€500</td></tr><tr><td><b>Second technician or stunt coordinator</b><br><span class=small>One day</span></td><td>day rate</td><td class="num">€1,000</td></tr><tr><td><b>Camera, lighting and sound</b><br><span class=small>Basic rental; friends and family behind the cameras</span></td><td>guess</td><td class="num">€500</td></tr><tr><td><b>Location, permits and travel</b><br><span class=small>Firing notification, location fee, transport</span></td><td>guess</td><td class="num">€500</td></tr><tr><td><b>Record application and witnesses</b><br><span class=small>Record body fees, independent witnesses, counting</span></td><td>to check</td><td class="num">€300</td></tr>'
+ '<tr><td><b>Subtotal</b></td><td></td><td class="num"><b>€15,075</b></td></tr>'
+ '<tr><td><b>Contingency, 10%</b></td><td></td><td class="num">€1,508</td></tr>'
+ '<tr><td><b>Total</b></td><td></td><td class="num"><b>€16,582</b></td></tr></tbody></table></div>'
+ '<p>A bulk discount on the squibs would make the biggest difference. Squibs and plates together are about two thirds of the cost.</p>'
+ + '<h2 id="process">How it will get made</h2><ol class="flow">'
+ '<li><b>Design</b><span>Hit map over the parka and trousers, firing order, weight check.</span></li>'
+ '<li><b>Small tests</b><span>A few hits at a time on a test parka: blood volume, spacing, how the fabric opens.</span></li>'
+ '<li><b>Rehearsal</b><span>A larger section on the second parka, fired in sequence, filmed and reviewed.</span></li>'
+ '<li><b>Paperwork</b><span>Record application, insurance, firing notification, location agreement, risk assessment.</span></li>'
+ '<li><b>Build</b><span>Several days preparing 200 hits, then checking every line.</span></li>'
+ '<li><b>The day</b><span>Witnesses, briefing, safety checks, then one go.</span></li>'
+ '<li><b>After</b><span>Count every hit on the footage, submit the evidence, publish the film.</span></li></ol>'
+ + video('V12', VT['V12'], None, None, False)
+ + '<h2 id="vote">Vote on the attempt</h2><p>If you buy me a coffee, leave a comment with your vote:</p>'
+ '<ul><li><b>The costume.</b> My current pick is a long North Face Triclimate parka. Suggest another if you have a better idea.</li>'
+ '<li><b>The simulant.</b> Fake blood, down feathers, dust or red powder.</li></ul>'
+ '<h2 id="coffee">Buy me a coffee</h2><p>What your support pays for: the costumes, blood and squibs for the tests, and the time it takes to write the handbook and make the videos. Use the link below. Any amount helps.</p><p class="ctarow">' + bmc_btn() + '</p>')
+docpage("support.html", "Support", "The 160 squib challenge", "Help me break the record for the most squibs set off on one person.",
+ '<div class="vslot"><span>Vertical video to add</span>A short: what the challenge is, in 30 seconds.</div>'
+ '<span class="badge">In numbers</span><ul><li>Record to beat: 157 of 160</li><li>Target: 200 hits, one take</li><li>Blood: 20 ml a hit, 4 litres</li><li>Estimate: about €17k</li></ul>'
+ '<p class="ctarow">' + bmc_btn() + '</p>',
+ sp_body, "SE-160", "The 160 squib challenge: a record attempt, its maths, budget and plan.", acc="#FF8A3D")
 
 # ================================================================ GET IT DONE
 
@@ -1368,8 +1400,7 @@ for kf, kn, ka, kim, klead, kparas, kuses in KITDATA:
     page(kf, kn, kbody, kdesc)
 
 # ================================================================ ABOUT
-abt = (hero("Hey, I'm Jon", "About", "I do engineering for special effects.", img="jon.jpg", accent="#8e5cf0", pos="center 25%")
- + prose('<p class="big">I\'ve been fascinated by practical film effects since I was a child. My engineering background led me to explore how the effect, costume and camera work together to create a convincing moment on screen. I\'m trained and certified in stage pyrotechnics.</p>'
+abt_body = ('<p class="big">I\'ve been fascinated by practical film effects since I was a child. My engineering background led me to explore how the effect, costume and camera work together to create a convincing moment on screen. I\'m trained and certified in stage pyrotechnics.</p>'
    '<p>This handbook shares what I\'ve learnt about the craft; <a href="portfolio.html">my portfolio</a> shows some of the tests and projects behind it.</p>'
    '<h2>How it started</h2>'
    '<p>My first test was a clean set of scrubs and a six-hit rig. I wanted to see how the costume and the effect would read on camera. We filmed several takes to get different angles and refine the timing. That test showed me how much the costume, the performance and the camera shape the impact.</p>'
@@ -1380,8 +1411,10 @@ abt = (hero("Hey, I'm Jon", "About", "I do engineering for special effects.", im
    + take('<p>This effect is where engineering and art meet. A few grams of hardware, a bit of chemistry, a sabotaged costume and an actor who sells it. I find that endlessly fun.</p>', "Why I do this")
    + '<h2>How I work</h2><ol class="flow"><li><b>Talk</b><span>What the scene needs.</span></li><li><b>Test</b><span>A filmed test hit on a matching costume.</span></li>'
    '<li><b>Plan</b><span>Hit map, costume list, risk assessment, permits.</span></li><li><b>Shoot</b><span>The same safety order every take.</span></li><li><b>Wrap</b><span>Everything counted and photographed.</span></li></ol>'
-   '<p>I keep written procedures for building, testing, the shoot day and publishing, with checklists and logs.</p>'))
-page("about.html", "About", abt, "About Jon: engineering for special effects.")
+   '<p>I keep written procedures for building, testing, the shoot day and publishing, with checklists and logs.</p>')
+docpage("about.html", "About", "Hey, I'm Jon", "I do engineering for special effects.",
+ '<img src="img/jon.jpg" alt="Jon" style="border-radius:12px;margin-bottom:12px"><span class="badge">TL;DR</span><ul><li>Engineer, trained pyrotechnician, film fan.</li><li>Main contributor to the Wikipedia articles on bullet hit squibs and dead-character costumes.</li><li>Not taking jobs at the moment, but happy to point you the right way.</li></ul>',
+ abt_body, "SE-AB", "About Jon: engineering for special effects.")
 
 lg = (hero("Privacy and terms", "Legal", "Short and readable.", accent="#418FDE")
  + prose('<h2>Privacy</h2><p>No cookies or tracking. Forms only prepare an email; nothing is stored here.</p>'
@@ -1542,7 +1575,7 @@ ol.flow span{color:var(--mut);font-size:14.5px}
 .g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
 .fig{margin:22px 0}.fig img{border-radius:14px;width:100%}.fig figcaption{font-size:13.5px;color:var(--mut);margin-top:8px}
 .tallimg img{aspect-ratio:3/4;object-fit:cover}
-.navbtn.alt{background:linear-gradient(135deg,#418FDE,#8e5cf0);color:#fff}.btn.off{opacity:.55;cursor:default}.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:10px 22px;border-radius:999px;background:linear-gradient(135deg,#ff6fae,#FF8A3D);color:#1a0d14;text-decoration:none;border:0;cursor:pointer;font:700 15px var(--font);white-space:nowrap}
+.navbtn.alt{background:linear-gradient(135deg,#418FDE,#8e5cf0);color:#fff}.vslot{aspect-ratio:9/16;border-radius:14px;background:var(--glow);color:#fff;display:flex;flex-direction:column;justify-content:flex-end;padding:16px;font-size:13.5px;margin-bottom:16px}.vslot span{font-weight:800;font-size:15px}table.budget td.num,table.budget th.num{text-align:right;white-space:nowrap}.btn.off{opacity:.55;cursor:default}.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:10px 22px;border-radius:999px;background:linear-gradient(135deg,#ff6fae,#FF8A3D);color:#1a0d14;text-decoration:none;border:0;cursor:pointer;font:700 15px var(--font);white-space:nowrap}
 .btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px rgb(14 29 51/.35)}
 .btn.sm{min-height:38px;padding:8px 18px;font-size:14px;margin-top:4px}
 /* prose */
