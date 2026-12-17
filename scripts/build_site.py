@@ -650,7 +650,7 @@ COUNT_ROWS = [
  ("Bare minimum", "2", "One hero to act in and one rigged for a single take. Only for a simple shot with the blocking rehearsed."),
  ("Typical production", "5", "One hero, three rigged (first take, second take, and a spare that ideally stays unused) and one untouched backup."),
  ("Full set, big budget", "7", "Hero, test, three rigged, a distressed aftermath piece and an untouched backup."),
- ("My optimised set", "4 new and 1 used", "A hero that is also prepared inside, without hits, so it can become a third take. Two rigged. One untouched backup. A used look-alike for the test."),
+ ("My optimised set", "4 new and 1 used", "A hero with its lining cut open for access but the shell intact, so it can become a third take on set. Two rigged. One untouched backup. A used look-alike for the test."),
 ]
 count_table = ('<table><tr><th>Option</th><th>Garments</th><th>What they are for</th></tr>'
                + ''.join(f'<tr><td>{a}</td><td>{b}</td><td>{c}</td></tr>' for a, b, c in COUNT_ROWS) + '</table>')
@@ -688,7 +688,7 @@ chapter("bullet-costume.html",
       'They are tight and thin, which makes them the hardest garments to hide a hit under, and I enjoy that.</p>',
       "Opinion: jackets and cycling kit")
  + '<h2 id="how-many">How many costumes you need</h2>'
- + fig("G02_four_jackets.png", "One costume on screen is several in real life: a hero costume modified inside for clean shots, one prepared costume per take, and one new spare.")
+ + fig("G02_four_jackets.png", "One costume on screen is several in real life: a hero opened inside but intact outside, two rigged for takes 1 and 2, and one untouched spare.")
  + '<p>Every rigged garment is one take, because a pyro hit destroys the spot it fires through. A typical plan for a main character is three rigged duplicates for up to two takes plus a spare. '
  'The first take is the shot you must have. The second gives the actor and the camera more freedom. The third rigged garment is insurance and ideally stays unused. '
  'Add a hero costume for every other scene and an untouched backup in case of spilt coffee or a torn seam. The usual rule is to plan for one take, shoot two and keep the rest as insurance, '
@@ -702,8 +702,11 @@ chapter("bullet-costume.html",
  '<p>Budget is always a trade-off between hits, takes and people. One character shot twenty times over three takes costs about as much as sixty characters shot once each. '
  'Decide which gives the scene the most impact before anything is bought. Extras with two to five hits usually need two or three garments each, one to act in and one or two rigged. '
  'Since the wardrobe is a small part of the cost, it is worth choosing garments the actors are happy to wear and that look good on camera.</p>'
- + op('<p>My optimised route gets eight garments down to four. The hero is also perforated on the inside, but without hits, so it can become the third take. '
-      'With pyro the perforations are almost invisible from outside, so you can act in it. Two more are fully rigged for the first two takes, and one stays untouched in its bag as the backup. '
+ + op('<p>My optimised route gets eight garments down to four. The hero is the third take in waiting. Its lining is already cut open at the chest pockets for access, but the outer shell is untouched, so it looks perfect and you act in it. '
+      'Two more are fully rigged for the first two takes, and one stays untouched in its bag as the backup. '
+      'If a third take is needed, the hero is prepared on set: the burst patterns are cut into the shell and the hits are installed through the opened lining. That reset takes longer than swapping into a ready costume, '
+      'but most scenes never need a third take, so you avoid buying and preparing a costume that would likely go unused. To me that is the right balance between time on set and the cost of spares. '
+      'Warn the AD in advance how long that reset takes, so it can be planned around a lunch break or a set change rather than holding the whole crew.</p><p>'
       'For the test, buy a used look-alike second-hand. The same or a similar fabric is enough to check the look.</p>'
       '<p>Productions often return unused costumes to the shop to save money, which is reasonable for a garment nobody has worn. Returning one that has been worn on set, sometimes with the tags still attached, is another matter, and I do not agree with it.</p>'
       '<p>As an actor, I negotiate to keep the costumes, or to buy them from my fee. The fired ones are often thrown away anyway. To me they are art pieces, and the clean ones I can still wear.</p>',
