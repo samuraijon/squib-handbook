@@ -425,12 +425,12 @@ def chapter(fname, tl, intro, body, srcs, desc):
             + (sources(srcs) if srcs else '') + prevnext_ch(fname) + '</div></div></section>')
     page(fname, t if g == "pre" else f'{t} ({GR[g][1].split(",")[0]})', html, desc)
 
-def docpage(fname, kicker, title, sub, side, body, did, desc, acc="#8e5cf0", version="1.0"):
+def docpage(fname, kicker, title, sub, side, body, did, desc, acc="#8e5cf0", version="1.0", img=None, pos="center"):
     """Same layout as a chapter: doc header, side panel, text column."""
     meta = (f'<dl class="docmeta"><div><dt>Document</dt><dd>{did}</dd></div><div><dt>Version</dt><dd>{version}</dd></div>'
             f'<div><dt>Last updated</dt><dd>{UPDATED}</dd></div><div><dt>Written by</dt><dd>{AUTHOR}</dd></div></dl>')
-    html = (f'<section class="chap" style="--a:{acc}"><div class="w chgrid">'
-            f'<header class="chhead">{meta}<p class="chkick">{kicker}</p><h1>{title}</h1><p class="chsub">{sub}</p></header>'
+    html = (hero(title, kicker, sub, img=img, accent=acc, pos=pos) + f'<section class="chap" style="--a:{acc}"><div class="w chgrid">'
+            f'<header class="chhead">{meta}</header>'
             f'<aside class="tlcorner">{side}</aside><div class="chtext prose">{body}</div></div></section>')
     page(fname, title, html, desc)
 
@@ -1283,7 +1283,7 @@ pf = (hero("Portfolio", "Photos and videos", "Everything shot so far, and what's
 page("portfolio.html", "Portfolio", pf, "Photos and videos of practical bullet hits.")
 
 # ================================================================ SUPPORT
-sp_body = (fig("four-hits-after.jpg", "Four hits on one parka. The plan: 200.", "wideimg") + '<div class="intro"><p>The 160 squib challenge is a passion project, not a life goal. I have wanted to do it for a long time: set off more squibs on one person than anyone has before, on one costume, in one take, filmed properly and with every hit counted.</p></div>'
+sp_body = ('<div class="intro"><p>The 160 squib challenge is a passion project, not a life goal. I have wanted to do it for a long time: set off more squibs on one person than anyone has before, on one costume, in one take, filmed properly and with every hit counted.</p></div>'
  + '<h2 id="what">What it is</h2><p>The current Guinness World Records title for the most squibs set off on one person stands at 157 of 160, set by Daugherty in 2005. Let\'s break it with a margin: I am planning for 200 hits.</p>'
  '<p>Everything else in this handbook says to buy duplicates and plan for several takes. This is the exception. Two hundred hits can only go off once, so it is a one-shot attempt, and all the care goes into testing and rehearsal before the day.</p>'
  + '<h2 id="maths">The maths</h2><p>Some quick numbers before anything gets built.</p>'
@@ -1318,7 +1318,7 @@ sp_body = (fig("four-hits-after.jpg", "Four hits on one parka. The plan: 200.", 
  '<h2 id="coffee">Buy me a coffee</h2><p>What your support pays for: the costumes, blood and squibs for the tests, and the time it takes to write the handbook and make the videos. Use the link below. Any amount helps.</p><p class="ctarow">' + bmc_btn() + '</p>')
 docpage("support.html", "Support", "The 160 squib challenge", "Help me break the record for the most squibs set off on one person.",
  '<span class="badge">TL;DR</span><ul><li>Record to beat: 157 of 160 squibs on one person.</li><li>Target: 200 hits, one costume, one take.</li><li>20 ml a hit: 4 litres of blood, about 7 kg of rig.</li><li>Budget: about €16,600, mostly squibs and plates.</li><li>Buy me a coffee and vote on the costume and simulant.</li></ul>',
- sp_body, "SE-160", "The 160 squib challenge: a record attempt, its maths, budget and plan.", acc="#FF8A3D")
+ sp_body, "SE-160", "The 160 squib challenge: a record attempt, its maths, budget and plan.", acc="#FF8A3D", img="four-hits-after.jpg", pos="center 35%")
 
 # ================================================================ GET IT DONE
 
@@ -1414,8 +1414,8 @@ abt_body = ('<p class="big">I\'ve been fascinated by practical film effects sinc
    '<li><b>Plan</b><span>Hit map, costume list, risk assessment, permits.</span></li><li><b>Shoot</b><span>The same safety order every take.</span></li><li><b>Wrap</b><span>Everything counted and photographed.</span></li></ol>'
    '<p>I keep written procedures for building, testing, the shoot day and publishing, with checklists and logs.</p>')
 docpage("about.html", "About", "Hey, I'm Jon", "I do engineering for special effects.",
- '<img src="img/jon.jpg" alt="Jon" style="border-radius:12px;margin-bottom:12px"><span class="badge">TL;DR</span><ul><li>Engineer, trained pyrotechnician, film fan.</li><li>Main contributor to the Wikipedia articles on bullet hit squibs and dead-character costumes.</li><li>Not taking jobs at the moment, but happy to point you the right way.</li></ul>',
- abt_body, "SE-AB", "About Jon: engineering for special effects.")
+ '<span class="badge">TL;DR</span><ul><li>Engineer, trained pyrotechnician, film fan.</li><li>Main contributor to the Wikipedia articles on bullet hit squibs and dead-character costumes.</li><li>Not taking jobs at the moment, but happy to point you the right way.</li></ul>',
+ abt_body, "SE-AB", "About Jon: engineering for special effects.", img="jon.jpg", pos="center 25%")
 
 lg = (hero("Privacy and terms", "Legal", "Short and readable.", accent="#418FDE")
  + prose('<h2>Privacy</h2><p>No cookies or tracking. Forms only prepare an email; nothing is stored here.</p>'
