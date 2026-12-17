@@ -396,6 +396,15 @@ def example(text, title="From a production"):
 def sources(items):
     return '<div class="chsrc"><h2 id="sources">Sources and further reading</h2><ul>' + ''.join(f'<li>{i}</li>' for i in items) + '</ul></div>'
 
+# Image slots to fill: own photos or openly licensed images (CC or public domain, credited).
+PAGE_SLOTS = {
+ 'arrow-history.html': slot('Image to add', 'A public-domain film still of an arrow hit, or an archery prop arrow (open licence, credited).'),
+ 'blood.html': slot('Image to add', 'My own photo: thick and runny blood side by side on the same fabric.'),
+ 'faq.html': slot('Image to add', 'My own photo: a finished hit on a costume, before and after the take.'),
+ 'arrow-device.html': slot('Image to add', 'My own photo: a prop arrow with a soft tip next to a ruler (no base plate details).'),
+ 'arrow-digital.html': slot('Image to add', 'An openly licensed behind-the-scenes still of a green-screen or tracking-marker shoot.'),
+ 'blood.html ': '',
+}
 def chapter(fname, tl, intro, body, srcs, desc):
     f, g, did, n, t, s, ic = CH[fname]
     acc = GR[g][3]
@@ -404,7 +413,7 @@ def chapter(fname, tl, intro, body, srcs, desc):
             + f'<section class="chap" style="--a:{acc}"><div class="w chgrid">'
             + f'<header class="chhead">{docmeta(fname)}<p class="chkick">{kick}</p><h1>{t}</h1><p class="chsub">{s}</p></header>'
             + f'<aside class="tlcorner"><span class="badge">TL;DR</span><ul>' + ''.join(f'<li>{x}</li>' for x in tl) + '</ul></aside>'
-            + f'<div class="chtext prose"><div class="intro">{intro}</div>{body}'
+            + f'<div class="chtext prose"><div class="intro">{intro}</div>{PAGE_SLOTS.get(fname, "")}{body}'
             + (sources(srcs) if srcs else '') + prevnext_ch(fname) + '</div></div></section>')
     page(fname, t if g == "pre" else f'{t} ({GR[g][1].split(",")[0]})', html, desc)
 
