@@ -1372,7 +1372,7 @@ ul.checks li::before{content:"";position:absolute;left:0;top:6px;width:18px;heig
 nav.main{display:flex;position:fixed;top:64px;left:0;right:0;box-sizing:border-box;max-height:calc(100dvh - 64px);overflow:auto;overscroll-behavior:contain;background:#f5f7fb;flex-direction:column;align-items:stretch;padding:8px 22px 16px;border-bottom:1px solid var(--line);box-shadow:0 18px 40px rgb(14 29 51/.14);visibility:hidden;opacity:0;transform:translateY(-10px);transition:opacity .2s ease,transform .2s ease,visibility 0s .2s}
 nav.main.open{visibility:visible;opacity:1;transform:none;transition:opacity .2s ease,transform .2s ease}
 nav.main{align-items:flex-start}nav.main>a,.dd>a{padding:12px 0}.dd{width:100%}
-nav.main>a::after,.dd>a::after{bottom:4px}.ddm{position:static;opacity:1;visibility:visible;transform:none}.ddin{width:auto;box-shadow:none;background:transparent;border:0;padding:0 0 0 8px}
+nav.main>a::after,.dd>a::after{bottom:4px}.ddm{position:static;opacity:1;visibility:inherit;transform:none}.ddin{width:auto;box-shadow:none;background:transparent;border:0;padding:0 0 0 8px}
 .video{flex-direction:column;align-items:stretch}.vthumb{flex:none;width:100%}.bills{grid-template-columns:1fr;gap:10px}.ptab{aspect-ratio:16/9}}
 /* home photo strip: three across on a tablet, two on a phone. The fourth photo fills the phone's second row, so it is hidden from 701px up. */
 @media (min-width:701px){.phoneonly{display:none}}
