@@ -579,10 +579,10 @@ chapter("bullet-device.html",
  'cut in advance and disguised. That is its weak spot, and the subject of <a href="bullet-costume.html#tear">preparing the tear</a>.</p>'
  + fig("G20_air_squib_principle.png", "How an air hit works: a pulse of air pushes the blood through a prepared hole. Diagram, not to scale.")
  + '<table><tr><th></th><th>Pyro</th><th>Air</th></tr><tr><td>Makes its own hole</td><td>Yes</td><td>No, the hole is prepared in advance</td></tr>'
- '<tr><td>Licence</td><td>Yes</td><td>No pyrotechnic licence</td></tr><tr><td>Costume afterwards</td><td>Torn, used once</td><td>Can be cleaned and reused</td></tr>'
+ '<tr><td>Licence</td><td>Yes</td><td>No pyrotechnic licence</td></tr><tr><td>Costume afterwards</td><td>Torn, used once</td><td>May be reused for another take if it\'s e.g. a waterproof jacket</td></tr>'
  '<tr><td>Cost per hit</td><td>High</td><td>Low</td></tr><tr><td>The actor feels</td><td>A clap on the chest</td><td>Softer</td></tr></table>'
  + op('<p>Air is the second-best option, and for many small productions it is the right one: safer, no licence, and several takes in an afternoon. '
-      'I still prefer pyro, because nothing beats fabric that tears open by itself with no edits.</p>')
+      'I still prefer pyro though, because nothing beats that visceral look of fabric tearing open and blood bursting through it with no edits. You\'ve also got more freedom to act as everything is light and self-contained, unlike pneumatics that are often tethered to tubes and gas canisters.</p>')
  + '<a class="buyone" href="pneumatic-squib-kit.html"><span class="badge warm">Collecting interest</span><b>Rather buy one?</b><span>The Pneumatic Squib Kit, if enough people want one.</span></a>'
  + safetynote(),
  ["My craft notes and test logs. Costs and weights are my working figures, not a quote."],
