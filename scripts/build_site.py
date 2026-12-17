@@ -566,6 +566,9 @@ chapter("bullet-history.html",
  ["Bender, <a href='https://doi.org/10.3167/proj.2014.080202'><i>Blood Splats and Bodily Collapse</i></a>, Projections (2014)",
   "<a href='https://web.archive.org/web/20120603131345/http://wyborcza.pl/1,75475,3197176.html'>Gazeta Wyborcza</a> on <i>Pokolenie</i>",
   "<a href='https://www.tcm.com/articles/467447/pop-culture-101-the-wild-bunch'>TCM</a> on <i>The Wild Bunch</i>",
+  "Rickitt, R. (2007). <i>Special Effects: The History and Technique</i>. Billboard Books.",
+  "Kawin, B. F. (1992). <i>How Movies Work</i>. University of California Press, p. 358.",
+  "Kendrick, J. (2009). <i>Hollywood Bloodshed: Violence in 1980s American Cinema</i>. Southern Illinois University Press, p. 47.",
   "Patent records via Google Patents"],
  "The history of the bullet hit squib: 1940s war films, the slow-motion era, CGI blood, air rigs and AI.")
 
@@ -782,6 +785,8 @@ chapter("bullet-costume.html",
  + video("V03", "Costume prep and selection", "Why a two-second shot needs several jackets", "scrubs-before.jpg")
  + safetynote(),
  ["My craft notes and shoots. Costume counts and costs are working figures.",
+  "Cole, H. and Burke, K. (2005). <i>Costuming for Film: The Art and the Craft</i>. Silman-James Press, p. 153.",
+  "Gill, L. (2012). <i>Running the Show: The Essential Guide to Being a First Assistant Director</i>. Focal Press, p. 72.",
   "<a href='https://www.youtube.com/watch?v=UtCR3g0CFEQ'>Video on holding pre-cut holes closed with tissue paper</a>",
   "<a href='https://www.youtube.com/watch?v=SOMCkxP2Qk4'>Behind the scenes: squibs labelled by grain size, tested at the bottom of the shirt</a>"],
  "Costume prep for bullet hits: choosing garments, how many duplicates, labelling, planning hits, preparing the tear and fixing the hit.")
@@ -937,6 +942,12 @@ chapter("on-set.html",
  + video("V23", "A squib day on set", "From the night before to wrap", "hit-river.jpg")
  + safetynote("This page describes how a shoot is run. It is not legal advice or a procedure to follow. Use your own risk assessment, your certification and the rules where you film."),
  ["My craft notes and shoots",
+  "Gill, L. (2012). <i>Running the Show: The Essential Guide to Being a First Assistant Director</i>. Focal Press, p. 72.",
+  "Irving, D. K. and Rea, P. W. (2013). <i>Producing and Directing the Short Film and Video</i>. CRC Press, p. 132.",
+  "Inouye, K. (2014). <i>The Theatrical Firearms Handbook</i>. Focal Press.",
+  "Duerr, S. and Kirby, J. (2021). <i>Staging Shakespeare's Violence: My Cue to Fight</i>. Pen and Sword History, p. 276.",
+  "Natural Resources Canada (2014). <i>Special Effect Pyrotechnics Manual</i>, 3rd edition. Ottawa.",
+  "Brouwer, A. and Wright, T. L. (1990). <i>Working in Hollywood</i>. Crown Publishers.",
   "<a href='https://eur-lex.europa.eu/eli/dir/2013/29'>Directive 2013/29/EU</a> on pyrotechnic articles (categories T1, T2, P1, P2)",
   "<a href='https://www.latimes.com/entertainment/envelope/cotown/la-et-ct-gun-smoke-lead-safety-20160510-snap-story.html'>LA Times</a> on lead in squibs"],
  "On set and safety for blood squibs, arrow hits and stabbings: planning, risk assessment, the day, misfires and licences.")
