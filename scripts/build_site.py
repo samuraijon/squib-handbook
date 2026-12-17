@@ -782,7 +782,9 @@ chapter("bullet-costume.html",
  '<p>Back hits usually come on top of the front hits, and you can get away with fewer of them. Around five is enough for a back-angle cut. '
  'With smart planning the back looks as shot up as the front: insert one shot of the back hits, then cut between front and back angles. If the actor falls backwards, keep back hits away from where they land. '
  'Sleeves suit light wounds or when you run out of space. The abdomen works but leaves less room for the blood to run, so the lower abdomen is usually the better choice there.</p>'
- '<p>The more hits, the more technical it gets, with more to hide, more to connect and more weight. Twenty hits add 1.5 to 2 kg, and the costume moves less naturally. '
+ + example('<p><i>Homefront</i> (2013) has an impressive example of many hits on one person, with hits on the front and the back in a single shot '
+   '(<a href="https://www.youtube.com/watch?v=-Kml5lgaHjM">clip 1</a>, <a href="https://www.youtube.com/watch?v=tP15ybJd3m0">clip 2</a>).</p>', "From a film")
+ + '<p>The more hits, the more technical it gets, with more to hide, more to connect and more weight. Twenty hits add 1.5 to 2 kg, and the costume moves less naturally. '
  'For a complex sequence, build a test garment, have the actor wear it, and fire it on the actor or on a dummy to check the sequence and the timing before the real duplicates are built.</p>'
  + op('<p>I start with one hit on each side of the chest and build out from there.</p>')
  + example('<p>In <a href="https://www.youtube.com/watch?v=SOMCkxP2Qk4">this behind-the-scenes video</a> the crew label each squib by size, half a grain or one grain, and test-fire behind the shirt at its bottom hem, where it will not be seen. '
