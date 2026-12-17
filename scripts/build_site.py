@@ -553,7 +553,7 @@ chapter("bullet-history.html",
  'The patents are listed at the end of this chapter.</p>'
  + op('<p>The films I grew up with, from the 80s, 90s and early 2000s, are where this started for me. Costumes torn open from the inside and blood bursting out, all of it happening in front of the camera. '
       'Knowing how much preparation sits behind those few seconds only adds to my respect for the people who made them.</p>', "Opinion: where it started for me")
- + '' + example('<p>Older books are a reminder that the vocabulary has always been loose. Clark\'s 1966 manual on mechanical effects notes that bullet hits are often wrongly called squibs, and describes the backing plate as protecting the actor while focusing the force outwards. Corbould, quoted by Rickitt, calls keeping track of hits a logistical job in itself.</p>', "From the books") + '' + video('V12', 'The 160 squib challenge', 'A record attempt, done properly') + '<h2 id="digital-era">The digital era, 2000s to today</h2>'
+ + '' + example('<p>Older books are a reminder that the vocabulary has always been loose. Clark\'s 1966 manual on mechanical effects notes that bullet hits are often wrongly called squibs, and describes the backing plate as protecting the actor while focusing the force outwards. Corbould, quoted by Rickitt, calls keeping track of hits a logistical job in itself.</p>', "From the books") + '' + video('V12', 'The 160 squib challenge', 'A record attempt, done properly') + '' + example('<p>Before squibs, a hit was sold by the actor clutching the wound and falling, helped by editing and sound, and some early productions even used real gunfire. Cecil B. DeMille recalled a fatal accident in 1915 on <i>The Captive</i>, when a live round was fired by mistake. Later craft went the other way: for <i>The Wild Bunch</i> raw meat was added to exit wounds, and for <i>The Godfather</i> Dick Smith built more than a hundred tear-away wounds pulled off on invisible lines. Film School Rejects sums it up: squib hits are stylised rather than realistic, and they depend on costume and effects working closely together.</p>', "From the sources") + '<h2 id="digital-era">The digital era, 2000s to today</h2>'
  '<p>In the 2000s CGI blood arrived as flat 2D sprays composited over the shot. It was cheap on the day and needed no licence, '
  'but it rarely followed the body or the light. In the 2010s blood simulated in 3D, in tools such as Houdini and Blender, came much closer to the real thing, '
  'at the cost of skilled work on every shot. In the 2020s AI tools began to generate hits, wounds and blood directly from footage. '
@@ -570,6 +570,7 @@ chapter("bullet-history.html",
  f'<ul class="refs pats">{pat_items}</ul>'
  '<p class="sources"><b>Reviewed.</b> 13 December 2026.</p>',
  ["Bender, <a href='https://doi.org/10.3167/proj.2014.080202'><i>Blood Splats and Bodily Collapse</i></a>, Projections (2014)",
+  "<a href='https://filmschoolrejects.com/how-squibs-work/'>Film School Rejects, A Brief, Bloody History of How Gunshot Squibs Work</a> (2023)",
   "<a href='https://web.archive.org/web/20120603131345/http://wyborcza.pl/1,75475,3197176.html'>Gazeta Wyborcza</a> on <i>A Generation</i> (1955) and the blood-filled condom",
   "Short and Badger (2013), The Chemistry behind Special Effects in Film and Television, <i>School Science Review</i>",
   "<a href='https://web.archive.org/web/20240818082132/https://www.guinnessworldrecords.com/world-records/most-explosives-(squibs)-on-an-individual'>Guinness World Records</a>, most squibs on an individual",
@@ -991,7 +992,7 @@ chapter("on-set.html",
       "Opinion: wear it with pride")
  + ''
  + op('<p>Productions often return unused costumes to the shop to save money, which is reasonable for a garment nobody has worn. Returning one that has been worn on set, sometimes with the tags still attached, is another matter, and I do not agree with it.</p>', 'Opinion: returning costumes')
- + op('<p>As an actor, I negotiate to keep the costumes, or to buy them from my fee. The fired ones are often thrown away anyway. To me they are art pieces. The clean ones I can still wear, and so can a spare that was opened but never fired. It will be less waterproof with the weakened spots, but it is still worth salvaging.</p>', 'Opinion: keeping the costumes') + '<h2 id="misfire">If a hit does not fire</h2>'
+ + op('<p>As an actor, I negotiate to keep the costumes, or to buy them from my fee. The fired ones are often thrown away anyway. To me they are art pieces. The clean ones I can still wear, and so can a spare that was opened but never fired. It will be less waterproof with the weakened spots, but it is still worth salvaging.</p>', 'Opinion: keeping the costumes') + '' + example('<p>Racked describes what happens to costumes after a shoot. Nothing is sold or given away until the edit and any reshoots are finished, and costly items are tracked as assets. Leftovers usually go to rental houses first, then to crew, then to charities and theatre programmes, or to auction. Duplicates are reused for repeated stunts or background roles, and squib-damaged pieces are sometimes repaired and donated. Independent productions are looser, and crews are sometimes allowed to keep what they want.</p>', "From the sources") + '<h2 id="misfire">If a hit does not fire</h2>'
  '<p>The actor stays still. The system is made safe first, and then the crew follows the set procedure. Often the cause is a connection or a weak signal, and the hit can be tried again once it has been checked. '
  'If it still does not fire, the hardware is inspected and the hit removed. Nobody approaches until the technician says so.</p>'
  '<h2 id="specific">Specific to each effect</h2>'
@@ -1016,6 +1017,7 @@ chapter("on-set.html",
  + video("V23", "A squib day on set", "From the night before to wrap", "hit-river.jpg")
  + safetynote("This page describes how a shoot is run. It is not legal advice or a procedure to follow. Use your own risk assessment, your certification and the rules where you film."),
  ["My craft notes and shoots",
+  "<a href='https://www.racked.com/2018/3/16/17072356/movie-and-tv-wardrobes-after'>Racked, The Afterlife of Movie Wardrobes</a> (2018)",
   "<a href='https://www.tvandfilmsupplies.co.uk/images//pdfs/JK%20All.pdf'>Josef Köhler squib instructions</a> (safe distances)",
   "<a href='https://lemaitreltd.com/safety-faqs/faqs/what-is-the-new-ce-directive-for-pyrotechnics-and-the-t1-and-t2-categories/'>Le Maitre on T1 and T2 categories</a>",
   "<a href='https://sterlingpyrotechnics.com/'>Sterling Pyrotechnics</a> (lead-free squibs)",
