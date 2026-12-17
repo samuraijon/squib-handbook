@@ -717,11 +717,12 @@ count_table = ('<table><tr><th>Option</th><th>Garments</th><th>What they are for
 chapter("bullet-costume.html",
  ["Jackets are the easiest garment to rig. They hide hits, swap quickly and support more squibs. They also keep the actor warm: the jacket still does its normal job before and after it becomes the canvas.",
   "One costume on screen is several in real life. Label each by character, role and duplicate number.",
-  "For a main character, four new garments plus a used one for the test is an efficient set.",
+  "For a main character, four new garments, plus an optional one for the test, is an efficient set.",
   "Even pyro needs the fabric weakened. Air needs the hole cut through and disguised.",
   "Spray-glue the whole front of the pack to the fabric so the blood goes out and not down the inside."],
  '<p>The costume is the canvas. Long before the shoot, the garments are chosen, bought in duplicate and quietly taken apart from the inside so they open on cue. '
- 'A prepared garment feels different when you put it on. It is no longer clothing, it is part of the effect.</p>',
+ 'A prepared garment feels different when you put it on. It is no longer clothing, it is part of the effect.</p>'
+ '<p>The key step is weakening the fabric where each hit lands, so that it rips easily and in a predetermined shape when the hit goes off. There are several ways to do it: cutting, sanding, grating or perforating, with a blade, a scoring tool or a laser. How it is done is covered in <a href="#tear">Preparing the tear</a>.</p>',
  '<h2 id="script">From script to wardrobe</h2>'
  '<p>It starts with the script. The writer and director decide who gets shot and when, and the costume designer chooses what the character wears for the story. '
  'Wardrobe and the effects team then source duplicates of that exact garment. Each duplicate is labelled inside, usually on the back label, with the character, '
