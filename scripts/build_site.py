@@ -663,7 +663,8 @@ chapter("bullet-device.html",
   "<a href='https://www.bloodystuff.co.uk/hitfx'>HitFX</a> on dust and solid fills",
   "<a href='http://www.exposure.co.uk/eejit/blood/'>Exposure, Blood &amp; Bullets for No-Budget Movies</a> (air hits from garden sprayers)",
   "<a href='https://www.theblackandblue.com/2011/07/29/squib-splatter/'>The Black and Blue</a> on the limits of air hits",
-  "<a href='https://patents.google.com/patent/US20080070476A1'>US20080070476A1</a> (Warshaw), pneumatic blood-hit effect"],
+  "<a href='https://patents.google.com/patent/US20080070476A1'>US20080070476A1</a> (Warshaw), pneumatic blood-hit effect",
+  "<a href='https://www.healthysimulation.com/5840/theatrical-blood-effects-part-4-from-militarymoulage-com/'>HealthySimulation, Theatrical blood effects part 4</a> (squibs in training)"],
  "What a blood squib is: the parts of a bullet hit, why it has to be thin and flat, and how pyro and air hits differ.")
 
 
