@@ -1092,7 +1092,7 @@ QA = [
   ("How far ahead should I plan?",
    "For a production of any size, start talking to an effects technician six to twelve months out. Work backwards from the result you want, then fit it to budget and schedule. Paperwork, insurance and location clearance follow; the wardrobe is bought one to two months out, the test costume is fired and approved, and the rigged costumes are built a week or two before the shoot. See <a href=\"on-set.html#plan\">From a year out to the day</a>."),
   ("What does it cost?",
-   "Film squibs cost roughly €20 to €60 each, and a finished hit around €150 in materials. The materials are the smaller part: labour, testing, duplicate costumes, paperwork, insurance and a certified technician make up the rest. A scene with a few shots typically costs a production from the low to the high thousands of euros. That cost is the main reason many productions turn to air or digital."),
+   "Film squibs cost roughly €20 to €60 each, and a finished hit around €150, give or take, including labour. The materials are the smaller part: labour, testing, duplicate costumes, paperwork, insurance and a certified technician make up the rest. A scene with a few shots typically costs a production from the low to the high thousands of euros. That cost is the main reason many productions turn to air or digital."),
   ("How many takes should I plan for?",
    "Plan for one take, shoot two, and treat the rest as insurance. The first take is the shot you must have; the second gives the actor and camera more freedom. The value of each further take drops quickly. My advice is to budget for at least one more take than you plan, because every take needs a freshly rigged costume."),
   ("How long does it take to rig?",
