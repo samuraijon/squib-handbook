@@ -40,7 +40,7 @@ HB = [  # handbook entry points: file, short, title, accent, one-liner
 ]
 HB_ICON = {'preface.html':'q','bullet.html':'drip','arrows.html':'arrow','on-set.html':'clap','blood.html':'drop','faq.html':'q'}
 NAV = [("handbook.html", "Handbook", True), ("portfolio.html", "Portfolio", False),
-       ("kit.html", "Kits", False), ("about.html", "About", False), ("support.html", "160 squib challenge", False), ("get-it-done.html", "Get it done", False)]
+       ("kit.html", "Kits", False), ("about.html", "About", False), ("get-it-done.html", "Get it done", False), ("support.html", "160 squib challenge", False)]
 MENU = [(h[0], h[2], h[3], h[4]) for h in HB]
 
 # ---------------------------------------------------------------- art
@@ -271,10 +271,8 @@ def header(cur):
                 else:
                     sub += link
             items.append(f'<div class="dd"><a href="{f}"{ac}>{t} <span class="car" aria-hidden="true">&#9662;</span></a><div class="ddm"><div class="ddin">{sub}</div></div></div>')
-        elif f == "get-it-done.html":
-            items.append(f'<a class="btn navbtn" href="{f}"{ac}>{t}</a>')
         elif f == "support.html":
-            items.append(f'<a class="btn navbtn alt" href="{f}"{ac}>{t}</a>')
+            items.append(f'<a class="btn navbtn" href="{f}"{ac}>{t}</a>')
         else:
             items.append(f'<a href="{f}"{ac}>{t}</a>')
     return (f'<header class="site"><div class="w"><a class="logo" href="index.html">{logo_svg()}{BRAND}</a>'
@@ -479,14 +477,17 @@ home = (hero("Three ways to kill someone (in a movie)", "Behind the scenes",
    + fig("four-hits-after.jpg", "Four hits, one take: a jacket just after the squibs went off.", "nsfig") + '</div>', id_="start")
  + sec('<div class="paths">'
    f'<a class="path" href="#handbook" style="--a:#8e5cf0"><span class="q">{icon("gear", 30)}</span><b>I want to nerd out</b><em>How is it made? Open the handbook: every chapter, from the history to the day of the shoot.</em><span class="kgo">See the chapters &#8595;</span></a>'
-   f'<a class="path" href="get-it-done.html" style="--a:#FF8A3D"><span class="q">{icon("clap", 30)}</span><b>Help me get blood hits in my film</b><em>The options for your shoot: someone local, air, digital, or a question for me.</em><span class="kgo">Get it done &#8594;</span></a>'
+   f'<a class="path" href="get-it-done.html" style="--a:#FF8A3D"><span class="q">{icon("clap", 30)}</span><b>Help me get practical effects in my film</b><em>The options for your shoot: someone local, air, digital, or a question for me.</em><span class="kgo">Get it done &#8594;</span></a>'
    '</div>', "pathsec")
  + sec('<p class="eyebrow">The handbook</p><h2>Everything, chapter by chapter</h2>'
    '<p class="lead2">One page per chapter. Facts first, my opinions clearly marked, sources at the end of each page.</p>'
    + HB_DIRECTORY, "tint hbsec", id_="handbook")
- + sec('<p class="eyebrow">Support</p><h2>Help me fire 160 squibs on one costume</h2>'
-   '<p class="lead2">Help me break the Guinness World Records title for the most squibs set off on one person: 160 hits on one costume. This handbook is free, and a coffee goes towards the attempt.</p>'
-   '<p class="ctarow"><a class="btn" href="support.html">Support the work</a></p>')
+ + sec('<div class="nutshell"><div class="nstext"><p class="eyebrow">160 squib challenge</p><h2>Help me break the 160 squib challenge</h2>'
+   '<p class="lead2">The Guinness World Records title for the most squibs set off on one person stands at 157 of 160. I want to beat it on one costume, filmed properly, with every hit counted.</p>'
+   '<p>This handbook is free. It brings together what I have learnt over the years and the best of what is scattered across books and the internet. '
+   'I am also the main contributor to several Wikipedia articles on the subject, including the one on bullet hit squibs. A coffee helps keep it going and goes towards the attempt.</p>'
+   '<p class="ctarow"><a class="btn" href="support.html">Support the challenge</a></p></div>'
+   + fig("scrubs-after.jpg", "Six hits so far. The goal: 200 on one costume.", "nsfig") + '</div>')
  + sec('<p class="eyebrow">Portfolio</p><h2>Selected work</h2>'
    '<p class="lead2">Pictures and videos from demos, tests, and films.</p>'
    '<div class="selwork">'
@@ -494,13 +495,14 @@ home = (hero("Three ways to kill someone (in a movie)", "Behind the scenes",
    + fig("scrubs-after.jpg", "Six hits on scrubs.", "tallimg")
    + fig("hit-river.jpg", "A rain jacket hit by the river.", "tallimg")
    + fig("scrubs-before.jpg", "The same scrubs, before the hits.", "tallimg widehide") + '</div>'
-   '<p class="center ctarow"><a class="btn" href="portfolio.html">See the portfolio</a></p>')
+   '<p class="center ctarow"><a class="btn" href="portfolio.html">See the portfolio</a></p>', "tint")
  + sec('<p class="eyebrow">Kits</p><h2>Three kits. Is there enough interest?</h2>'
    '<p class="lead2">Off-the-shelf kits for small crews. Nothing is for sale yet: register your interest and I\'ll see if they\'re worth making.</p>'
-   f'<div class="kgrid">{kits_html}</div>', "tint")
- + sec('<div class="workblock"><p class="eyebrow">Your film</p><h2>Help me get blood hits in my film</h2>'
+   f'<div class="kgrid">{kits_html}</div>')
+ + sec('<div class="nutshell"><div class="nstext"><p class="eyebrow">Your film</p><h2>Help me get practical effects in my film</h2>'
    '<p class="lead2">Tell me about the scene, the costume and the schedule, and I\'ll point you to the right route.</p>'
-   '<p class="ctarow"><a class="btn" href="get-it-done.html">Get it done</a></p></div>', "worksec"))
+   '<p class="ctarow"><a class="btn" href="get-it-done.html">Get it done</a></p></div>'
+   + fig("ph-crew.jpg", "Film crew on set. Photo: Cecimercy Wanza, CC0.", "nsfig") + '</div>', "tint"))
 page("index.html", "Blood squibs behind the scenes", home, "Samurai Engineered Special Effects: a comprehensive guide to blood squibs, arrow hits, stabbings, and how the effects are made.", search=True)
 
 # ================================================================ HANDBOOK DIRECTORY + GROUP PAGES
@@ -1269,14 +1271,17 @@ pf = (hero("Portfolio", "Photos and videos", "Everything shot so far, and what's
 page("portfolio.html", "Portfolio", pf, "Photos and videos of practical bullet hits.")
 
 # ================================================================ SUPPORT
-sp = (hero("Support the work", "Support", "The handbook is free. A coffee helps me keep writing, testing and filming.", img="four-hits-after.jpg", accent="#FF8A3D")
- + prose('<h2>What your support pays for</h2><ul><li>Costumes, blood and squibs for the tests in the handbook.</li>'
-   '<li>Time to write, film and edit the chapters and videos.</li><li>The 160-squib record attempt.</li></ul>'
-   '<h2>The 160-squib challenge</h2><p>The record for the most squibs fired on one person is 157 of 160, set by Daugherty in 2005. '
-   'I want to fire all 160 on one costume, filmed properly, with every hit counted. It needs a firing system with more than 24 channels, '
-   'spare costumes and a full day on set, so it is a later project, funded bit by bit.</p>'
+sp = (hero("The 160 squib challenge", "Support", "Help me break the record for the most squibs set off on one person.", img="four-hits-after.jpg", accent="#FF8A3D")
+ + prose('<h2>What your support pays for</h2><p>The costumes, blood and squibs for the tests, and the time to write the handbook and make the videos. Both take a lot of it.</p>'
+   '<h2>The 160 squib challenge</h2><p>The Guinness World Records title for the most squibs set off on one person stands at 157 of 160, set by Daugherty in 2005. '
+   'Let\'s break it, with a margin: I am planning for 200 hits on one costume, filmed properly, with every hit counted. '
+   'It needs a firing system with more than 24 channels, spare costumes and a full day on set, so it is a later project, funded bit by bit.</p>'
+   + slot('Image to add', 'Stock or own photo: a costume rigged with many hits.')
    + video('V12', VT['V12'], None, None, False)
-   + '<h2>Buy me a coffee</h2><p>One-off or monthly, any amount helps.</p><p class="ctarow">' + bmc_btn() + '</p>'))
+   + '<h2>Vote on the attempt</h2><p>If you buy me a coffee, leave a comment with your vote:</p>'
+   '<ul><li><b>The costume.</b> My current pick is a navy Arctic Swirl parka. Suggest another jacket if you have a better idea.</li>'
+   '<li><b>The simulant.</b> Fake blood, down feathers, dust or red powder.</li></ul>'
+   '<h2>Buy me a coffee</h2><p>Use the link below. Any amount helps.</p><p class="ctarow">' + bmc_btn() + '</p>'))
 page("support.html", "Support", sp, "Support the free squib handbook and the 160-squib record attempt.")
 
 # ================================================================ GET IT DONE
