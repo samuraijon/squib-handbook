@@ -564,6 +564,9 @@ chapter("bullet-history.html",
  f'<ul class="refs pats">{pat_items}</ul>'
  '<p class="sources"><b>Reviewed.</b> 13 December 2026.</p>',
  ["Bender, <a href='https://doi.org/10.3167/proj.2014.080202'><i>Blood Splats and Bodily Collapse</i></a>, Projections (2014)",
+  "<a href='https://web.archive.org/web/20120603131345/http://wyborcza.pl/1,75475,3197176.html'>Gazeta Wyborcza</a> on <i>A Generation</i> (1955) and the blood-filled condom",
+  "Short and Badger (2013), The Chemistry behind Special Effects in Film and Television, <i>School Science Review</i>",
+  "<a href='https://web.archive.org/web/20240818082132/https://www.guinnessworldrecords.com/world-records/most-explosives-(squibs)-on-an-individual'>Guinness World Records</a>, most squibs on an individual",
   "<a href='https://web.archive.org/web/20120603131345/http://wyborcza.pl/1,75475,3197176.html'>Gazeta Wyborcza</a> on <i>Pokolenie</i>",
   "<a href='https://www.tcm.com/articles/467447/pop-culture-101-the-wild-bunch'>TCM</a> on <i>The Wild Bunch</i>",
   "Rickitt, R. (2007). <i>Special Effects: The History and Technique</i>. Billboard Books.",
@@ -638,7 +641,14 @@ chapter("bullet-device.html",
  'None of them has the initial burst of a squib. Pre-assembled hits, sold ready to fit, save time on set but leave less room to tune the effect.</p>'
  + '<a class="buyone" href="pneumatic-squib-kit.html"><span class="badge warm">Collecting interest</span><b>Rather buy one?</b><span>The Pneumatic Squib Kit, if enough people want one.</span></a>'
  + safetynote(),
- ["My craft notes and test logs. Costs and weights are working figures, not a quote."],
+ ["My craft notes and test logs. Costs and weights are working figures, not a quote.",
+  "<a href='https://www.treffresno.org/wp-content/uploads/2019/11/Myths-and-misinformation-about-gunshot-wounds-may-adversely-affect-proper-treatment.pdf'>Hafertepen et al., World Journal of Surgery</a> on film wounds versus real gunshot wounds",
+  "<a href='https://patents.google.com/patent/DE10164381B4'>DE10164381B4</a> (Köhler), low-signature pyrotechnic body",
+  "<a href='http://directhitspfx.com/rapid-reload/'>Direct Hit FX, Rapid Reload</a> (glycerine for night scenes)",
+  "<a href='https://www.bloodystuff.co.uk/hitfx'>HitFX</a> on dust and solid fills",
+  "<a href='http://www.exposure.co.uk/eejit/blood/'>Exposure, Blood &amp; Bullets for No-Budget Movies</a> (air hits from garden sprayers)",
+  "<a href='https://www.theblackandblue.com/2011/07/29/squib-splatter/'>The Black and Blue</a> on the limits of air hits",
+  "<a href='https://patents.google.com/patent/US20080070476A1'>US20080070476A1</a> (Warshaw), pneumatic blood-hit effect"],
  "What a blood squib is: the parts of a bullet hit, why it has to be thin and flat, and how pyro and air hits differ.")
 
 
@@ -673,7 +683,8 @@ chapter("bullet-digital.html",
       '<p>And AI is not free. A convincing generated hit can cost a few hundred dollars in compute per scene (my estimate). We are getting close to the point where doing it for real is the cheaper option.</p>',
       "Opinion: practical versus digital")
  + video("V02", "What makes a hit look real", "Six variables, side by side"),
- ["My notes and frame-by-frame viewing; general industry practice. Cost estimates are mine."],
+ ["My notes and frame-by-frame viewing; general industry practice. Cost estimates are mine.",
+  "<a href='https://blog.adobe.com/en/publish/2019/04/03/java-post-adds-to-its-invisible-effects-toolbox-with-content-aware-fill-in-adobe-after-effects'>Adobe Blog</a> on removing visible prepared holes in post"],
  "Digital bullet hits: 2D composites, 3D blood simulation, AI, hybrid hits, and when digital makes sense.")
 
 # ================================================================ BULLET HITS 4: COSTUME
@@ -786,6 +797,14 @@ chapter("bullet-costume.html",
  + video("V03", "Costume prep and selection", "Why a two-second shot needs several jackets", "scrubs-before.jpg")
  + safetynote(),
  ["My craft notes and shoots. Costume counts and costs are working figures.",
+  "<a href='https://www.racked.com/2018/3/16/17072356/movie-and-tv-wardrobes-after'>Racked, The Afterlife of Movie Wardrobes</a> (2018)",
+  "<a href='https://dontshootthecostumer.wordpress.com/2013/04/14/b-is-for/'>Don't Shoot the Costumer</a> on identical stunt pieces",
+  "<a href='https://rogergeorge.com/products/bullet-hit-kit'>Roger George, The Hit Kit</a> and <a href='https://rogergeorge.com/products/wardrobe-stippler'>wardrobe stippler</a> for weakening fabric",
+  "<a href='https://www.bbc.com/news/av/entertainment-arts-33705521'>BBC News, How to blow up a car (in the movies)</a>",
+  "<a href='https://www.productionhub.com/blog/post/working-with-blood-on-costumes'>ProductionHUB, Working with blood on costumes</a> (lining and filling)",
+  "<a href='https://sfxdepartment-berlin.de/effekte/effekte-einschuesse'>SFX Department Berlin, Einschüsse</a> (most costumes are single-use)",
+  "<a href='http://www.dsfx.dk/services/bullethits/body-squibs'>DSFX, Body hits</a> (aftermath photos for continuity)",
+  "<a href='https://www.youtube.com/watch?v=SOMCkxP2Qk4'>Street Kings: What are squibs?</a> (2008)",
   "Lane, A. (2015). <i>Movie Stunts &amp; Special Effects: A Comprehensive Guide to Planning and Execution</i>. Bloomsbury Academic, p. 302.",
   "Cole, H. and Burke, K. (2005). <i>Costuming for Film: The Art and the Craft</i>. Silman-James Press, p. 153.",
   "Gill, L. (2012). <i>Running the Show: The Essential Guide to Being a First Assistant Director</i>. Focal Press, p. 72.",
@@ -946,6 +965,11 @@ chapter("on-set.html",
  + video("V23", "A squib day on set", "From the night before to wrap", "hit-river.jpg")
  + safetynote("This page describes how a shoot is run. It is not legal advice or a procedure to follow. Use your own risk assessment, your certification and the rules where you film."),
  ["My craft notes and shoots",
+  "<a href='https://www.tvandfilmsupplies.co.uk/images//pdfs/JK%20All.pdf'>Josef Köhler squib instructions</a> (safe distances)",
+  "<a href='https://lemaitreltd.com/safety-faqs/faqs/what-is-the-new-ce-directive-for-pyrotechnics-and-the-t1-and-t2-categories/'>Le Maitre on T1 and T2 categories</a>",
+  "<a href='https://sterlingpyrotechnics.com/'>Sterling Pyrotechnics</a> (lead-free squibs)",
+  "<a href='https://www.filmla.com/wp-content/uploads/2017/04/LAFD-FILM-SPFX-Permit-Request-2017.pdf'>LAFD special effects permit request</a> and <a href='https://www.toronto.ca/business-economy/industry-sector-support/film/plan-your-shoot/'>City of Toronto, Plan your shoot</a>",
+  "<a href='https://www.hollywoodreporter.com/movies/movie-news/robocop-actors-x-rated-death-wasnt-gory-director-paul-verhoeven-1011525/'>The Hollywood Reporter</a> on <i>RoboCop</i>",
   "Gill, L. (2012). <i>Running the Show: The Essential Guide to Being a First Assistant Director</i>. Focal Press, p. 72.",
   "Irving, D. K. and Rea, P. W. (2013). <i>Producing and Directing the Short Film and Video</i>. CRC Press, p. 132.",
   "Inouye, K. (2014). <i>The Theatrical Firearms Handbook</i>. Focal Press.",
@@ -1057,7 +1081,7 @@ QA = [
 ]
 faq_html = ''.join(f'<h2 id="{tid}">{t}</h2><div class="faq">' + ''.join(f'<details><summary>{q}</summary><p>{a}</p></details>' for q, a in items) + '</div>' for t, tid, items in QA)
 chapter("faq.html",
- ["Built properly, a hit does not hurt: it feels like a firm clap on the chest.",
+ ["Built properly, a hit does not hurt: it feels like a light clap on the chest.",
   "Pyro needs training and certification; air and digital do not.",
   "Plan for one take, shoot two, keep the rest as insurance.",
   "Answers are grouped by topic, each linking to the chapter with the detail."],
