@@ -705,8 +705,8 @@ chapter("bullet-digital.html",
 COUNT_ROWS = [
  ("Bare minimum", "2", "One hero to act in and one rigged for a single take. Only for a simple shot with the blocking rehearsed."),
  ("Typical production", "5", "One hero, three rigged (first take, second take, and a spare that ideally stays unused) and one untouched backup."),
- ("My budget set", "3 new and 1 returnable", "A hero, not modified, worn for the scenes before the hit. Two rigged. A new spare kept for return if unused. The test is done on a hidden spot of take 1 or 2 instead of a look-alike."),
  ("Full set, big budget", "8", "Hero, test, rehearsal, three rigged, a distressed aftermath piece and an untouched backup. The rehearsal costume lets the actor do a full dress rehearsal. Only worth it for a main character with many hits, such as twenty."),
+ ("My budget set", "3 new and 1 returnable", "A hero, not modified, worn for the scenes before the hit. Two rigged. A new spare kept for return if unused. The test is done on a hidden spot of take 1 or 2 instead of a look-alike."),
  ("My optimised set", "4 new and 1 used", "A hero, not modified, worn for all the scenes before the hit. Two rigged. A spare opened and weakened without hits, ready to become a third take. A used look-alike for the test."),
 ]
 count_table = ('<table><tr><th>Option</th><th>Garments</th><th>What they are for</th></tr>'
