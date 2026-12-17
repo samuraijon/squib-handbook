@@ -755,9 +755,10 @@ chapter("bullet-costume.html",
    'They warn that pinching pennies on multiples puts the production at risk, because a hold-up frays tempers, and that squib-happy effects crews and production glitches cause more takes than anyone planned. '
    'They also recommend thrift stores as a substitute for rental stock that will be destroyed.</p>'
    '<p>Methods differ between crews. In their description the hit is taped to the actor and the costume goes over it, and the fabric is sanded thin or scored in a crosshatch without cutting through. Natural fibres are preferred because synthetics can melt.</p>', "From a book")
- + op('<p>Everybody builds hits differently. Sanding is fine but less consistent than perforation, and a crosshatch tends to open too neatly. Synthetics do not always melt; test them and cover it in the risk assessment. '
-   'Buying second-hand on Vinted or other marketplaces is the modern thrift store. Bullet hits no longer need a stunt performer, as actors usually take them themselves. '
-   'The book also makes the point that costume can lift a low-budget film, which is one reason I like expensive-looking jackets: they look believable and add value on screen.</p>', "Opinion: comparing notes")
+ + op('<p>Much of this matches how I work, and the differences mostly come down to preference. I perforate rather than sand, because I find it easier to repeat from one hit to the next, but sanding works well too. The advice on natural fibres is a sensible starting point, and synthetic garments can also work once you have tested them and included them in the risk assessment.</p>'
+      '<p>The thrift-store tip still holds, and today Vinted and other second-hand marketplaces make it easier still. With modern film squibs, actors often take the hits themselves, so a stunt double is not always needed.</p>'
+      '<p>I especially like the point that costume can lift a low-budget film. It is one reason I choose expensive-looking jackets: they are believable on screen and add production value.</p>',
+      "Opinion: comparing notes")
  + '<p>The squibs, not the garments, are the expensive part. A €400 jacket costs about as much as three squibs once labour and time are counted, and a set costs money by the minute, '
  'so an extra garment is cheap insurance. Productions destroy cars without anyone complaining, and a jacket is no different.</p>'
  '<p>With many people being shot, the numbers grow quickly. Twenty people with five hits each, over three takes, means three hundred squibs. A more efficient approach is to do the same for everyone: the third garment, which is the spare, '
