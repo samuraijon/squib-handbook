@@ -398,8 +398,8 @@ def sources(items):
 
 # Image slots to fill: own photos or openly licensed images (CC or public domain, credited).
 PAGE_SLOTS = {
- 'arrow-history.html': slot('Image to add', 'A public-domain film still of an arrow hit, or an archery prop arrow (open licence, credited).'),
- 'blood.html': slot('Image to add', 'My own photo: thick and runny blood side by side on the same fabric.'),
+ 'arrow-history.html': fig('ph-arrows.jpg', 'Placeholder until I have my own: arrows in a target. Photo: Jack Soley, CC BY-SA 4.0.', 'wideimg'),
+ 'blood.html': fig('cc-fake-blood-hand.jpg', 'Fake blood on a hand: thick enough to hold its shape, runny at the edges. Photo: Tatyanapopova, CC BY-SA 4.0, via Wikimedia Commons.', 'wideimg'),
  'faq.html': slot('Image to add', 'My own photo: a finished hit on a costume, before and after the take.'),
  'arrow-device.html': slot('Image to add', 'My own photo: a prop arrow with a soft tip next to a ruler (no base plate details).'),
  'arrow-digital.html': slot('Image to add', 'An openly licensed behind-the-scenes still of a green-screen or tracking-marker shoot.'),
@@ -1371,7 +1371,7 @@ lg = (hero("Privacy and terms", "Legal", "Short and readable.", accent="#418FDE"
    '<h3>Placeholder images</h3><p>These photos stand in for shots still to be made, all from Wikimedia Commons. '
    'Archery arrows in a paper target: Jack Soley, CC BY-SA 4.0. Chef knife: user WLU, public domain. '
    'Fake blood: U.S. Air Force photo by Staff Sgt. Kristin Ruleau, public domain. '
-   'Film crew on set: Cecimercy Wanza, CC0. Woodworking tools: &#1051;&#1072;&#1087;&#1086;&#1090;&#1100;, CC0. '
+   'Film crew on set: Cecimercy Wanza, CC0. Fake blood on a hand: Tatyanapopova, CC BY-SA 4.0. Woodworking tools: &#1051;&#1072;&#1087;&#1086;&#1090;&#1100;, CC0. '
    'Camera operator: Panelxf, CC0.</p>'))
 page("legal.html", "Privacy and terms", lg, "Privacy, terms and credits.")
 
