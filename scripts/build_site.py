@@ -1317,10 +1317,10 @@ sp_body = ('<div class="intro"><p>The 160 squib challenge is a passion project, 
  '<li><b>The simulant.</b> Fake blood, down feathers, dust or red powder.</li></ul>'
  '<h2 id="coffee">Support with any amount</h2><p>What your support pays for: the costumes, blood and squibs for the tests, and the time it takes to write the handbook and make the videos. '
  'For scale: a coffee costs €5, each squib about €50, and a good North Face parka about €500. Any amount helps, and you can leave your vote in the message.</p>'
- '<p class="ctarow">' + bmc_btn() + '</p>')
+ '<p class="ctarow"><b>Use the orange coffee button at the bottom right of this page.</b></p>')
 docpage("support.html", "Support", "The 160 squib challenge", "Help me break the record for the most squibs set off on one person.",
  '<span class="badge">TL;DR</span><ul><li>Record to beat: 157 of 160 squibs on one person.</li><li>Target: 200 hits, one costume, one take.</li><li>20 ml a hit: 4 litres of blood, about 7 kg of rig.</li><li>Budget: about €15,500, mostly squibs and plates.</li><li>Buy me a coffee and vote on the costume and simulant.</li></ul>',
- sp_body, "SE-160", "The 160 squib challenge: a record attempt, its maths, budget and plan.", acc="#FF8A3D", img="four-hits-after.jpg", pos="center 35%")
+ sp_body + '<script data-name="BMC-Widget" data-cfasync="false" src="https://cdnjs.buymeacoffee.com/1.0.0/widget.prod.min.js" data-id="samuraijon" data-description="Support me on Buy me a coffee!" data-message="Thank you. €5 is a coffee, €50 is a squib and €500 is a TNF down parka. Every bit gets the 200 squib challenge closer." data-color="#FF813F" data-position="Right" data-x_margin="18" data-y_margin="18"></script>', "SE-160", "The 160 squib challenge: a record attempt, its maths, budget and plan.", acc="#FF8A3D", img="four-hits-after.jpg", pos="center 35%")
 
 # ================================================================ GET IT DONE
 
