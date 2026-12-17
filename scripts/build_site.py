@@ -492,7 +492,7 @@ home = (hero("Three ways to kill someone (in a movie)", "Behind the scenes",
    '<p class="lead2">One page per chapter. Facts first, my opinions clearly marked, sources at the end of each page.</p>'
    + HB_DIRECTORY, "tint hbsec", id_="handbook")
  + sec('<div class="nutshell"><div class="nstext"><p class="eyebrow">160 squib challenge</p><h2>Help me break the 160 squib record</h2>'
-   '<p class="lead2">The Guinness World Records title for the most squibs set off on one person stands at 157 of 160. I want to beat it on one costume, filmed properly, with every hit counted.</p>'
+   '<p class="lead2">The Guinness World Records title for the most squibs set off on one person stands at 157 of 160. I aim for 200 to top it, on one costume, filmed properly, with every hit counted.</p>'
    '<p>This handbook is free. It brings together what I have learnt over the years and the best of what is scattered across books and the internet. '
    'I am also the main contributor to several Wikipedia articles on the subject, including the one on bullet hit squibs. A coffee helps keep it going and goes towards the attempt.</p>'
    '<p class="ctarow"><a class="btn" href="support.html">Support the challenge</a></p></div>'
@@ -1320,7 +1320,7 @@ sp_body = ('<div class="intro"><p>The 160 squib challenge is a passion project, 
  '<p class="ctarow"><b>Use the orange coffee button at the bottom right of this page.</b></p>')
 docpage("support.html", "Support", "The 160 squib challenge", "Help me break the record for the most squibs set off on one person.",
  '<span class="badge">TL;DR</span><ul><li>Record to beat: 157 of 160 squibs on one person.</li><li>Target: 200 hits, one costume, one take.</li><li>20 ml a hit: 4 litres of blood, about 7 kg of rig.</li><li>Budget: about €15,500, mostly squibs and plates.</li><li>Buy me a coffee and vote on the costume and simulant.</li></ul>',
- sp_body + '<script data-name="BMC-Widget" data-cfasync="false" src="https://cdnjs.buymeacoffee.com/1.0.0/widget.prod.min.js" data-id="samuraijon" data-description="Support me on Buy me a coffee!" data-message="Thank you. €5 is a coffee, €50 is a squib and €500 is a TNF down parka. Every bit gets the 200 squib challenge closer." data-color="#FF813F" data-position="Right" data-x_margin="18" data-y_margin="18"></script>', "SE-160", "The 160 squib challenge: a record attempt, its maths, budget and plan.", acc="#FF8A3D", img="four-hits-after.jpg", pos="center 35%")
+ sp_body + '<script data-name="BMC-Widget" data-cfasync="false" src="https://cdnjs.buymeacoffee.com/1.0.0/widget.prod.min.js" data-id="samuraijon" data-description="Support me on Buy me a coffee!" data-message="Thank you. €5 is a coffee, €50 is a squib and €500 is a TNF down parka. Every bit gets the 160 squib challenge closer: I aim for 200 to top the record." data-color="#FF813F" data-position="Right" data-x_margin="18" data-y_margin="18"></script>', "SE-160", "The 160 squib challenge: a record attempt, its maths, budget and plan.", acc="#FF8A3D", img="four-hits-after.jpg", pos="center 35%")
 
 # ================================================================ GET IT DONE
 
