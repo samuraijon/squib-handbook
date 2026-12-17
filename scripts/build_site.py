@@ -614,7 +614,7 @@ chapter("bullet-device.html",
  '<tr><td>Size of a finished hit</td><td>Around 100 × 50 mm and traditionally 2 to 3 cm thick with padding</td></tr>'
  '<tr><td>Weight</td><td>About 50 to 100 g each, so ten hits add about 1 kg and twenty add 1.5 to 2 kg</td></tr>'
  '<tr><td>Prep time</td><td>10 to 20 minutes per hit, plus the costume</td></tr>'
- '<tr><td>Cost</td><td>About €20 to €60 per squib and €150 to €300 per finished hit</td></tr></table>'
+ '<tr><td>Cost</td><td>About €20 to €60 per squib and around €150 per finished hit, including labour</td></tr></table>'
  '<h2 id="thin">The challenge of thin and flat</h2>'
  '<p>The costume presses against the body and against everything fixed inside it. Any lump, hard edge or sudden step in thickness shows through the fabric, '
  'especially on thin or tight clothes, and the audience notices it before the hit fires. Every layer is therefore kept as thin and flat as possible, with soft edges that fade into the body, '
