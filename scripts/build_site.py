@@ -714,7 +714,7 @@ count_table = ('<table><tr><th>Option</th><th>Garments</th><th>What they are for
                + ''.join(f'<tr><td>{a}</td><td>{b}</td><td>{c}</td></tr>' for a, b, c in COUNT_ROWS) + '</table>')
 
 chapter("bullet-costume.html",
- ["Jackets are the easiest garment to rig. They hide hits, swap quickly and support more squibs.",
+ ["Jackets are the easiest garment to rig. They hide hits, swap quickly and support more squibs. They also keep the actor warm: the jacket still does its normal job before and after it becomes the canvas.",
   "One costume on screen is several in real life. Label each by character, role and duplicate number.",
   "For a main character, four new garments plus a used one for the test is an efficient set.",
   "Even pyro needs the fabric weakened. Air needs the hole cut through and disguised.",
@@ -980,8 +980,8 @@ chapter("on-set.html",
       "Opinion: what it feels like to wear it")
  + '' + example('<p>First AD Liz Gill tells of a lead actor rigged with a row of chest hits before a lunch break. While he ate in the studio canteen, the effects coordinator demonstrated his firing panel to the director and set the hits off. '
    'The actor screamed, blood went everywhere and the canteen erupted. The same book advises asking for a demonstration in a safe, controlled area before the shoot day, '
-   'and having the effects team at any stunt rehearsal that involves them (Gill, <i>Running the Show</i>).</p>', "From a production") + '' + tip('<p>Long days in a rigged costume are tiring. The hits add weight and warmth, and sitting or leaning can press on the packs. '
- 'Give the actor a chair without arms where they can sit upright, keep them out of the sun, and agree a simple way to call the technician at any time. '
+   'and having the effects team at any stunt rehearsal that involves them (Gill, <i>Running the Show</i>).</p>', "From a production") + '' + tip('<p>Long days in a rigged costume are tiring. The hits add weight, and sitting or leaning can press on the packs. '
+ 'Give the actor a chair without arms where they can sit upright, and agree a simple way to call the technician at any time. '
  'Blood on skin and hair washes off with warm water and soap; tell the makeup team about any skin allergies in advance.</p>') + '' + RH('ad','actor','camera') + '' + video('V49', 'What getting squibbed feels like', 'Short') + video('V42', 'Safety check in 15 seconds', 'Short') + '<h2 id="cut">After “cut”</h2>'
  '<p>Stay where you are. A thumbs up is fine, but wait for the technician to confirm that every planned hit has fired. Sometimes a costume fires in two sections, '
  'some hits for one shot and the rest for the next set-up. Then the costume department takes continuity photos, full body and close-ups, for matching takes and later scenes, and the footage from every camera is reviewed.</p>'
