@@ -705,9 +705,9 @@ chapter("bullet-digital.html",
 COUNT_ROWS = [
  ("Bare minimum", "2", "One hero to act in and one rigged for a single take. Only for a simple shot with the blocking rehearsed."),
  ("Typical production", "5", "One hero, three rigged (first take, second take, and a spare that ideally stays unused) and one untouched backup."),
- ("Full set, big budget", "8", "Hero, test, rehearsal, three rigged, a distressed aftermath piece and an untouched backup. The rehearsal costume lets the actor do a full dress rehearsal. Only worth it for a main character with many hits, such as twenty."),
+ ("Full set, big budget", "8", "Hero, test, rehearsal, three rigged, a distressed aftermath piece and an untouched backup. The rehearsal costume lets the actor do a full dress rehearsal. Only worth it for a complex setup."),
  ("My optimised set for budget", "3 new and 1 returnable", "A hero, not modified, worn for the scenes before the hit. Two rigged. A new spare kept for return if unused. The test is done on a hidden spot of take 1 or 2 instead of a look-alike."),
- ("My optimised set for balance", "4 new and 1 used", "A hero, not modified, worn for all the scenes before the hit. Two rigged. A spare opened and weakened without hits, ready to become a third take. A used look-alike for the test."),
+ ("My optimised set for balance", "4 new, optionally 1 used", "A hero, not modified, worn for all the scenes before the hit. Two rigged. A spare opened and weakened without hits, ready to become a third take. Test on a used look-alike or identical garment, or on a hidden spot such as the back of a rigged one."),
 ]
 count_table = ('<table><tr><th>Option</th><th>Garments</th><th>What they are for</th></tr>'
                + ''.join(f'<tr><td>{a}</td><td>{b}</td><td>{c}</td></tr>' for a, b, c in COUNT_ROWS) + '</table>')
@@ -1099,7 +1099,7 @@ QA = [
  ]),
  ("Costumes and blood", "costumes", [
   ("How many costumes do I need?",
-   "At the bare minimum two: one to act in and one rigged for a single take. A typical production has a hero costume for the other scenes, three rigged duplicates and an untouched backup. A full set can reach eight, including a test piece, a rehearsal costume and a distressed aftermath piece. My own optimised route uses four new garments plus a used look-alike for the test. Extras with a few hits usually need two or three each. See <a href=\"bullet-costume.html#how-many\">How many costumes you need</a>."),
+   "At the bare minimum two: one to act in and one rigged for a single take. A typical production has a hero costume for the other scenes, three rigged duplicates and an untouched backup. A full set can reach eight, including a test piece, a rehearsal costume and a distressed aftermath piece. My own optimised route uses four new garments, optionally with a used look-alike for the test. Extras with a few hits usually need two or three each. See <a href=\"bullet-costume.html#how-many\">How many costumes you need</a>."),
   ("Which garments work best?",
    "Jackets, by a distance: they hide hits and cabling, go on and off quickly, and their stiffer fabric supports more hits without bulging. Waterproof shells keep the blood on the outside and can be wiped between takes with air hits. Padded and down jackets add comfort behind the hit. Thin, tight garments such as cycling jerseys are the hardest: the hit must be as flat as possible and the blood is used sparingly."),
   ("Can a costume be reused?",
