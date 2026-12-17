@@ -650,7 +650,7 @@ COUNT_ROWS = [
  ("Bare minimum", "2", "One hero to act in and one rigged for a single take. Only for a simple shot with the blocking rehearsed."),
  ("Typical production", "5", "One hero, three rigged (first take, second take, and a spare that ideally stays unused) and one untouched backup."),
  ("Full set, big budget", "7", "Hero, test, three rigged, a distressed aftermath piece and an untouched backup."),
- ("My optimised set", "4 new and 1 used", "A hero with its lining cut open for access but the shell intact, so it can become a third take on set. Two rigged. One untouched backup. A used look-alike for the test."),
+ ("My optimised set", "4 new and 1 used", "An untouched hero. Two rigged. A spare opened and weakened without hits, ready to become a third take (option B). A used look-alike for the test."),
 ]
 count_table = ('<table><tr><th>Option</th><th>Garments</th><th>What they are for</th></tr>'
                + ''.join(f'<tr><td>{a}</td><td>{b}</td><td>{c}</td></tr>' for a, b, c in COUNT_ROWS) + '</table>')
@@ -688,7 +688,8 @@ chapter("bullet-costume.html",
       'They are tight and thin, which makes them the hardest garments to hide a hit under, and I enjoy that.</p>',
       "Opinion: jackets and cycling kit")
  + '<h2 id="how-many">How many costumes you need</h2>'
- + fig("G02_four_jackets.png", "One costume on screen is several in real life: a hero opened inside but intact outside, two rigged for takes 1 and 2, and one untouched spare.")
+ + fig("G02_four_jackets.png", "Option A. The hero is opened inside and can become the third take. The spare stays new and can be returned.")
+ + fig("G02b_four_jackets.png", "Option B. The hero stays untouched. The spare is opened and weakened without hits, and becomes the third take if needed.")
  + '<p>Every rigged garment is one take, because a pyro hit destroys the spot it fires through. A typical plan for a main character is three rigged duplicates for up to two takes plus a spare. '
  'The first take is the shot you must have. The second gives the actor and the camera more freedom. The third rigged garment is insurance and ideally stays unused. '
  'Add a hero costume for every other scene and an untouched backup in case of spilt coffee or a torn seam. The usual rule is to plan for one take, shoot two and keep the rest as insurance, '
@@ -696,16 +697,18 @@ chapter("bullet-costume.html",
  + count_table
  + '<p>The squibs, not the garments, are the expensive part. A €400 jacket costs about as much as six to eight squibs, and a set costs money by the minute, '
  'so an extra garment is cheap insurance. Productions destroy cars without anyone complaining, and a jacket is no different.</p>'
- '<p>With many people being shot, the numbers grow quickly. Ten people with twenty hits each, over three takes, means six hundred squibs. A more efficient approach is to prepare a third garment for each person, '
- 'cut open and weakened but without hits, and to keep a bank of finished hits on set. If a third take is needed, the hits go into the prepared garments of the people who need it, which takes far less time than preparing a garment from scratch. '
+ '<p>With many people being shot, the numbers grow quickly. Twenty people with five hits each, over three takes, means three hundred squibs. A more efficient approach is option B for everyone: the third garment, which is the spare, '
+ 'is cut open and weakened but has no hits, and a bank of finished hits is kept on set. If a third take is needed, the hits go into the prepared garments of the people who need it, which takes far less time than preparing a garment from scratch. '
  'Not everyone will need a third take, and those who do rarely need every hit again, because parts of the first two takes are usually usable. The production pays for the hits it fires rather than for a full third set.</p>'
  '<p>Budget is always a trade-off between hits, takes and people. One character shot twenty times over three takes costs about as much as sixty characters shot once each. '
  'Decide which gives the scene the most impact before anything is bought. Extras with two to five hits usually need two or three garments each, one to act in and one or two rigged. '
  'Since the wardrobe is a small part of the cost, it is worth choosing garments the actors are happy to wear and that look good on camera.</p>'
- + op('<p>My optimised route gets eight garments down to four. The hero is the third take in waiting. Its lining is already cut open at the chest pockets for access, but the outer shell is untouched, so it looks perfect and you act in it. '
-      'Two more are fully rigged for the first two takes, and one stays untouched in its bag as the backup. '
-      'If a third take is needed, the hero is prepared on set: the burst patterns are cut into the shell and the hits are installed through the opened lining. That reset takes longer than swapping into a ready costume, '
-      'but most scenes never need a third take, so you avoid buying and preparing a costume that would likely go unused. To me that is the right balance between time on set and the cost of spares. '
+ + op('<p>My optimised route gets eight garments down to four, and there are two ways to do it. In both, two costumes are fully rigged for the first two takes. A fully prepared third costume usually goes unused, so neither option prepares one in full.</p>'
+      '<p>In option A the hero is the third take in waiting. Its lining is cut open on the inside for access, but the outer shell is untouched, so it looks perfect and you act in it. '
+      'If a third take is needed, the burst patterns are cut into the shell and the hits installed on set. The spare stays new in its bag and can be returned if it is not used.</p>'
+      '<p>In option B the hero stays completely untouched. The spare becomes the third take: it is opened and weakened in advance, and only the hits are installed if a third take is needed. '
+      'The reset is shorter than in option A, but the spare can no longer be returned. To me option B is the best balance between time on set and the cost of spares.</p><p>'
+      'Either way the third-take reset takes longer than swapping into a ready costume. '
       'Warn the AD in advance how long that reset takes, so it can be planned around a lunch break or a set change rather than holding the whole crew.</p><p>'
       'For the test, buy a used look-alike second-hand. The same or a similar fabric is enough to check the look.</p>'
       '<p>Productions often return unused costumes to the shop to save money, which is reasonable for a garment nobody has worn. Returning one that has been worn on set, sometimes with the tags still attached, is another matter, and I do not agree with it.</p>'
