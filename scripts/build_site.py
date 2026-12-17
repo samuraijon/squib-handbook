@@ -425,9 +425,24 @@ def chapter(fname, tl, intro, body, srcs, desc):
             + (sources(srcs) if srcs else '') + prevnext_ch(fname) + '</div></div></section>')
     page(fname, t if g == "pre" else f'{t} ({GR[g][1].split(",")[0]})', html, desc)
 
+import random as _r
+HIT_ORDER = list(range(1, 201)); _r.Random(160).shuffle(HIT_ORDER)
 def hitmap(zones, color="#ff3b5c", start=1, h=125):
     """SVG overlay of numbered hit dots. zones: list of (x0, y0, x1, y1, cols, rows, skip_fn) in % of the image."""
     pts = []
+    if zones and len(zones[0]) == 5:  # random: (x0, y0, x1, y1, n), seeded, with a minimum spacing
+        import random
+        rnd = random.Random(sum(int(z[0] * 7 + z[1] * 13 + z[4]) for z in zones))
+        for x0, y0, x1, y1, n in zones:
+            d = ((x1 - x0) * (y1 - y0) / n) ** .5 * .62
+            got, tries = [], 0
+            while len(got) < n and tries < 20000:
+                tries += 1
+                x, y = rnd.uniform(x0, x1), rnd.uniform(y0, y1)
+                if all((x - a) ** 2 + (y - b) ** 2 >= d * d for a, b in got + pts):
+                    got.append((x, y))
+            pts += got
+        zones = []
     for x0, y0, x1, y1, cols, rows in zones:
         for r in range(rows):
             for c in range(cols):
@@ -435,7 +450,7 @@ def hitmap(zones, color="#ff3b5c", start=1, h=125):
                 y = y0 + (y1 - y0) * (r + .5) / rows
                 if x <= x1:
                     pts.append((x, y))
-    dots = ''.join(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="1.1"><title>Hit {i}</title></circle>' for i, (x, y) in enumerate(pts, start))
+    dots = ''.join(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="1.1"><title>Hit {HIT_ORDER[i - 1] if i <= len(HIT_ORDER) else i}</title></circle>' for i, (x, y) in enumerate(pts, start))
     return (f'<svg class="hitmap" viewBox="0 0 100 {h}" style="aspect-ratio:100/{h}" preserveAspectRatio="none" aria-hidden="true"><g fill="{color}" fill-opacity=".85" stroke="#fff" stroke-width=".35">{dots}</g></svg>', len(pts))
 
 def docpage(fname, kicker, title, sub, side, body, did, desc, acc="#8e5cf0", version="1.0", img=None, pos="center"):
@@ -1308,8 +1323,8 @@ sp_body = ('<div class="intro"><p>The 160 squib challenge is a passion project, 
  '<li><b>Area.</b> A long parka plus trousers gives roughly 2 m&sup2; of canvas. At 200 hits that is about 100 cm&sup2; each, so a hit roughly every 10 cm.</li>'
  '<li><b>Build time.</b> At 10 minutes per hit, preparing 200 takes over 30 hours, before the tests.</li></ul>'
  + '<h2 id="costume">The costume</h2><p>A long down Triclimate parka: the longest canvas I can find. The outer shell is easy to reach from the inside because the down liner zips out, and the storm flap sits on the right side for the rig. I am looking at The North Face range (the exact model is to confirm). Three of them: one for the attempt, two for tests and rehearsal. Under it, a pair of ski or snowboard trousers carries the rest of the hits.</p>'
- + '<div class="duo">' + '<figure class="fig hitfig">' + hitmap([(31,33,45,118,2,10),(55,33,69,118,2,10),(23,35,29,85,1,3),(71,35,77,85,1,3)], h=131)[0] + '<img loading="lazy" src="img/parka-front.jpg" alt="The North Face long down parka, front" style="background:#fff"><figcaption>Parka, front: ' + str(hitmap([(31,33,45,118,2,10),(55,33,69,118,2,10),(23,35,29,85,1,3),(71,35,77,85,1,3)])[1]) + ' hits. Image: The North Face.</figcaption></figure>' + '<figure class="fig hitfig">' + hitmap([(29,38,47,122,2,10),(53,38,71,122,2,10),(22,38,28,85,1,3),(72,38,78,85,1,3)], start=1+hitmap([(31,33,45,118,2,10),(55,33,69,118,2,10),(23,35,29,85,1,3),(71,35,77,85,1,3)])[1], h=131)[0] + '<img loading="lazy" src="img/parka-back.jpg" alt="The North Face long down parka, back" style="background:#fff"><figcaption>Parka, back: ' + str(hitmap([(29,38,47,122,2,10),(53,38,71,122,2,10),(22,38,28,85,1,3),(72,38,78,85,1,3)])[1]) + ' hits. Image: The North Face.</figcaption></figure>' + '<figure class="fig hitfig">' + hitmap([(33,28,46,42,3,3),(54,28,67,42,3,3),(33,47,47,85,3,6),(53,47,67,85,3,6)], start=93)[0] + '<img loading="lazy" src="https://assets.thenorthface.eu/images/t_img/c_pad,b_gen_fill,f_auto,h_1140,e_sharpen:60,w_912/dpr_2.0/v1774279771/NF0A87Y7BOM-HERO/Mens-Chakal-Trousers-TNF-Dusk-Blue-HERO.jpg" alt="The North Face Chakal trousers" style="background:#fff;object-fit:contain;aspect-ratio:4/5"><figcaption>Trousers, front: ' + str(hitmap([(33,28,46,42,3,3),(54,28,67,42,3,3),(33,47,47,85,3,6),(53,47,67,85,3,6)])[1]) + ' hits. Image: The North Face.</figcaption></figure>' + '<figure class="fig hitfig">' + hitmap([(33,28,47,85,3,9),(53,28,67,85,3,9)], start=147)[0] + '<img loading="lazy" src="https://assets.thenorthface.eu/images/t_img/c_pad,b_gen_fill,f_auto,h_1140,e_sharpen:60,w_912/dpr_2.0/v1774279765/NF0A87Y7BOM-ALT1/Mens-Chakal-Trousers-TNF-Dusk-Blue-ALT1.jpg" alt="The North Face Chakal trousers, back" style="background:#fff;object-fit:contain;aspect-ratio:4/5"><figcaption>Trousers, back: ' + str(hitmap([(33,28,47,85,3,9),(53,28,67,85,3,9)])[1]) + ' hits. Image: The North Face.</figcaption></figure>' + '</div>'
- + '<p><b>Draft hit plan.</b> Parka 92 (46 front, 46 back, including sleeves), trousers 108 (54 front, 54 back): 200 in total. Keep clear of the face, neck, groin, spine, joints, zips, pockets and the reinforced cuffs. Hover a dot to see its number.</p>'
+ + '<div class="duo">' + '<figure class="fig hitfig">' + hitmap([(30,32,45.5,120,32),(54.5,32,70,120,32),(24,38,29,86,6),(71,38,76,86,5)], h=131)[0] + '<img loading="lazy" src="img/parka-front.jpg" alt="The North Face long down parka, front" style="background:#fff"><figcaption>Parka, front: ' + str(hitmap([(30,32,45.5,120,32),(54.5,32,70,120,32),(22,34,29,90,6),(71,34,78,90,5)])[1]) + ' hits. Image: The North Face.</figcaption></figure>' + '<figure class="fig hitfig">' + hitmap([(30,40,48,120,34),(52,40,70,120,34),(23,40,28,86,4),(72,40,77,86,3)], start=1+hitmap([(30,32,45.5,120,32),(54.5,32,70,120,32),(22,34,29,90,6),(71,34,78,90,5)])[1], h=131)[0] + '<img loading="lazy" src="img/parka-back.jpg" alt="The North Face long down parka, back" style="background:#fff"><figcaption>Parka, back: ' + str(hitmap([(28,38,48,124,34),(52,38,72,124,34),(21,38,28,90,4),(72,38,79,90,3)])[1]) + ' hits. Image: The North Face.</figcaption></figure>' + '<figure class="fig hitfig">' + hitmap([(33,46,47,85,13),(53,46,67,85,12)], start=151)[0] + '<img loading="lazy" src="https://assets.thenorthface.eu/images/t_img/c_pad,b_gen_fill,f_auto,h_1140,e_sharpen:60,w_912/dpr_2.0/v1774279771/NF0A87Y7BOM-HERO/Mens-Chakal-Trousers-TNF-Dusk-Blue-HERO.jpg" alt="The North Face Chakal trousers" style="background:#fff;object-fit:contain;aspect-ratio:4/5"><figcaption>Trousers, front: ' + str(hitmap([(33,46,47,85,13),(53,46,67,85,12)])[1]) + ' hits. Image: The North Face.</figcaption></figure>' + '<figure class="fig hitfig">' + hitmap([(33,40,47,85,13),(53,40,67,85,12)], start=176)[0] + '<img loading="lazy" src="https://assets.thenorthface.eu/images/t_img/c_pad,b_gen_fill,f_auto,h_1140,e_sharpen:60,w_912/dpr_2.0/v1774279765/NF0A87Y7BOM-ALT1/Mens-Chakal-Trousers-TNF-Dusk-Blue-ALT1.jpg" alt="The North Face Chakal trousers, back" style="background:#fff;object-fit:contain;aspect-ratio:4/5"><figcaption>Trousers, back: ' + str(hitmap([(33,40,47,85,13),(53,40,67,85,12)])[1]) + ' hits. Image: The North Face.</figcaption></figure>' + '</div>'
+ + '<p><b>Draft hit plan.</b> Three quarters on the parka, one quarter on the trousers: parka 150 (75 front, 75 back, including sleeves), trousers 50 (25 front, 25 back, from a third of the way down the leg): 200 in total. Positions are randomised with a minimum spacing, so the hits read as a spray rather than a grid. Keep clear of the face, neck, groin, spine, joints, zips, pockets and the reinforced cuffs. Hover a dot to see its number in the firing order, which is also randomised so the hits jump around the body.</p>'
  + '<h2 id="firing">Firing 200 hits</h2><p>Every hit is wired. Wireless is not sensible at this scale. The controlled way is a programmed controller driving banks of relays, which lets me set the order and timing exactly. '
  'The old-fashioned way still works too: a contact board where the technician runs a rod across a row of contacts, like a xylophone. Keep it simple; I would still like to program it.</p>'
  + '<h2 id="budget">The budget</h2><p>My working estimate, with every hit bought in. Lines marked guess or to check are not quoted yet.</p>' + 
