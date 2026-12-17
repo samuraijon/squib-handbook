@@ -516,7 +516,10 @@ chapter("bullet-history.html",
  'Two years later the final shootout of <i>The Wild Bunch</i> reportedly used more than 3,000 squibs over eleven days of shooting. '
  'From the 1970s to the 1990s squibs were standard equipment in action cinema, from <i>The Terminator</i> (1984) and <i>Goodfellas</i> (1990) to <i>The Matrix</i> (1999), '
  'and they spread to television and music videos. The effect is still used on a large scale, with estimates of well over a hundred thousand squibs fired each year.</p>'
- '<p>Over the same period people patented improvements. Pre-assembled hits promised faster rigging, and later patents cover lead-free compositions and pneumatic designs. '
+ + example('<p>The record for the most squibs fired on one person is held by Daugherty, who in 2005 set off 157 of 160 squibs rigged on his body. '
+   '<a href="https://www.youtube.com/watch?v=KZIq77tfdNM">Video of the record attempt</a>.</p>', "A record")
+ + op('<p>I would love to beat that record one day, but only if it can be done properly, with the planning, crew and safety it deserves.</p>', "Opinion: the record")
+ + '<p>Over the same period people patented improvements. Pre-assembled hits promised faster rigging, and later patents cover lead-free compositions and pneumatic designs. '
  'The patents are listed at the end of this chapter.</p>'
  + op('<p>The films I grew up with, from the 80s, 90s and early 2000s, are where this started for me. Costumes torn open from the inside and blood bursting out, all of it happening in front of the camera. '
       'Knowing how much preparation sits behind those few seconds only adds to my respect for the people who made them.</p>', "Opinion: where it started for me")
@@ -714,17 +717,20 @@ chapter("bullet-costume.html",
  'For one or two hits the upper chest reads best, because the shot can be framed tightly on the face and chest, or at half or full body. From about five to ten hits, '
  'the whole body becomes the canvas, including the arms and the back. Keep hits away from the face, seams, stitching and where the hood hangs, and space them so they look random and leave room for the blood to run.</p>'
  '<div class="g3">' + fig("G14a_hit_map_4.png", "Four hits.") + fig("G14b_hit_map_8_jersey.png", "Eight on a jersey.") + fig("G14c_hit_map_20.png", "Twenty.") + '</div>'
- '<p>Back hits are usually fewer. Around five is enough for a back-angle cut, and they fire together with matching front hits. If the actor falls backwards, keep back hits away from where they land. '
- 'Sleeves suit light wounds or when you run out of space. The abdomen works but leaves less room for the blood to run.</p>'
+ '<p>Back hits usually come on top of the front hits, and you can get away with fewer of them. Around five is enough for a back-angle cut. '
+ 'With smart planning the back looks as shot up as the front: insert one shot of the back hits, then cut between front and back angles. If the actor falls backwards, keep back hits away from where they land. '
+ 'Sleeves suit light wounds or when you run out of space. The abdomen works but leaves less room for the blood to run, so the lower abdomen is usually the better choice there.</p>'
  '<p>The more hits, the more technical it gets, with more to hide, more to connect and more weight. Twenty hits add 1.5 to 2 kg, and the costume moves less naturally. '
  'For a complex sequence, build a test garment, have the actor wear it, and fire it on the actor or on a dummy to check the sequence and the timing before the real duplicates are built.</p>'
  + op('<p>I start with one hit on each side of the chest and build out from there.</p>')
+ + example('<p>In <a href="https://www.youtube.com/watch?v=SOMCkxP2Qk4">this behind-the-scenes video</a> the crew label each squib by size, half a grain or one grain, and test-fire behind the shirt at its bottom hem, where it will not be seen. '
+ 'Both are smart habits. The right size depends on the amount of blood and on the fabric, so labelling avoids mix-ups on the day.</p>')
  + '<h2 id="tear">Preparing the tear</h2>'
  '<p>Even with pyro, the fabric is weakened where each hit lands. It is perforated from the inside rather than cut open, so the outside still looks untouched. '
  'A plain cut opens into a neat cross, which looks fake. Small hand perforations in a cross, an X or a star give the tear a starting point, but on woven fabric the tear still tends to follow the weave into a cross shape. '
  'A dense, irregular perforation pattern, for example cut with a laser, tears into a ragged hole. Laser perforation does not suit every fabric, so test it first. Sanding and scoring are other ways of weakening the fabric.</p>'
  + fig("G04_tear_types.png", "Three ways to prepare a hole. A plain cut opens in a cross. Small hand perforations give a starting point but often still tear along the weave. A dense, irregular pattern tears into a ragged hole.")
- + tip('<p>Test the tear on a hidden area of the same garment first, such as behind the collar, inside the storm flap or at the back of the hood, before committing to the visible spots. '
+ + tip('<p>Test the tear on a hidden area of the same garment first, such as the bottom hem at the back, beneath the hood, or the back if the back will not be seen. The same spots work for test-firing a hit on the take 1 or take 2 garment itself, before committing to the visible spots. '
        'Thin fabrics such as jerseys often need little or no weakening. Thick shells and down jackets always do.</p>')
  + '<p>Air is the hard case. A pneumatic hit does not have the energy to tear fabric, so the hole is usually cut through completely, and a cut is hard to hide before the shot, '
  'especially with frayed edges. From a few metres away nobody sees it. In a close-up you will, and the cuts may need removing in post. '
@@ -752,7 +758,8 @@ chapter("bullet-costume.html",
  + video("V03", "Costume prep and selection", "Why a two-second shot needs several jackets", "scrubs-before.jpg")
  + safetynote(),
  ["My craft notes and shoots. Costume counts and costs are working figures.",
-  "<a href='https://www.youtube.com/watch?v=UtCR3g0CFEQ'>Video on holding pre-cut holes closed with tissue paper</a>"],
+  "<a href='https://www.youtube.com/watch?v=UtCR3g0CFEQ'>Video on holding pre-cut holes closed with tissue paper</a>",
+  "<a href='https://www.youtube.com/watch?v=SOMCkxP2Qk4'>Behind the scenes: squibs labelled by grain size, tested at the bottom of the shirt</a>"],
  "Costume prep for bullet hits: choosing garments, how many duplicates, labelling, planning hits, preparing the tear and fixing the hit.")
 
 # ================================================================ ARROWS AND BLADES
@@ -863,9 +870,10 @@ chapter("on-set.html",
  'Then cameras and angles are checked, makeup is finished, the system is switched on and checked, and when everyone is ready it is armed. '
  'Depending on the production, a crew member fires on a cue such as a line or a mark, the hits are programmed, or the actor fires them. With several people being shot, the hits can be synchronised. '
  'Months of planning come down to a few seconds.</p>'
- '<p>A first take done exactly to plan can look a little choreographed. It is the take you must have. For the second, the brief can be much looser, and the actor can simply sell it.</p>'
+ + op('<p>Most importantly, have fun. You do not get to do this every day. Whether I am behind the camera or in front of it, it is always a bit nerve-racking and exciting, and it takes a lot of concentration and focus.</p>', "Opinion: have fun")
+ + '<p>A first take done exactly to plan can look a little choreographed. It is the take you must have. For the second, the brief can be much looser, and the actor can simply sell it.</p>'
  + op('<p>I will describe it from my own experience. You change from the clean hero jacket into the rigged one and can feel the blood packs pressing against your chest. People stand a little further away, '
-      'and the set becomes tense, because there are only so many takes. You may wait an hour or two in it while others get ready. Some people even keep it on over lunch, which I would not recommend. '
+      'and the set becomes tense, because there are only so many takes. You may wait an hour or two in it while others get ready. Some people even keep it on over lunch. I am not against that if it is unavoidable, for example with many actors already rigged, but it needs its own line in the risk assessment and everything must be switched off and disarmed. Practically it is a risk too, because a hit set off by accident costs a take, and an expensive costume with several hits on it. '
       'Avoid leaning on anything if there are hits on your back.</p>'
       '<p>Have your facial expression ready before "action", not after. The hits may come twenty or thirty seconds into the shot, and you need to be acting the whole time '
       'in a costume that may be two kilos heavier. When it goes, it feels like someone clapping you firmly on the chest. It is not uncomfortable, but it is very physical. '
