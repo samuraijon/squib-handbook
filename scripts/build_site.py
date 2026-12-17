@@ -722,7 +722,7 @@ chapter("bullet-costume.html",
   "Spray-glue the whole front of the pack to the fabric so the blood goes out and not down the inside."],
  '<p>The costume is the canvas. Long before the shoot, the garments are chosen, bought in duplicate and quietly taken apart from the inside so they open on cue. '
  'A prepared garment feels different when you put it on. It is no longer clothing, it is part of the effect.</p>'
- '<p>The key step is weakening the fabric where each hit lands, so that it rips easily and in a predetermined shape when the hit goes off. There are several ways to do it: cutting, sanding, grating or perforating, with a blade, a scoring tool or a laser. How it is done is covered in <a href="#tear">Preparing the tear</a>.</p>',
+ '<p>The key step is weakening the fabric where each hit lands, so that it rips easily and in a predetermined shape when the hit goes off. Weaker fabric also means a smaller charge can do the job, which is safer for the actor. There are several ways to do it: cutting, sanding, grating or perforating, with a blade, a scoring tool or a laser. How it is done is covered in <a href="#tear">Preparing the tear</a>.</p>',
  '<h2 id="script">From script to wardrobe</h2>'
  '<p>It starts with the script. The writer and director decide who gets shot and when, and the costume designer chooses what the character wears for the story. '
  'Wardrobe and the effects team then source duplicates of that exact garment. Each duplicate is labelled inside, usually on the back label, with the character, '
