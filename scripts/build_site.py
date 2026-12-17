@@ -388,7 +388,7 @@ home = (hero("Three ways to kill someone (in a movie)", "Behind the scenes",
    img="hit-river.jpg", pos="30% 40%", video_ok=True, full=True)
  + sec('<div class="nutshell"><div class="nstext"><p class="eyebrow">In a nutshell</p><h2>How do people get shot in movies?</h2>'
    '<p class="lead2">Every person shot in a movie is one of three things. Very simply, there is usually something hidden under the costume: '
-   'either a small charge or a puff of air pushes out fake blood. Or the blood isn\'t there at all, and gets added afterwards.</p>'
+   'either a small charge or a puff of air pushes out fake blood. Or the blood isn\'t there at all, and gets added afterwards. Either way, a film hit is larger than life: exaggerated on purpose so it reads in a split second and convinces, rather than copying a real wound.</p>'
    f'<ul class="ways">{ways}</ul></div>'
    + fig("four-hits-after.jpg", "Four hits, one take: a jacket just after the squibs went off.", "nsfig") + '</div>', id_="start")
  + sec('<div class="paths">'
@@ -467,13 +467,14 @@ def RH(*ids):
 
 chapter("preface.html",
  ["I have been fascinated by film hits since I was a kid; I am an engineer, trained and certified in stage pyrotechnics.",
+  "A film hit is larger than life: exaggerated to convince, not to be realistic.",
   "The costume is the canvas, the fake blood is the paint, and the actor and crew are the brush.",
   "Practical effects are making a comeback, and today's technology can make them work on budget and on time.",
   "This is a reference: insider and public knowledge in one place, plus my take, marked as opinion.",
   "It explains how the effect is made. It is not a build guide, and it shows the proper route: training and certification."],
  '<p class="big">As a kid I watched films from the 80s, 90s and early 2000s and kept asking the same question: how did they do that? '
  'A character gets shot, the clothing bursts open and blood runs down. No visual effects, just something real happening in front of the camera. '
- 'I wanted to know how it worked, and I wanted to do it myself.</p>',
+ 'I wanted to know how it worked, and I wanted to do it myself. What I learned is that a film hit is larger than life. It is exaggerated on purpose, to convince an audience in a fraction of a second, not to look like a real wound.</p>',
  '<p>Eventually I learnt how it is made, and that there is a proper way to do it. I trained as an engineer, got trained and certified in stage pyrotechnics, '
  'and have been building and wearing these effects for more than ten years. I have been both behind the camera and in front of it, '
  'wearing the costume when it goes off. This handbook is what I have learnt along the way.</p>'
@@ -531,13 +532,14 @@ for num, t, inv, when, status in PATENTS:
                   f'<span class="pstat">{status}</span></li>')
 
 chapter("bullet-history.html",
- ["Small charges were used for bullet hits in war films from 1943, and blood-filled condoms from 1955.",
+ ["Film hits have always been larger than life: exaggerated to convince, not to be realistic.",
+  "Small charges were used for bullet hits in war films from 1943, and blood-filled condoms from 1955.",
   "Late-1960s films made the bloody, slow-motion hit famous. The final shootout of The Wild Bunch alone used thousands of squibs.",
   "Digital blood came in waves, with flat 2D in the 2000s, 3D simulation in the 2010s and AI in the 2020s.",
   "Air-driven hits grew out of garden-sprayer experiments in the early 2000s and are still developing.",
   "Practical hits are becoming a selling point again, especially in independent film."],
  '<p>The bullet hit is almost as old as the action film. Each generation solved the same problem with the materials it had. '
- 'First a small charge and a rubber pouch, then plastic packs and better electronics, then compressed air and software. This chapter tells that story briefly.</p>',
+ 'First a small charge and a rubber pouch, then plastic packs and better electronics, then compressed air and software. This chapter tells that story briefly. Throughout it, the goal stayed the same: a hit that is larger than life, exaggerated so it convinces on screen, not a realistic wound.</p>',
  '<h2 id="practical-era">The practical era, 1940s to 1990s</h2>'
  '<p>The word squib is old and means a small firework. In film, small charges were used to show bullets striking in war films of the 1940s, '
  'and <i>Bataan</i> (1943) is usually named as the first. In the Polish film <i>Pokolenie</i> (1955), a condom filled with fake blood was placed over the charge so that the hit bled. '
