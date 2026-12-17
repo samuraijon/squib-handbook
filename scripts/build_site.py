@@ -708,8 +708,8 @@ COUNT_ROWS = [
  ("Bare minimum", "2", "One hero to act in and one rigged for a single take. Only for a simple shot with the blocking rehearsed."),
  ("Typical production", "5", "One hero, three rigged (first take, second take, and a spare that ideally stays unused) and one untouched backup."),
  ("Full set, big budget", "8", "Hero, test, rehearsal, three rigged, a distressed aftermath piece and an untouched backup. The rehearsal costume lets the actor do a full dress rehearsal. Only worth it for a complex setup."),
- ("My optimised set for budget", "3 new and 1 returnable", "A hero, not modified, worn for the scenes before the hit. Two rigged. A new spare kept for return if unused. The test is done on a hidden spot of take 1 or 2 instead of a look-alike."),
- ("My optimised set for balance", "4 new, 1 optional", "A hero, not modified, worn for all the scenes before the hit. Two rigged. A spare opened and weakened without hits, ready to become a third take. Test on an optional extra or a similar piece, or on the back of the stunt costumes."),
+ ("My optimised set for budget", "3, 1 returnable", "A hero, not modified, worn for the scenes before the hit. Two rigged. A new spare kept for return if unused. The test is done on a hidden spot of take 1 or 2 instead of a look-alike."),
+ ("My optimised set for balance", "4, 1 optional", "A hero, not modified, worn for all the scenes before the hit. Two rigged. A spare opened and weakened without hits, ready to become a third take. Test on an optional extra or a similar piece, or on the back of the stunt costumes."),
 ]
 count_table = ('<table><tr><th>Option</th><th>Garments</th><th>What they are for</th></tr>'
                + ''.join(f'<tr><td>{a}</td><td>{b}</td><td>{c}</td></tr>' for a, b, c in COUNT_ROWS) + '</table>')
