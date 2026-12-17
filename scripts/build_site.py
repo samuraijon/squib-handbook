@@ -404,6 +404,15 @@ PAGE_SLOTS = {
  'arrow-device.html': slot('Image to add', 'My own photo: a prop arrow with a soft tip next to a ruler (no base plate details).'),
  'arrow-digital.html': slot('Image to add', 'An openly licensed behind-the-scenes still of a green-screen or tracking-marker shoot.'),
 }
+PAGE_SLOTS.update({
+ 'preface.html': fig('hit-river.jpg', 'A rain jacket hit by the river: larger than life, and convincing.', 'wideimg'),
+ 'bullet-history.html': slot('Image to add', 'Public-domain still: the bandit firing at the camera in The Great Train Robbery (1903).'),
+ 'bullet-device.html': slot('Image to add', 'My own photo: a finished pyro hit laid out, plate, pack and tape, before it goes in the costume.'),
+ 'bullet-digital.html': slot('Image to add', 'My own frame pair: the same shot with a practical hit and with a digital one.'),
+ 'bullet-costume.html': fig('scrubs-before.jpg', 'Scrubs prepared for six hits, before the take.', 'wideimg'),
+ 'arrow-costume.html': slot('Image to add', 'My own photo: a costume with an arrow hit after the take (no rig details).'),
+ 'on-set.html': fig('ph-crew.jpg', 'Placeholder until I have my own: a film crew on set. Photo: Cecimercy Wanza, CC0.', 'wideimg'),
+})
 def chapter(fname, tl, intro, body, srcs, desc):
     f, g, did, n, t, s, ic = CH[fname]
     acc = GR[g][3]
