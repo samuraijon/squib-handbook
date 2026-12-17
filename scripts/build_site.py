@@ -1316,11 +1316,11 @@ sp_body = ('<div class="intro"><p>The 160 squib challenge is a passion project, 
  '<ul><li><b>The costume.</b> My current pick is a long North Face Triclimate parka. Suggest another if you have a better idea.</li>'
  '<li><b>The simulant.</b> Fake blood, down feathers, dust or red powder.</li></ul>'
  '<h2 id="coffee">Support with any amount</h2><p>What your support pays for: the costumes, blood and squibs for the tests, and the time it takes to write the handbook and make the videos. '
- 'For scale: a coffee costs €5, each squib about €50, and a good North Face parka about €500. Any amount helps, and you can leave your vote in the message.</p>'
+ 'Any amount helps, and you can leave your vote in the message.</p>'
  '<p class="ctarow"><b>Use the coffee box in the side panel.</b></p>')
 docpage("support.html", "Support", "The 160 squib challenge", "Help me break the record for the most squibs set off on one person.",
  '<span class="badge">TL;DR</span><ul><li>Record to beat: 157 of 160 squibs on one person.</li><li>Target: 200 hits, one costume, one take.</li><li>20 ml a hit: 4 litres of blood, about 7 kg of rig.</li><li>Budget: about €15,500, mostly squibs and plates.</li><li>Buy me a coffee and vote on the costume and simulant.</li></ul>'
- '<iframe class="bmcframe" src="https://www.buymeacoffee.com/widget/page/samuraijon?description=Support%20me%20on%20Buy%20me%20a%20coffee%21&amp;color=%23FF813F" title="Buy me a coffee" loading="lazy"></iframe>',
+ '<iframe class="bmcframe" src="https://www.buymeacoffee.com/widget/page/samuraijon?description=A%20coffee%20costs%20%E2%82%AC5%2C%20each%20squib%20about%20%E2%82%AC50%2C%20and%20a%20good%20North%20Face%20parka%20about%20%E2%82%AC500.&amp;color=%23FF813F" title="Buy me a coffee" loading="lazy"></iframe>',
  sp_body, "SE-160", "The 160 squib challenge: a record attempt, its maths, budget and plan.", acc="#FF8A3D", img="four-hits-after.jpg", pos="center 35%")
 
 # ================================================================ GET IT DONE
