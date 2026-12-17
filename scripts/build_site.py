@@ -693,6 +693,7 @@ COUNT_ROWS = [
  ("Typical production", "5", "One hero, three rigged (first take, second take, and a spare that ideally stays unused) and one untouched backup."),
  ("Full set, big budget", "7", "Hero, test, three rigged, a distressed aftermath piece and an untouched backup."),
  ("My optimised set", "4 new and 1 used", "An untouched hero. Two rigged. A spare opened and weakened without hits, ready to become a third take. A used look-alike for the test."),
+ ("My deluxe set", "7 new and 1 used", "My optimised set, plus a second spare for retakes, a second untouched backup and a pre-distressed aftermath piece for the scenes after the shooting. A used look-alike for the test."),
 ]
 count_table = ('<table><tr><th>Option</th><th>Garments</th><th>What they are for</th></tr>'
                + ''.join(f'<tr><td>{a}</td><td>{b}</td><td>{c}</td></tr>' for a, b, c in COUNT_ROWS) + '</table>')
@@ -736,6 +737,15 @@ chapter("bullet-costume.html",
  'Add a hero costume for every other scene and an untouched backup in case of spilt coffee or a torn seam. The usual rule is to plan for one take, shoot two and keep the rest as insurance, '
  'because the value of each further take drops quickly.</p>'
  + count_table
+ + example('<p><i>Costuming for Film</i> by Holly Cole and Kristin Burke (2005) is written from the costume side, and it calls these garments distress doubles. Their example is six copies of an outfit, with eight for safety. '
+   'They advise at least two distressed doubles for retakes, a copy of each major stage of damage for possible reshoots, and duplicates for the stunt double whenever a stunt double does the destructive action. '
+   'A prepared second stage, with fully defined holes, damage and blood, is worn for the action that follows the shooting. '
+   'They warn that pinching pennies on multiples puts the production at risk, because a hold-up frays tempers, and that squib-happy effects crews and production glitches cause more takes than anyone planned. '
+   'They also recommend thrift stores as a substitute for rental stock that will be destroyed.</p>'
+   '<p>Methods differ between crews. In their description the hit is taped to the actor and the costume goes over it, and the fabric is sanded thin or scored in a crosshatch without cutting through. Natural fibres are preferred because synthetics can melt.</p>', "From a book")
+ + op('<p>Everybody builds hits differently. Sanding is fine but less consistent than perforation, and a crosshatch tends to open too neatly. Synthetics do not always melt; test them and cover it in the risk assessment. '
+   'Buying second-hand on Vinted or other marketplaces is the modern thrift store. Bullet hits no longer need a stunt performer, as actors usually take them themselves. '
+   'The book also makes the point that costume can lift a low-budget film, which is one reason I like expensive-looking jackets: they look believable and add value on screen.</p>', "Opinion: comparing notes")
  + '<p>The squibs, not the garments, are the expensive part. A €400 jacket costs about as much as three squibs once labour and time are counted, and a set costs money by the minute, '
  'so an extra garment is cheap insurance. Productions destroy cars without anyone complaining, and a jacket is no different.</p>'
  '<p>With many people being shot, the numbers grow quickly. Twenty people with five hits each, over three takes, means three hundred squibs. A more efficient approach is to do the same for everyone: the third garment, which is the spare, '
@@ -1625,7 +1635,7 @@ function hdr(){var h=document.querySelector('header.site');if(h)document.documen
 var L=[].slice.call(document.querySelectorAll('[data-px]'));var rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 function px(){var y=scrollY;L.forEach(function(e){e.style.transform='translate3d(0,'+(y*parseFloat(e.dataset.px))+'px,0)'})}
 if(!rm){addEventListener('scroll',function(){requestAnimationFrame(px)},{passive:true});px()}
-document.querySelectorAll('.stog').forEach(function(b){b.onclick=function(e){e.preventDefault();e.stopPropagation();var o=b.closest('.sdd').classList.toggle('open');b.setAttribute('aria-expanded',o)}});var t=document.querySelector('.mtog'),n=document.querySelector('nav.main');if(t)t.onclick=function(){var o=n.classList.toggle('open');t.setAttribute('aria-expanded',o)};
+document.querySelectorAll('.sdd').forEach(function(d){var b=d.querySelector('.stog');d.querySelector('.srow').onclick=function(e){e.preventDefault();e.stopPropagation();var o=d.classList.toggle('open');b.setAttribute('aria-expanded',o)}});var t=document.querySelector('.mtog'),n=document.querySelector('nav.main');if(t)t.onclick=function(){var o=n.classList.toggle('open');t.setAttribute('aria-expanded',o)};
 /* docked header: the brand shrinks to the short name */
 var hd=document.querySelector('header.site');
 function brand(){if(hd)hd.classList.toggle('shrink',scrollY>40)}
