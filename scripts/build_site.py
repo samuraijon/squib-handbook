@@ -773,7 +773,7 @@ chapter("bullet-device.html",
  '<li><b>The connection</b> back to the firing system, a thin cable or an air tube hidden in the costume.</li>'
  '<li><b>The costume,</b> weakened from the inside where the hit lands so that it opens on cue.</li></ul>'
  '<table><tr><th>Typical numbers</th><th></th></tr>'
- '<tr><td>Blood per hit</td><td>10 to 30 ml is common, around 40 to 50 ml for a big hit with a long run</td></tr>'
+ '<tr><td>Blood per hit</td><td>10 to 30 ml is common in my work, around 40 to 50 ml for a big hit with a long run. For comparison, the Direct Hit FX kit uses a 28 ml bag, with custom bags of 15 to 35 ml</td></tr>'
  '<tr><td>Size of a finished hit</td><td>Around 100 × 50 mm and traditionally 2 to 3 cm thick with padding. My own standard pyro assembly is about 100 × 50 × 25 mm and weighs about 50 g</td></tr>'
  '<tr><td>Weight</td><td>About 50 to 100 g each, so ten hits add about 1 kg and twenty add 1.5 to 2 kg</td></tr>'
  '<tr><td>Prep time</td><td>10 to 20 minutes per hit, plus the costume (CBC)</td></tr>'
@@ -791,8 +791,8 @@ chapter("bullet-device.html",
  'For scale: a grain is about 65 mg, so the common sizes of half and one grain are about 33 and 65 mg. A party popper holds about a quarter of a grain, and a small firecracker about two and a half grains, more than twice a body-hit squib. '
  'Bigger, bloodier hits use more, with more padding and protection. The charge size, the blood volume and the fabric preparation are tuned together on a test costume.</p>'
  '<p>Where the squib sits against the pack changes the look. Behind the pack, it turns the blood into a mist. A long pack gives a burst followed by a stream, because only the part near the squib bursts and the rest runs out. '
- 'With the squib between the pack and the fabric, the blood shoots out in a concentrated jet. Once you know this, you can often tell from a film how its hits were built.</p>'
- + tip('<p>If you want more run after the burst, make the pack longer rather than adding charge. The squib stays seated in its plate and pushes in one direction only.</p>')
+ 'Rickitt (2000, p. 261) puts it simply: a bag next to the squib gives a trickle, a bag directly over it gives a spurt. With the squib between the pack and the fabric, the blood shoots out in a concentrated jet. Once you know this, you can often tell from a film how its hits were built.</p>'
+ + tip('<p>My own method: stand the pack vertically and align the squib with its bottom end. You get a burst first, then a stream as the rest of the pack empties down the costume.</p>') + tip('<p>If you want more run after the burst, make the pack longer rather than adding charge. The squib stays seated in its plate and pushes in one direction only.</p>')
  + op('<p>Online you will find many videos of people using firecrackers off-label, lit by hand or with an electric match. I have tried it myself for research and development, but only because I know the composition and the energy I am dealing with, and only on myself. I cannot recommend it to anyone else. It looks all right, and you can get 80 or 90% of the look of a real film squib for a fraction of the price, but a proper film squib is made, tested and classified for the job and behaves the same way every time. On a production, or on anyone else, use proper squibs.</p>',
       "Opinion: firecrackers")
  + video("V17", "Test day 1: a four-hit jacket", "Mannequin first, then me", "four-hits-after.jpg")
@@ -915,7 +915,7 @@ chapter("bullet-costume.html",
       'They are tight and thin, which makes them the hardest garments to hide a hit under, and I enjoy that.</p>',
       "Opinion: jackets and cycling kit")
  + ''
- + op('<p>For the test, use a second-hand look-alike to save further. With luck you find the exact same garment. Known brands are common on second-hand marketplaces, and I often find several identical North Face jackets listed at once. Budget ski jackets from Decathlon, for example, sell for next to nothing on Vinted.</p>', 'Opinion: the test garment') + '<h2 id="how-many">How many costumes you need</h2>'
+ + op('<p>For the test, use a second-hand look-alike to save further. With luck you find the exact same garment. Known brands are common on second-hand marketplaces, and I often find several identical North Face jackets listed at once. Budget ski jackets from Decathlon, for example, sell for next to nothing on Vinted.</p>', 'Opinion: the test garment') + '<p>On camera, the costume carries the wound. The audience reads a hit from the hole, the frayed edges and the stain spreading round it, so the garment matters as much as the charge behind it.</p>' + '<h2 id="how-many">How many costumes you need</h2>'
  + '<p>Every rigged garment is one take, because a pyro hit destroys the spot it fires through. A typical plan for a main character is three rigged duplicates for up to two takes plus a spare. '
  'The first take is the shot you must have. The second gives the actor and the camera more freedom. The third rigged garment is insurance and ideally stays unused. '
  'Add a hero costume for every other scene and an untouched backup in case of spilt coffee or a torn seam. The usual rule is to plan for one take, shoot two and keep the rest as insurance, '
