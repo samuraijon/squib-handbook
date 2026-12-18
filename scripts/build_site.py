@@ -415,7 +415,7 @@ PAGE_SLOTS.update({
  'arrow-costume.html': slot('Image to add', 'My own photo: a costume with an arrow hit after the take (no rig details).'),
  'on-set.html': fig('ph-crew.jpg', 'Placeholder until I have my own: a film crew on set. Photo: Cecimercy Wanza, CC0.', 'wideimg'),
 })
-BMC_CARD = '<p>Did you find the handbook helpful? You can support it by buying me a coffee. Any amount helps. Thank you.</p><p><script type="text/javascript" src="https://cdnjs.buymeacoffee.com/1.0.0/button.prod.min.js" data-name="bmc-button" data-slug="samuraijon" data-color="#FFDD00" data-emoji="" data-font="Cookie" data-text="Buy me a coffee" data-outline-color="#000000" data-font-color="#000000" data-coffee-color="#ffffff"></script></p>'
+BMC_CARD = '<p>Did you find the handbook helpful? You can support it by buying me a coffee. Any amount helps. Thank you.</p><p style="text-align:center"><script type="text/javascript" src="https://cdnjs.buymeacoffee.com/1.0.0/button.prod.min.js" data-name="bmc-button" data-slug="samuraijon" data-color="#FFDD00" data-emoji="" data-font="Cookie" data-text="Buy me a coffee" data-outline-color="#000000" data-font-color="#000000" data-coffee-color="#ffffff"></script></p>'
 CONTRIB = '<aside class="exbox"><span class="tlabel2">Contribute</span><p>Do you have something to add that would make the handbook even better? Whether you are an actor, director, stunt coordinator, AD, technician or just watch a lot of films, <a href="get-it-done.html#ask">get in touch</a>. I would be thrilled to hear from you.</p></aside>'
 def chapter(fname, tl, intro, body, srcs, desc):
     f, g, did, n, t, s, ic = CH[fname]
