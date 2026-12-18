@@ -695,12 +695,14 @@ chapter("bullet-history.html",
  'First a small charge and a rubber pouch, then plastic packs and better electronics, then compressed air and software. This chapter tells that story briefly. Throughout it, the goal stayed the same: a hit that is larger than life, exaggerated so it convinces on screen, not a realistic wound.</p>',
  '<h2 id="practical-era">The practical era, 1940s to 1990s</h2>' + op('<p>Hong Kong action films of the 1980s and 1990s have a style of their own. Their hits often look like firecrackers: a flash of sparks, then a puff of smoke. Nobody is fooled into thinking it is real, and it does not need to be. It tells the audience in a frame that someone has been hit. I like a mix: no sparks, but a little smoke adds some of that cinematic magic, even though it is completely unreal.</p>', 'Opinion: the Hong Kong look') + ''
  '<p>The word squib is old and means a small firework. In film, small charges were used to show bullets striking in war films of the 1940s, '
- 'and <i>Bataan</i> (1943) is usually named as the first. In the Polish film <i>Pokolenie</i> (1955), a condom filled with fake blood was placed over the charge so that the hit bled. '
+ 'and <i>Bataan</i> (1943) is often named as the first, although what it shows is a squib on a helmet, not a wound on the body (Prince 2003, p. 160). Two years later <i>Pride of the Marines</i> (1945) has a squib blow out a uniform with a bloody wound (p. 157). '
+ 'For decades the Production Code kept bullets entering bodies off screen: squibs struck walls, furniture, mirrors and windscreens, while hits on the body were rarely shown before 1967 (p. 153). In the Polish film <i>Pokolenie</i> (1955), a condom filled with fake blood was placed over the charge so that the hit bled. '
  'That trick stayed standard for decades, and a sealed pouch over a small charge is still the basis of the effect today.</p>'
  '<p>The late 1960s made the bloody, slow-motion bullet hit famous. <i>Bonnie and Clyde</i> (1967) ends with a shootout that changed what audiences expected. '
- 'Two years later the final shootout of <i>The Wild Bunch</i> reportedly used more than 3,000 squibs over eleven days of shooting. '
+ 'The new rating system of 1968 made graphic hits possible, and Sam Peckinpah did not invent the exploding squib but made it normal (Prince 1998, p. xix). '
+ 'The final shootout of <i>The Wild Bunch</i> (1969) used more than 3,000 squibs over eleven days of shooting. '
  'From the 1970s to the 1990s squibs were standard equipment in action cinema, from <i>The Terminator</i> (1984) and <i>Goodfellas</i> (1990) to <i>The Matrix</i> (1999), '
- 'and they spread to television and music videos. The effect is still used on a large scale, with estimates of well over a hundred thousand squibs fired each year.</p>'
+ 'and they spread to television and music videos. The effect is still used on a large scale: the makers of a pre-assembled hit told CBC they estimate about 130,000 squibs are fired in the film industry each year.</p>'
  + example('<p>The record for the most squibs fired on one person is held by Daugherty, who in 2005 set off 157 of 160 squibs rigged on his body. '
    '<a href="https://www.youtube.com/watch?v=KZIq77tfdNM">Video of the record attempt</a>.</p>', "A record")
  + op('<p>I would love to beat that record one day, but only if it can be done properly, with the planning, crew and safety it deserves.</p>', "Opinion: the record")
@@ -731,7 +733,12 @@ chapter("bullet-history.html",
   "<a href='https://web.archive.org/web/20240818082132/https://www.guinnessworldrecords.com/world-records/most-explosives-(squibs)-on-an-individual'>Guinness World Records</a>, most squibs on an individual",
   "<a href='https://web.archive.org/web/20120603131345/http://wyborcza.pl/1,75475,3197176.html'>Gazeta Wyborcza</a> on <i>Pokolenie</i>",
   "<a href='https://www.tcm.com/articles/467447/pop-culture-101-the-wild-bunch'>TCM</a> on <i>The Wild Bunch</i>",
-  "Rickitt, R. (2007). <i>Special Effects: The History and Technique</i>. Billboard Books.",
+  "Rickitt, R. (2000). <i>Special Effects: The History and Technique</i>. Billboard Books, pp. 260–261, 312.",
+  "Prince, S. (2003). <i>Classical Film Violence</i>. Rutgers University Press, pp. 153, 157, 160.",
+  "Prince, S. (1998). <i>Savage Cinema: Sam Peckinpah and the Rise of Ultraviolent Movies</i>. University of Texas Press, p. xix.",
+  "Netzley, P. D. (2000). <i>Encyclopedia of Movie Special Effects</i>. Oryx Press, pp. 30, 86, 128.",
+  "Lambie, R. (2026). On digital bullet hits. <i>Film Stories</i>.",
+  "<a href='https://www.cbc.ca/'>CBC</a>, Direct Hit pre-assembled squibs (130,000 squibs a year; cost of a ten-squib take)",
   "Kawin, B. F. (1992). <i>How Movies Work</i>. University of California Press, p. 358.",
   "Kendrick, J. (2009). <i>Hollywood Bloodshed: Violence in 1980s American Cinema</i>. Southern Illinois University Press, p. 47.",
   "Clark, F. P. (1966). <i>Special Effects in Motion Pictures: Some Methods for Producing Mechanical Special Effects</i>. SMPTE, p. 250.",
@@ -765,9 +772,9 @@ chapter("bullet-device.html",
  '<li><b>The costume,</b> weakened from the inside where the hit lands so that it opens on cue.</li></ul>'
  '<table><tr><th>Typical numbers</th><th></th></tr>'
  '<tr><td>Blood per hit</td><td>10 to 30 ml is common, around 40 to 50 ml for a big hit with a long run</td></tr>'
- '<tr><td>Size of a finished hit</td><td>Around 100 × 50 mm and traditionally 2 to 3 cm thick with padding</td></tr>'
+ '<tr><td>Size of a finished hit</td><td>Around 100 × 50 mm and traditionally 2 to 3 cm thick with padding. My own standard pyro assembly is about 100 × 50 × 25 mm and weighs about 50 g</td></tr>'
  '<tr><td>Weight</td><td>About 50 to 100 g each, so ten hits add about 1 kg and twenty add 1.5 to 2 kg</td></tr>'
- '<tr><td>Prep time</td><td>10 to 20 minutes per hit, plus the costume</td></tr>'
+ '<tr><td>Prep time</td><td>10 to 20 minutes per hit, plus the costume (CBC)</td></tr>'
  '<tr><td>Cost</td><td>About €20 to €60 per squib and around €150 per finished hit, including labour</td></tr></table>'
  '<h2 id="thin">The challenge of thin and flat</h2>'
  '<p>The costume presses against the body and against everything fixed inside it. Any lump, hard edge or sudden step in thickness shows through the fabric, '
@@ -779,6 +786,7 @@ chapter("bullet-device.html",
  'the fabric opens at its weakened spot, and the blood sprays and then keeps running. Squibs are bought ready-made from licensed suppliers, and nobody on a set makes their own.</p>'
  '<p>Squibs come in standard sizes, rated in grains, and the rule is always the smallest that does the job. For a body hit under a jacket the common size is 1 grain. '
  'Thin costumes such as a cycling jersey can work with half a grain, and below that there is too little energy to push the blood out. '
+ 'For scale: a grain is about 65 mg, so the common sizes of half and one grain are about 33 and 65 mg. A party popper holds about a quarter of a grain, and a small firecracker about two and a half grains, more than twice a body-hit squib. '
  'Bigger, bloodier hits use more, with more padding and protection. The charge size, the blood volume and the fabric preparation are tuned together on a test costume.</p>'
  '<p>Where the squib sits against the pack changes the look. Behind the pack, it turns the blood into a mist. A long pack gives a burst followed by a stream, because only the part near the squib bursts and the rest runs out. '
  'With the squib between the pack and the fabric, the blood shoots out in a concentrated jet. Once you know this, you can often tell from a film how its hits were built.</p>'
@@ -809,6 +817,7 @@ chapter("bullet-device.html",
  '</table>') + '' + video('V04', 'Three ways to make a bullet hit, priced', 'Pyro, air and CGI side by side') + '' + example('<p>Squibs are not only for film. HealthySimulation describes their use in medical and military training, where hidden blood packs and pumps simulate heavy bleeding. Trainers prefer mechanically or pneumatically triggered hits that the role player can set off, because pyrotechnic squibs need a trained, licensed technician.</p>', "From the sources") + '<h2 id="other">Other methods</h2>'
  '<p>Low-budget alternatives exist. A fishing line can pull a washer through a pre-cut hole, and small igniters or electric matches have been used for tiny hits. '
  'None of them has the initial burst of a squib. Pre-assembled hits, sold ready to fit, save time on set but leave less room to tune the effect.</p>'
+ + op('<p>A pre-assembled hit fixes the blood volume, the pack shape and the squib position for you. That is fine for a background extra. For a hero hit I want to choose how much blood, whether it mists or jets, and how long it runs, and that means building it. CBC put the cost of one take with ten squibs at roughly $7,000 to $40,000 on set once crew time is counted, so saving a few minutes per hit matters less than getting the take.</p>', 'Opinion: kits versus building')
  + '<a class="buyone" href="pneumatic-squib-kit.html"><span class="badge warm">Collecting interest</span><b>Rather buy one?</b><span>The Pneumatic Squib Kit, if enough people want one.</span></a>'
  + safetynote(),
  ["My craft notes and test logs. Costs and weights are working figures, not a quote.",
@@ -922,6 +931,13 @@ chapter("bullet-costume.html",
       "Opinion: comparing notes")
  + '<p>The squibs, not the garments, are the expensive part. A €400 jacket costs about as much as three squibs once labour and time are counted, and a set costs money by the minute, '
  'so an extra garment is cheap insurance. Productions destroy cars without anyone complaining, and a jacket is no different.</p>'
+ '<table><tr><th>Worked example: one character, four hits, two takes</th><th></th></tr>'
+ '<tr><td>Four garments (hero, two rigged, spare) at €400</td><td>€1,600</td></tr>'
+ '<tr><td>Eight squibs at €60</td><td>€480</td></tr>'
+ '<tr><td>Packs, tape, padding, blood</td><td>€80</td></tr>'
+ '<tr><td>Prep, about 20 minutes per hit plus two hours per garment</td><td>about 9 hours</td></tr>'
+ '<tr><td>Technician on the day</td><td>one day rate</td></tr></table>'
+ '<p>With second-hand garments at €80 each, the garments drop to €320 and the squibs and the technician\'s time become most of the bill. The figures are my own estimates, not quotes.</p>'
  '<p>With many people being shot, the numbers grow quickly. Twenty people with five hits each, over three takes, means three hundred squibs. A more efficient approach is to do the same for everyone: the third garment, which is the spare, '
  'is cut open and weakened but has no hits, and a bank of finished hits is kept on set. If a third take is needed, the hits go into the prepared garments of the people who need it, which takes far less time than preparing a garment from scratch. '
  'Not everyone will need a third take, and those who do rarely need every hit again, because parts of the first two takes are usually usable. The production still pays for every hit that is built, fired or not, so the size of the bank is a budget decision.</p>'
@@ -955,6 +971,7 @@ chapter("bullet-costume.html",
  + '<p>Air is the hard case. A pneumatic hit does not have the energy to tear fabric, so the hole is usually cut through completely, and a cut is hard to hide before the shot, '
  'especially with frayed edges. From a few metres away nobody sees it. In a close-up you will, and the cuts may need removing in post. '
  'Some editors cut in on the frame just before the burst, so the prepared hole is never seen whole.</p>'
+ + op('<p>A waterproof shell, parka or down jacket can be used again if the holes are cut cleanly in advance: wipe it, reset the packs and go for another take. That is how I reuse my demonstration jackets. The catch is the one <i>Costuming for Film</i> warns about (Cole and Burke 2005, p. 213): scored holes can look implausibly clean. For a demo or a wide shot I accept that. For a hero close-up I would rather use a fresh garment and let pyro tear it.</p>', 'Opinion: reusing a jacket')
  + tip('<p>Glue red tissue paper behind a pre-cut hole. It is strong enough to hold the edges closed during the scene and weak enough to burst easily, and if any shows, it reads as blood. '
        'A thin, pre-frayed cotton pad behind the hole gives a frayed look.</p>')
  + op('<p>That is why I still think pyro gives the best result. The fabric is only perforated from inside, so nothing shows before the hit, and the shot rarely needs work in post. With air the hole is cut in advance, and if it shows in the frames before the hit, it has to be painted out in post, which is a shame.</p>')
@@ -989,7 +1006,7 @@ chapter("bullet-costume.html",
   "<a href='http://www.dsfx.dk/services/bullethits/body-squibs'>DSFX, Body hits</a> (aftermath photos for continuity)",
   "<a href='https://www.youtube.com/watch?v=SOMCkxP2Qk4'>Street Kings: What are squibs?</a> (2008)",
   "Lane, A. (2015). <i>Movie Stunts &amp; Special Effects: A Comprehensive Guide to Planning and Execution</i>. Bloomsbury Academic, p. 302.",
-  "Cole, H. and Burke, K. (2005). <i>Costuming for Film: The Art and the Craft</i>. Silman-James Press, p. 153.",
+  "Cole, H. and Burke, K. (2005). <i>Costuming for Film: The Art and the Craft</i>. Silman-James Press, pp. 153, 178, 207, 213.",
   "Gill, L. (2012). <i>Running the Show: The Essential Guide to Being a First Assistant Director</i>. Focal Press, p. 72.",
   "<a href='https://www.youtube.com/watch?v=UtCR3g0CFEQ'>Video on holding pre-cut holes closed with tissue paper</a>",
   "<a href='https://www.youtube.com/watch?v=SOMCkxP2Qk4'>Behind the scenes: squibs labelled by grain size, tested at the bottom of the shirt</a>"],
