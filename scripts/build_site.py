@@ -782,7 +782,7 @@ chapter("bullet-device.html",
  '<tr><td>Size of a finished hit</td><td>Around 100 × 50 mm and traditionally 2 to 3 cm thick with padding. My own standard pyro assembly is about 100 × 50 × 25 mm and weighs about 50 g</td></tr>'
  '<tr><td>Weight</td><td>About 50 to 100 g each, so ten hits add about 1 kg and twenty add 1.5 to 2 kg</td></tr>'
  '<tr><td>Prep time</td><td>10 to 20 minutes per hit, plus the costume (CBC)</td></tr>'
- '<tr><td>Cost</td><td>About €20 to €60 per squib and around €150 per finished hit, including labour</td></tr></table>'
+ '<tr><td>Cost</td><td>About €20 to €60 per squib and around €150 per finished hit, including labour (prices quoted publicly online, not mine)</td></tr></table>'
  '<h2 id="thin">The challenge of thin and flat</h2>'
  '<p>The costume presses against the body and against everything fixed inside it. Any lump, hard edge or sudden step in thickness shows through the fabric, '
  'especially on thin or tight clothes, and the audience notices it before the hit fires. Every layer is therefore kept as thin and flat as possible, with soft edges that fade into the body, '
@@ -1287,7 +1287,7 @@ QA = [
   ("How far ahead should I plan?",
    "For a production of any size, start talking to an effects technician six to twelve months out. Work backwards from the result you want, then fit it to budget and schedule. Paperwork, insurance and location clearance follow; the wardrobe is bought one to two months out, the test costume is fired and approved, and the rigged costumes are built a week or two before the shoot. See <a href=\"on-set.html#plan\">From a year out to the day</a>."),
   ("What does it cost?",
-   "Film squibs cost roughly €20 to €60 each, and a finished hit around €150, give or take, including labour. The materials are the smaller part: labour, testing, duplicate costumes, paperwork, insurance and a certified technician make up the rest. A scene with a few shots typically costs a production from the low to the high thousands of euros. That cost is the main reason many productions turn to air or digital."),
+   "Going by prices quoted publicly online (these are not my prices), film squibs cost roughly €20 to €60 each, and a finished hit around €150, give or take, including labour. The materials are the smaller part: labour, testing, duplicate costumes, paperwork, insurance and a certified technician make up the rest. A scene with a few shots typically costs a production from the low to the high thousands of euros. That cost is the main reason many productions turn to air or digital."),
   ("How many takes should I plan for?",
    "Plan for one take, shoot two, and treat the rest as insurance. The first take is the shot you must have; the second gives the actor and camera more freedom. The value of each further take drops quickly. My advice is to budget for at least one more take than you plan, because every take needs a freshly rigged costume."),
   ("How long does it take to rig?",
