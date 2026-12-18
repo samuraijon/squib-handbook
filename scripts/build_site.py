@@ -929,6 +929,8 @@ chapter("bullet-costume.html",
       '<p>The thrift-store tip still holds, and today Vinted and other second-hand marketplaces make it easier still. With modern film squibs, actors often take the hits themselves, so a stunt double is not always needed.</p>'
       '<p>I especially like the point that costume can lift a low-budget film. It is one reason I choose expensive-looking jackets: they are believable on screen and add production value.</p>',
       "Opinion: comparing notes")
+ + example('<p>More from <i>Costuming for Film</i> (Cole and Burke 2005), with page numbers:</p><ul class="t"><li>Stunts that need padding or rigging need duplicates in sizes that fit it (p. 152). Designer Madeline Kozlowski makes three copies per stunt phase: one for the actor, one a size up and one two sizes up, to cover padding and a double (p. 153).</li><li>Each take of a bullet hit needs a new costume or costume piece (p. 153).</li><li>For a character who is blown away, plan three to four copies: one for the day plus backups. Keep both the blown-away copy and a clean copy for reshoots, and return an unused stunt-double copy to the shop (p. 212).</li><li>Buy on terms that allow returns, which is especially useful for multiples (p. 232).</li><li>Unfired backups can become pre-damaged outfits for later scenes, but squib holes can look wrong and scored cuts too clean (p. 213).</li><li>Blood may not read on dark garments, so a lighter tone may be needed (p. 134).</li><li>The stunt double usually wears the hit; natural fibres are preferred because synthetics melt, and the fabric over the hit is sanded thin from the back (p. 178).</li></ul>', 'From the book, page by page')
+ + tip('<p>Size up the rigged duplicates. One or two sizes larger hides the padding and the hits, and lets a double wear them too. Buy from shops that take returns, so the spare you never fire comes back as money.</p>')
  + '<p>The squibs, not the garments, are the expensive part. A €400 jacket costs about as much as three squibs once labour and time are counted, and a set costs money by the minute, '
  'so an extra garment is cheap insurance. Productions destroy cars without anyone complaining, and a jacket is no different.</p>'
  '<table><tr><th>Worked example: one character, four hits, two takes</th><th></th></tr>'
@@ -1008,7 +1010,7 @@ chapter("bullet-costume.html",
   "<a href='http://www.dsfx.dk/services/bullethits/body-squibs'>DSFX, Body hits</a> (aftermath photos for continuity)",
   "<a href='https://www.youtube.com/watch?v=SOMCkxP2Qk4'>Street Kings: What are squibs?</a> (2008)",
   "Lane, A. (2015). <i>Movie Stunts &amp; Special Effects: A Comprehensive Guide to Planning and Execution</i>. Bloomsbury Academic, p. 302.",
-  "Cole, H. and Burke, K. (2005). <i>Costuming for Film: The Art and the Craft</i>. Silman-James Press, pp. 153, 178, 207, 213.",
+  "Cole, H. and Burke, K. (2005). <i>Costuming for Film: The Art and the Craft</i>. Silman-James Press, pp. 134, 152–153, 178, 207, 212–213, 232.",
   "Gill, L. (2012). <i>Running the Show: The Essential Guide to Being a First Assistant Director</i>. Focal Press, p. 72.",
   "<a href='https://www.youtube.com/watch?v=UtCR3g0CFEQ'>Video on holding pre-cut holes closed with tissue paper</a>",
   "<a href='https://www.youtube.com/watch?v=SOMCkxP2Qk4'>Behind the scenes: squibs labelled by grain size, tested at the bottom of the shirt</a>"],
